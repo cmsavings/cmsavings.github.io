@@ -46,6 +46,15 @@
       --color-expense-soft: rgba(12, 45, 72, 0.65);
       --color-expense-border: #1E6091;
       --color-income-soft: rgba(217, 119, 6, 0.12);
+      --color-primary: #8B5CF6;
+      --color-primary-hover: #A78BFA;
+      --color-primary-text: #A78BFA;
+      --color-primary-soft: rgba(139, 92, 246, 0.18);
+      --color-on-primary: #0B0B12;
+      --color-accent: #F59E0B;
+      --color-savings: #A78BFA;
+      --color-savings-soft: rgba(139, 92, 246, 0.14);
+      --color-savings-border: #7C4DEF;
     }
     body.theme-classic {
       --color-expense: #EF4444;
@@ -53,6 +62,9 @@
       --color-expense-soft: rgba(239, 68, 68, 0.14);
       --color-expense-border: #EF4444;
       --color-income-soft: rgba(16, 185, 129, 0.14);
+      --color-savings: #A78BFA;
+      --color-savings-soft: rgba(139, 92, 246, 0.14);
+      --color-savings-border: #7C4DEF;
     }
     body.theme-light {
       color-scheme: light;
@@ -68,6 +80,15 @@
       --color-expense-soft: rgba(239, 68, 68, 0.1);
       --color-expense-border: #EF4444;
       --color-income-soft: rgba(16, 185, 129, 0.12);
+      --color-primary: #7C3AED;
+      --color-primary-hover: #6D28D9;
+      --color-primary-text: #6D28D9;
+      --color-primary-soft: rgba(124, 58, 237, 0.1);
+      --color-on-primary: #FFFFFF;
+      --color-accent: #D97706;
+      --color-savings: #7C3AED;
+      --color-savings-soft: rgba(124, 58, 237, 0.1);
+      --color-savings-border: #7C3AED;
     }
     * {
       box-sizing: border-box;
@@ -92,9 +113,6 @@
     .theme-classic .bg-positive\/10,
     .theme-light .bg-positive\/10 {
       background-color: var(--color-income-soft) !important;
-    }
-    .theme-light .text-ink {
-      color: #000000 !important;
     }
     button, input, select {
       font: inherit;
@@ -146,8 +164,42 @@
       width: auto;
     }
     input:focus, select:focus {
-      border-color: var(--silver-color) !important;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--silver-color) 20%, transparent);
+      border-color: var(--color-primary) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 28%, transparent);
+    }
+    .bg-primary { background-color: var(--color-primary) !important; color: var(--color-on-primary, #fff) !important; }
+    .text-primary { color: var(--color-primary-text) !important; }
+    .btn-primary {
+      background-color: var(--color-primary) !important;
+      color: var(--color-on-primary) !important;
+      font-weight: 700;
+      transition: background-color 160ms ease;
+    }
+    .btn-primary:hover { background-color: var(--color-primary-hover) !important; }
+    .btn-primary:focus-visible { outline: 2px solid var(--color-primary-text); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible { outline-color: var(--color-primary-text); }
+    .accent-dot { background-color: var(--color-accent) !important; }
+    .savings-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 46px;
+      padding: 0.6rem 1rem;
+      border-radius: 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .savings-action-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .savings-action-secondary:hover {
+      border-color: var(--color-primary-text);
+      background: var(--color-primary-soft);
     }
     .field::placeholder {
       color: var(--text-muted) !important;
@@ -222,8 +274,8 @@
       color: var(--color-income) !important;
     }
     .view-option[aria-pressed="true"] {
-      background-color: var(--border-color) !important;
-      color: var(--silver-color) !important;
+      background-color: var(--color-primary-soft) !important;
+      color: var(--color-primary-text) !important;
     }
     .table-cell {
       padding: 0.9rem 0.8rem;
@@ -231,7 +283,35 @@
     }
     #authScreen {
       min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg-body);
+    }
+    #authScreen .field {
+      min-height: 44px;
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+    #authScreen .btn-primary,
+    #authScreen .secondary-control {
+      padding-top: 0.7rem;
+      padding-bottom: 0.7rem;
+    }
+    @media (max-height: 680px) {
+      #authScreen { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      #authScreen .auth-panel { padding: 1rem 1.1rem; }
+      #authScreen .auth-brand { margin-bottom: 0.75rem; }
+      #authScreen .auth-subtitle { display: none; }
+      #authScreen .auth-form { margin-top: 0.75rem; }
+      #authScreen .auth-form > * + * { margin-top: 0.6rem; }
+      #authScreen .auth-divider { margin-top: 0.6rem; margin-bottom: 0.6rem; }
+      #authScreen .auth-switch { margin-top: 0.75rem; }
+    }
+    @media (max-height: 600px) {
+      #authScreen .auth-brand { display: none; }
+    }
+    @media (max-height: 540px) {
+      #registerView .auth-divider,
+      #registerView .google-sign-in { display: none; }
     }
     #authScreen .auth-panel {
       width: min(100% - 2rem, 420px);
@@ -239,26 +319,6 @@
       border: 1px solid var(--border-color);
       border-radius: 1.5rem;
       box-shadow: var(--card-shadow);
-    }
-    #authScreen .bg-positive {
-      background-color: #2E90FA !important;
-      color: #ffffff !important;
-    }
-    #authScreen .text-positive {
-      color: #2E90FA !important;
-    }
-    #authScreen input:focus {
-      border-color: #2E90FA !important;
-      box-shadow: 0 0 0 2px rgba(46, 144, 250, 0.25) !important;
-    }
-    #authScreen #signInButton,
-    #authScreen #registerButton {
-      background-color: #2E90FA !important;
-      color: #ffffff !important;
-    }
-    #authScreen #signInButton:hover,
-    #authScreen #registerButton:hover {
-      filter: brightness(1.1);
     }
     .password-toggle {
       position: absolute;
@@ -269,34 +329,112 @@
       color: var(--silver-color);
     }
     #quickAddNotice {
-      border: 1px solid rgba(46, 144, 250, 0.35);
+      border: 1px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
       border-radius: 0.75rem;
-      background: rgba(46, 144, 250, 0.1);
-      color: #2E90FA;
-    }
-    #themeToggle {
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
-    }
-    #themeMenuOptions {
-      z-index: 60;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    #themeMenuOptions [data-theme-option] {
-      color: var(--text-main);
-    }
-    #themeMenuOptions [data-theme-option]:hover,
-    #themeMenuOptions [data-theme-option][aria-checked="true"] {
-      background: color-mix(in srgb, var(--text-muted) 12%, transparent);
+      background: var(--color-primary-soft);
+      color: var(--color-primary-text);
     }
     .theme-light .card-box:hover {
       border-color: var(--border-color) !important;
     }
     .category-legend-dot {
       background-color: var(--legend-color);
+    }
+    input[type="checkbox"], input[type="radio"] {
+      width: auto !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      accent-color: var(--color-primary);
+    }
+    .text-savings { color: var(--color-savings) !important; }
+    .savings-surface {
+      background-color: var(--color-savings-soft) !important;
+      border: 1px solid var(--color-savings-border) !important;
+    }
+    .savings-dot { background-color: var(--color-savings) !important; }
+    .nav-tab {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 160ms ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text-main); }
+    .nav-tab[aria-pressed="true"] {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-weight: 600;
+    }
+    #appMenuOptions, #addMenu {
+      z-index: 60;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.9rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    #appMenuOptions button, #addMenu button {
+      color: var(--text-main);
+      width: 100%;
+      text-align: left;
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.875rem;
+    }
+    #appMenuOptions button:hover, #addMenu button:hover {
+      background: color-mix(in srgb, var(--text-muted) 14%, transparent);
+    }
+    #appMenuOptions button[aria-checked="true"] {
+      background: var(--color-primary-soft);
+      box-shadow: inset 3px 0 0 var(--color-primary-text);
+    }
+    #appMenuOptions .menu-section-label {
+      padding: 0.5rem 0.75rem 0.25rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    #netWorthBar .net-worth-split { color: var(--text-muted); }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--silver-color) 16%, transparent);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--color-savings);
+      transition: width 320ms ease;
+    }
+    .goal-card { border: 1px solid var(--border-color); border-radius: 1.1rem; padding: 1rem; }
+    .goal-card:hover { border-color: var(--silver-color); }
+    #movementDialog .toggle-option[data-type="transfer"][aria-pressed="true"] {
+      background-color: var(--color-savings-soft) !important;
+      border-color: var(--color-savings) !important;
+      color: var(--color-savings) !important;
+    }
+    .mode-option[aria-pressed="true"] {
+      background-color: var(--color-primary-soft) !important;
+      color: var(--color-primary-text) !important;
+      font-weight: 600;
+    }
+    .direction-option {
+      background-color: var(--bg-body) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .direction-option[aria-pressed="true"] {
+      background-color: var(--color-savings-soft) !important;
+      border-color: var(--color-savings) !important;
+      color: var(--color-savings) !important;
+    }
+    @media (max-width: 380px) {
+      #savingsActions .savings-action > span[aria-hidden="true"] { display: none; }
     }
     @media (max-width: 640px) {
       .chart-wrap { height: 240px; }
@@ -323,9 +461,11 @@
       #headerPeriodControls {
         width: 100%;
         display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) auto;
         gap: 0.5rem;
       }
+      #addMenuWrap { display: contents; }
+      #appMenu > button { width: 46px; height: 46px; }
       #periodMode {
         width: 100%;
         max-width: none;
@@ -365,13 +505,13 @@
         gap: 0;
         padding: 0 !important;
         border-radius: 50%;
-        background-color: var(--color-income) !important;
-        color: #ffffff !important;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        background-color: var(--color-primary) !important;
+        color: var(--color-on-primary) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--color-primary-text) 40%, transparent);
         font-size: 1rem;
         line-height: 1 !important;
       }
-      #openAdd:hover { filter: brightness(1.1); }
+      #openAdd:hover { background-color: var(--color-primary-hover) !important; }
       #openAdd > .add-icon {
         display: none !important;
       }
@@ -381,6 +521,17 @@
         transform: none !important;
       }
       #openAdd > .add-label { display: none; }
+      #addMenu {
+        position: fixed !important;
+        right: 20px !important;
+        left: auto !important;
+        top: auto !important;
+        bottom: 92px !important;
+        width: 11.5rem;
+      }
+      #headerBrandControls { flex-wrap: wrap; }
+      #mainNav { order: 3; width: 100%; }
+      #mainNav .nav-tab { flex: 1; text-align: center; }
       #dashboard { padding-bottom: 90px !important; }
       #kpiSection {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -422,6 +573,55 @@
         flex-wrap: wrap;
         font-size: 0.7rem;
       }
+      /* Risparmi: stessa resa del primo riquadro di Disponibile */
+      #savingsKpi { margin-bottom: 1.5rem; }
+      #savingsKpi .kpi-card { padding: 1.25rem !important; }
+      #savingsKpi .kpi-label { font-size: 0.8rem; }
+      #savingsKpi .kpi-value {
+        margin-top: 1rem;
+        font-size: 1.85rem;
+        overflow-wrap: anywhere;
+      }
+      #savingsKpi .kpi-opening-row { gap: 0.5rem; }
+      #savingsKpi .kpi-opening { font-size: 0.7rem; }
+      #savingsKpi .kpi-change {
+        max-width: 100%;
+        flex-wrap: wrap;
+        font-size: 0.7rem;
+      }
+      /* Versa / Preleva / Obiettivo: barra fissa sotto il pollice, accanto al pulsante + */
+      #savingsActions {
+        position: fixed;
+        left: 12px;
+        right: 90px;
+        bottom: 24px;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        height: 58px;
+        padding: 5px;
+        border: 1px solid var(--border-color);
+        border-radius: 1.1rem;
+        background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+      #savingsActions .savings-action {
+        min-height: 0;
+        height: 100%;
+        padding: 0 0.4rem;
+        gap: 0.25rem;
+        border-radius: 0.8rem;
+        font-size: 0.8rem;
+      }
+      body.page-savings #dashboard { padding-bottom: 112px !important; }
+      body.page-savings #toast { bottom: 96px; }
+      .goal-card { padding: 0.9rem; }
+      #projectionHeader { flex-direction: column; align-items: stretch; }
+      #projectionHeader #projectionGoal { width: 100%; }
+      #mainNav .nav-tab { padding: 0.65rem 0.5rem; font-size: 0.9rem; }
       #categoryChartLayout {
         display: flex;
         flex-direction: column;
@@ -435,7 +635,8 @@
         width: 100%;
       }
       #expenseList > .group,
-      #incomeList > .group {
+      #incomeList > .group,
+      #transferList > .group {
         position: relative;
         display: grid !important;
         grid-template-areas: "title title edit delete" "badges date amount amount";
@@ -446,21 +647,26 @@
         padding: 12px 10px;
       }
       #expenseList > .group *,
-      #incomeList > .group * {
+      #incomeList > .group *,
+      #transferList > .group * {
         position: static !important;
       }
       #expenseList > .group > .movement-icon,
-      #incomeList > .group > .movement-icon {
+      #incomeList > .group > .movement-icon,
+      #transferList > .group > .movement-icon {
         display: none;
       }
       #expenseList > .group > .movement-info,
       #incomeList > .group > .movement-info,
+      #transferList > .group > .movement-info,
       #expenseList .movement-heading,
-      #incomeList .movement-heading {
+      #incomeList .movement-heading,
+      #transferList .movement-heading {
         display: contents;
       }
       #expenseList .movement-title,
-      #incomeList .movement-title {
+      #incomeList .movement-title,
+      #transferList .movement-title {
         grid-area: title;
         min-width: 0;
         width: 100%;
@@ -469,14 +675,16 @@
         white-space: nowrap;
       }
       #expenseList .movement-meta,
-      #incomeList .movement-meta {
+      #incomeList .movement-meta,
+      #transferList .movement-meta {
         display: flex;
         grid-area: date;
         min-width: max-content;
         align-items: center;
       }
       #expenseList .movement-badges,
-      #incomeList .movement-badges {
+      #incomeList .movement-badges,
+      #transferList .movement-badges {
         display: flex;
         grid-area: badges;
         min-width: 0;
@@ -486,12 +694,14 @@
         overflow: hidden;
       }
       #expenseList .movement-date,
-      #incomeList .movement-date {
+      #incomeList .movement-date,
+      #transferList .movement-date {
         margin: 0;
         white-space: nowrap;
       }
       #expenseList .movement-badge,
-      #incomeList .movement-badge {
+      #incomeList .movement-badge,
+      #transferList .movement-badge {
         min-width: 0;
         flex: 0 1 auto;
         overflow: hidden;
@@ -499,7 +709,8 @@
         white-space: nowrap;
       }
       #expenseList .movement-amount,
-      #incomeList .movement-amount {
+      #incomeList .movement-amount,
+      #transferList .movement-amount {
         grid-area: amount;
         align-self: end;
         justify-self: end;
@@ -508,12 +719,14 @@
         white-space: nowrap;
       }
       #expenseList .edit-movement,
-      #incomeList .edit-movement {
+      #incomeList .edit-movement,
+      #transferList .edit-movement {
         grid-area: edit;
         justify-self: end;
       }
       #expenseList .delete-movement,
-      #incomeList .delete-movement {
+      #incomeList .delete-movement,
+      #transferList .delete-movement {
         grid-area: delete;
         justify-self: end;
       }
@@ -597,69 +810,94 @@
   </style>
 </head>
 <body class="app-bg min-h-screen antialiased">
-  <div id="authScreen" class="grid place-items-center px-4 py-10" aria-label="Accesso a Bilancio">
-    <div class="auth-panel p-6 sm:p-8">
-      <a href="#" class="mb-8 flex items-center gap-3" aria-label="Bilancio">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-positive text-ink">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5M14.5 7.5H20V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div id="authScreen" class="grid place-items-center px-4 py-4" aria-label="Accesso a Bilancio">
+    <div class="auth-panel p-5 sm:p-7">
+      <a href="#" class="auth-brand mb-5 flex items-center gap-3" aria-label="Bilancio">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5M14.5 7.5H20V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="text-xl font-semibold tracking-tight">Bilancio.</span>
+        <span class="text-lg font-semibold tracking-tight">Bilancio.</span>
       </a>
       <div id="loginView">
-        <h1 class="text-xl font-semibold">Accedi al tuo account</h1>
-        <p class="mt-1 text-sm text-muted">I tuoi dati finanziari, sincronizzati in sicurezza.</p>
-        <form id="loginForm" class="mt-6 space-y-4">
-          <label class="block text-sm text-muted">Email
-            <input id="loginEmail" type="email" autocomplete="email" class="field mt-2" placeholder="nome@email.it" required>
+        <h1 class="text-lg font-semibold sm:text-xl">Accedi al tuo account</h1>
+        <p class="auth-subtitle mt-1 text-sm text-muted">I tuoi dati, salvati nel tuo account e disponibili su ogni dispositivo.</p>
+        <form id="loginForm" class="auth-form mt-4 space-y-3">
+          <label class="block text-sm text-muted">Email o username
+            <input id="loginEmail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" class="field mt-1.5" placeholder="nome@email.it oppure mario" required>
           </label>
-          <label class="block text-sm text-muted">Password
-            <span class="relative mt-2 block">
+          <div>
+            <div class="flex items-center justify-between gap-3 text-sm text-muted">
+              <label for="loginPassword">Password</label>
+              <button id="showResetView" type="button" class="text-xs font-medium text-primary hover:underline">Password dimenticata?</button>
+            </div>
+            <span class="relative mt-1.5 block">
               <input id="loginPassword" type="password" autocomplete="current-password" class="field pr-20" placeholder="La tua password" required>
               <button type="button" class="password-toggle text-xs font-medium" data-toggle-password="loginPassword" aria-label="Mostra password" aria-pressed="false">Mostra</button>
             </span>
-          </label>
-          <button id="signInButton" type="submit" class="w-full rounded-xl bg-positive px-4 py-3 text-sm font-bold text-ink transition hover:brightness-110">Accedi</button>
+          </div>
+          <button id="signInButton" type="submit" class="btn-primary w-full rounded-xl px-4 py-3 text-sm">Accedi</button>
         </form>
-        <div class="my-5 flex items-center gap-3 text-xs text-muted"><span class="h-px flex-1 bg-line"></span><span>oppure</span><span class="h-px flex-1 bg-line"></span></div>
-        <button id="googleLoginButton" type="button" class="google-sign-in secondary-control w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold transition hover:bg-white/5">
-          <span class="mr-2" aria-hidden="true">G</span>Accedi con Google
-        </button>
-        <p class="mt-6 text-center text-sm text-muted">Non hai un account?
-          <button id="showRegisterView" type="button" class="font-semibold text-positive hover:underline">Registrati</button>
+        <div class="auth-divider my-3 flex items-center gap-3 text-xs text-muted"><span class="h-px flex-1 bg-line"></span><span>oppure</span><span class="h-px flex-1 bg-line"></span></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="googleLoginButton" type="button" class="google-sign-in secondary-control rounded-xl border border-line px-2 py-3 text-sm font-semibold transition hover:bg-white/5">
+            <span class="mr-1.5" aria-hidden="true">G</span>Google
+          </button>
+          <button id="guestLoginButton" type="button" class="secondary-control rounded-xl border border-line px-2 py-3 text-sm font-semibold transition hover:bg-white/5">
+            Entra come ospite
+          </button>
+        </div>
+        <p class="mt-2 text-center text-[11px] text-muted">Da ospite i dati restano solo su questo dispositivo.</p>
+        <p class="auth-switch mt-4 text-center text-sm text-muted">Non hai un account?
+          <button id="showRegisterView" type="button" class="font-semibold text-primary hover:underline">Registrati</button>
         </p>
       </div>
       <div id="registerView" class="hidden">
-        <h1 class="text-xl font-semibold">Crea il tuo account</h1>
-        <p class="mt-1 text-sm text-muted">Registrati per sincronizzare i tuoi dati.</p>
-        <form id="registerForm" class="mt-6 space-y-4">
-          <label class="block text-sm text-muted">Email
-            <input id="registerEmail" type="email" autocomplete="email" class="field mt-2" placeholder="nome@email.it" required>
+        <h1 class="text-lg font-semibold sm:text-xl">Crea il tuo account</h1>
+        <p class="auth-subtitle mt-1 text-sm text-muted">Con un’email o anche solo uno username.</p>
+        <form id="registerForm" class="auth-form mt-4 space-y-3">
+          <label class="block text-sm text-muted">Email o username
+            <input id="registerEmail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" class="field mt-1.5" placeholder="nome@email.it oppure mario" required>
+            <span class="mt-1 block text-[11px] leading-snug text-muted">Username: 3–30 tra lettere, numeri, . _ - · Senza email non potrai recuperare la password.</span>
           </label>
           <label class="block text-sm text-muted">Password
-            <span class="relative mt-2 block">
+            <span class="relative mt-1.5 block">
               <input id="registerPassword" type="password" autocomplete="new-password" class="field pr-20" placeholder="Almeno 6 caratteri" minlength="6" required>
               <button type="button" class="password-toggle text-xs font-medium" data-toggle-password="registerPassword" aria-label="Mostra password" aria-pressed="false">Mostra</button>
             </span>
           </label>
-          <label class="block text-sm text-muted">Conferma Password
-            <span class="relative mt-2 block">
+          <label class="block text-sm text-muted">Conferma password
+            <span class="relative mt-1.5 block">
               <input id="registerPasswordConfirm" type="password" autocomplete="new-password" class="field pr-20" placeholder="Ripeti la password" minlength="6" required>
               <button type="button" class="password-toggle text-xs font-medium" data-toggle-password="registerPasswordConfirm" aria-label="Mostra password" aria-pressed="false">Mostra</button>
             </span>
           </label>
-          <button id="registerButton" type="submit" class="w-full rounded-xl bg-positive px-4 py-3 text-sm font-bold text-ink transition hover:brightness-110">Registrati</button>
+          <button id="registerButton" type="submit" class="btn-primary w-full rounded-xl px-4 py-3 text-sm">Registrati</button>
         </form>
-        <div class="my-5 flex items-center gap-3 text-xs text-muted"><span class="h-px flex-1 bg-line"></span><span>oppure</span><span class="h-px flex-1 bg-line"></span></div>
+        <div class="auth-divider my-3 flex items-center gap-3 text-xs text-muted"><span class="h-px flex-1 bg-line"></span><span>oppure</span><span class="h-px flex-1 bg-line"></span></div>
         <button id="googleRegisterButton" type="button" class="google-sign-in secondary-control w-full rounded-xl border border-line px-4 py-3 text-sm font-semibold transition hover:bg-white/5">
           <span class="mr-2" aria-hidden="true">G</span>Accedi con Google
         </button>
-        <p class="mt-6 text-center text-sm text-muted">Hai già un account?
-          <button id="showLoginView" type="button" class="font-semibold text-positive hover:underline">Accedi</button>
+        <p class="auth-switch mt-4 text-center text-sm text-muted">Hai già un account?
+          <button id="showLoginView" type="button" class="font-semibold text-primary hover:underline">Accedi</button>
         </p>
       </div>
-      <p id="authMessage" class="mt-4 min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
-      <button id="retryLoadButton" type="button" class="mt-2 hidden text-sm text-positive underline">Riprova il caricamento</button>
-      <p id="firebaseConfigNotice" class="mt-4 hidden rounded-xl border border-line p-3 text-xs leading-relaxed text-muted">
+      <div id="resetView" class="hidden">
+        <h1 class="text-lg font-semibold sm:text-xl">Recupera la password</h1>
+        <p class="auth-subtitle mt-1 text-sm text-muted">Scrivi l’email del tuo account: ti mandiamo un link per sceglierne una nuova.</p>
+        <form id="resetForm" class="auth-form mt-4 space-y-3">
+          <label class="block text-sm text-muted">Email
+            <input id="resetEmail" type="email" autocomplete="email" class="field mt-1.5" placeholder="nome@email.it" required>
+          </label>
+          <button id="resetButton" type="submit" class="btn-primary w-full rounded-xl px-4 py-3 text-sm">Invia il link</button>
+        </form>
+        <p class="mt-3 text-xs leading-relaxed text-muted">Gli account creati solo con uno username non hanno un’email a cui mandare il link: dopo l’accesso usa “Aggiungi un’email” nel menu ⋮.</p>
+        <p class="auth-switch mt-4 text-center text-sm text-muted">Ti sei ricordato la password?
+          <button id="backToLoginView" type="button" class="font-semibold text-primary hover:underline">Accedi</button>
+        </p>
+      </div>
+      <p id="authMessage" class="mt-3 text-sm text-muted empty:hidden" role="status" aria-live="polite"></p>
+      <button id="retryLoadButton" type="button" class="mt-2 hidden text-sm text-primary underline">Riprova il caricamento</button>
+      <p id="firebaseConfigNotice" class="mt-3 hidden rounded-xl border border-line p-3 text-xs leading-relaxed text-muted">
         Configurazione Firebase non disponibile: verifica i dati del progetto nel blocco <code>firebaseConfig</code> in index.html.
       </p>
     </div>
@@ -668,28 +906,15 @@
     <header id="dashboardHeader" class="mb-8 flex flex-nowrap items-center justify-between gap-2">
       <div id="headerBrandControls" class="flex min-w-0 items-center gap-2">
         <a href="#" class="flex items-center gap-3" aria-label="Bilancio, pagina iniziale">
-          <span class="grid h-10 w-10 place-items-center rounded-xl bg-positive text-ink">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-primary">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5 9.2 12l3.3 3.2L20 7.5M14.5 7.5H20V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
           <span id="brandTitle" class="block text-base font-semibold tracking-tight">Bilancio</span>
         </a>
-        <div id="themeMenu" class="relative">
-          <button id="themeToggle" type="button" class="flex items-center gap-1 rounded-lg px-2 py-2 text-xs transition hover:bg-white/5" aria-label="Tema" aria-haspopup="menu" aria-expanded="false">
-            <span>Tema</span><span aria-hidden="true">▾</span>
-          </button>
-          <div id="themeMenuOptions" class="absolute right-0 mt-2 hidden w-52 overflow-hidden rounded-xl p-1" role="menu" aria-label="Scegli tema">
-            <button type="button" class="w-full rounded-lg px-3 py-2.5 text-left text-sm" role="menuitemradio" data-theme-option="main" aria-checked="true">
-              <span class="block font-medium">Principale</span><span class="mt-0.5 block text-xs text-muted">Scuro, Blu/Arancio</span>
-            </button>
-            <button type="button" class="w-full rounded-lg px-3 py-2.5 text-left text-sm" role="menuitemradio" data-theme-option="classic" aria-checked="false">
-              <span class="block font-medium">Classico</span><span class="mt-0.5 block text-xs text-muted">Scuro, Rosso/Verde</span>
-            </button>
-            <button type="button" class="w-full rounded-lg px-3 py-2.5 text-left text-sm" role="menuitemradio" data-theme-option="light" aria-checked="false">
-              <span class="block font-medium">Chiaro</span><span class="mt-0.5 block text-xs text-muted">Bianco, Rosso/Verde</span>
-            </button>
-          </div>
-        </div>
-        <button id="logoutButton" type="button" class="secondary-control rounded-lg border border-line px-3 py-2 text-sm transition hover:bg-white/5">Esci</button>
+        <nav id="mainNav" class="flex items-center gap-2" aria-label="Sezioni">
+          <button type="button" class="nav-tab" data-page="available" aria-pressed="true">Disponibile</button>
+          <button type="button" class="nav-tab" data-page="savings" aria-pressed="false">Risparmi</button>
+        </nav>
       </div>
       <div id="headerPeriodControls" class="flex min-w-0 flex-nowrap items-center gap-2">
         <label class="sr-only" for="periodMode">Intervallo del bilancio</label>
@@ -706,12 +931,53 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
-        <button id="openAdd" class="flex h-11 items-center gap-2 rounded-xl bg-positive px-4 text-sm font-bold text-ink transition hover:bg-[#FFB52E]">
-          <span class="add-icon text-xl leading-none">+</span><span class="fab-svg-icon hidden" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: auto;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span><span class="add-label">Aggiungi</span>
-        </button>
+        <div id="addMenuWrap" class="relative">
+          <button id="openAdd" class="btn-primary flex h-11 items-center gap-2 rounded-xl px-4 text-sm" aria-haspopup="menu" aria-expanded="false" aria-label="Aggiungi movimento">
+            <span class="add-icon text-xl leading-none">+</span><span class="fab-svg-icon hidden" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; margin: auto;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span><span class="add-label">Aggiungi</span>
+          </button>
+          <div id="addMenu" class="absolute right-0 mt-2 hidden w-44 p-1" role="menu" aria-label="Tipo di movimento">
+            <button type="button" role="menuitem" data-add="expense" class="flex items-center gap-2.5"><span class="expense-dot h-2.5 w-2.5 shrink-0 rounded-full"></span>Spesa</button>
+            <button type="button" role="menuitem" data-add="income" class="flex items-center gap-2.5"><span class="h-2.5 w-2.5 shrink-0 rounded-full bg-positive"></span>Introito</button>
+            <button type="button" role="menuitem" data-add="transfer" class="flex items-center gap-2.5"><span class="savings-dot h-2.5 w-2.5 shrink-0 rounded-full"></span>Risparmio</button>
+          </div>
+        </div>
+        <div id="appMenu" class="relative">
+          <button id="appMenuToggle" type="button" class="secondary-control grid h-11 w-11 place-items-center rounded-xl border border-line transition hover:bg-white/5 hover:text-white" aria-label="Menu" aria-haspopup="menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg>
+          </button>
+          <div id="appMenuOptions" class="absolute right-0 mt-2 hidden w-56 p-1" role="menu" aria-label="Menu applicazione">
+            <p class="menu-section-label">Tema</p>
+            <button type="button" role="menuitemradio" data-theme-option="main" aria-checked="true">
+              <span class="block font-medium">Principale</span><span class="mt-0.5 block text-xs text-muted">Scuro, Blu/Arancio</span>
+            </button>
+            <button type="button" role="menuitemradio" data-theme-option="classic" aria-checked="false">
+              <span class="block font-medium">Classico</span><span class="mt-0.5 block text-xs text-muted">Scuro, Rosso/Verde</span>
+            </button>
+            <button type="button" role="menuitemradio" data-theme-option="light" aria-checked="false">
+              <span class="block font-medium">Chiaro</span><span class="mt-0.5 block text-xs text-muted">Bianco, Rosso/Verde</span>
+            </button>
+            <div class="my-1 h-px bg-line"></div>
+            <p id="accountEmail" class="menu-section-label truncate"></p>
+            <button id="upgradeGuestButton" type="button" role="menuitem" class="hidden font-medium text-primary">Crea un account e salva i dati</button>
+            <button id="addEmailButton" type="button" role="menuitem" class="hidden font-medium text-primary">Aggiungi un’email</button>
+            <button id="logoutButton" type="button" role="menuitem" class="font-medium">Esci</button>
+          </div>
+        </div>
       </div>
     </header>
 
+    <section id="netWorthBar" class="card-box mb-6 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5" aria-label="Patrimonio totale">
+      <div class="min-w-0">
+        <p class="text-sm text-muted">Patrimonio totale</p>
+        <p id="netWorthValue" class="tabular mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">—</p>
+      </div>
+      <div class="net-worth-split flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
+        <span class="flex items-center gap-2"><span class="accent-dot h-2 w-2 rounded-full"></span>Disponibile <strong id="netWorthAvailable" class="tabular font-semibold text-white">—</strong></span>
+        <span class="flex items-center gap-2"><span class="savings-dot h-2 w-2 rounded-full"></span>Risparmi <strong id="netWorthSavings" class="tabular font-semibold text-white">—</strong></span>
+      </div>
+    </section>
+
+    <div id="pageAvailable">
     <section id="kpiSection" aria-label="Riepilogo del periodo" class="mb-6 grid grid-cols-3 gap-2 md:gap-4">
       <article class="card-box kpi-card p-5 sm:p-6">
         <div class="flex items-center justify-between">
@@ -756,13 +1022,13 @@
       </article>
       <article class="card-box min-w-0 p-5 sm:p-6">
         <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
-          <div><h2 class="font-semibold">Andamento risparmi</h2><p class="mt-1 text-xs text-muted">L’evoluzione del tuo saldo</p></div>
-          <div class="card-box flex rounded-lg p-1" role="group" aria-label="Vista andamento risparmi">
+          <div><h2 class="font-semibold">Andamento del saldo</h2><p class="mt-1 text-xs text-muted">L’evoluzione del tuo disponibile</p></div>
+          <div class="card-box flex rounded-lg p-1" role="group" aria-label="Vista andamento del saldo">
             <button class="view-option rounded-md px-2.5 py-1.5 text-xs text-muted" data-view="monthly" aria-pressed="true">Mensile</button>
             <button class="view-option rounded-md px-2.5 py-1.5 text-xs text-muted" data-view="weekly" aria-pressed="false">Settimanale</button>
           </div>
         </div>
-        <div class="chart-wrap"><canvas id="savingsChart" aria-label="Grafico andamento dei risparmi"></canvas><div id="savingsEmpty" class="absolute inset-0 hidden grid place-content-center text-center"><span class="text-sm text-muted">Nessun movimento registrato</span><span class="mt-1 text-xs text-muted">L’andamento apparirà qui</span></div></div>
+        <div class="chart-wrap"><canvas id="savingsChart" aria-label="Grafico dell’andamento del saldo"></canvas><div id="savingsEmpty" class="absolute inset-0 hidden grid place-content-center text-center"><span class="text-sm text-muted">Nessun movimento registrato</span><span class="mt-1 text-xs text-muted">L’andamento apparirà qui</span></div></div>
       </article>
     </section>
 
@@ -777,6 +1043,16 @@
       </article>
     </section>
 
+    <section id="transferSection" class="mb-6 hidden">
+      <article class="card-box min-w-0 p-5 sm:p-6">
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <div><h2 class="font-semibold">Trasferimenti ai risparmi</h2><p id="transferSubtitle" class="mt-1 text-xs text-muted"></p></div>
+          <span class="savings-surface rounded-full px-2.5 py-1 text-xs font-medium text-savings">Non sono spese né introiti</span>
+        </div>
+        <div id="transferList" class="max-h-[320px] space-y-1 overflow-y-auto scrollbar-thin"></div>
+      </article>
+    </section>
+
     <section class="card-box overflow-hidden">
       <div class="flex flex-col gap-5 border-b border-line p-5 sm:p-6 xl:flex-row xl:items-end xl:justify-between">
         <div>
@@ -785,15 +1061,16 @@
         </div>
       </div>
       <div class="tracking-table-scroll scrollbar-thin overflow-x-auto">
-        <table id="weeklyTable" class="card-box w-full min-w-[780px] border-collapse text-left text-xs sm:text-sm">
+        <table id="weeklyTable" class="card-box w-full min-w-[880px] border-collapse text-left text-xs sm:text-sm">
           <thead class="bg-[#050505] text-[10px] uppercase tracking-wider text-muted sm:text-[11px]">
             <tr id="weeklyTableHead">
               <th class="table-cell font-medium">Settimana</th>
-              <th class="table-cell text-right font-medium">Risparmio</th>
+              <th class="table-cell text-right font-medium">Saldo</th>
               <th class="table-cell text-right font-medium">Var Settimanale</th>
               <th class="table-cell text-right font-medium">Var Percentuale</th>
               <th class="table-cell text-right font-medium">Spese</th>
               <th class="table-cell text-right font-medium">Introiti</th>
+              <th class="table-cell text-right font-medium">Risparmi</th>
             </tr>
           </thead>
           <tbody id="weeklyRows" class="divide-y divide-line"></tbody>
@@ -802,8 +1079,63 @@
       </div>
       <p id="trackingDescription" class="border-t border-line px-5 py-3 text-xs text-muted sm:px-6">Le settimane seguono il calendario da lunedì a domenica; la prima e l’ultima possono essere parziali. Il riepilogo confronta il saldo di fine mese con quello del mese precedente.</p>
     </section>
+    </div>
+
+    <div id="pageSavings" class="hidden">
+      <section id="savingsKpi" aria-label="Riepilogo dei risparmi" class="mb-6">
+        <article class="card-box kpi-card p-5 sm:p-6">
+          <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div class="min-w-0 lg:flex-1">
+              <div class="flex items-center justify-between lg:justify-start lg:gap-3">
+                <p class="kpi-label text-sm text-muted">Totale risparmiato</p>
+                <span class="icon-silver kpi-icon grid h-9 w-9 place-items-center rounded-xl bg-white/[.04]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 11a7 7 0 0 1 7-7h1a6 6 0 0 1 6 6v1l2 1v3h-3l-1 2v2h-3v-2h-3v2H8v-2a7 7 0 0 1-3-5.5V11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15.5" cy="10.5" r="1" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <p id="savingsTotalValue" class="kpi-value tabular mt-4 text-3xl font-semibold tracking-tight text-savings sm:text-4xl">—</p>
+              <div class="kpi-opening-row mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p class="kpi-opening text-xs text-muted">Risparmi a inizio periodo: <span id="savingsOpeningValue" class="tabular text-white">—</span></p>
+                <button id="editSavingsOpening" class="secondary-control rounded-md px-2 py-1 text-xs transition hover:bg-white/5 hover:text-white">Modifica</button>
+              </div>
+              <div id="savingsChange" class="kpi-change mt-4 inline-flex items-center gap-1.5 rounded-lg bg-white/[.04] px-2.5 py-1.5 text-xs font-medium tabular"></div>
+            </div>
+            <div id="savingsActions" class="grid grid-cols-3 gap-2" role="group" aria-label="Azioni sui risparmi">
+              <button id="savingsDeposit" type="button" class="savings-action btn-primary"><span aria-hidden="true">+</span> Versa</button>
+              <button id="savingsWithdraw" type="button" class="savings-action savings-action-secondary"><span aria-hidden="true">−</span> Preleva</button>
+              <button id="addGoal" type="button" class="savings-action savings-action-secondary"><span aria-hidden="true">◎</span> Obiettivo</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card-box mb-6 p-5 sm:p-6" aria-label="Obiettivi di risparmio">
+        <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+          <div><h2 class="font-semibold">Obiettivi (salvadanai)</h2><p class="mt-1 text-xs text-muted">Quanto manca e quanto mettere da parte ogni mese</p></div>
+          <span id="goalsUnassigned" class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted"></span>
+        </div>
+        <div id="goalsList" class="grid gap-4 md:grid-cols-2"></div>
+      </section>
+
+      <section aria-label="Grafici dei risparmi" class="mb-6 grid gap-4 lg:grid-cols-2">
+        <article class="card-box min-w-0 p-5 sm:p-6">
+          <div class="mb-5"><h2 class="font-semibold">Totale risparmiato nel tempo</h2><p class="mt-1 text-xs text-muted">Quanto hai accumulato mese dopo mese</p></div>
+          <div class="chart-wrap"><canvas id="savingsTotalChart" aria-label="Grafico ad area del totale risparmiato"></canvas><div id="savingsTotalEmpty" class="absolute inset-0 hidden grid place-content-center text-center"><span class="text-sm text-muted">Nessun risparmio registrato</span><span class="mt-1 text-xs text-muted">Versa nei risparmi per iniziare</span></div></div>
+        </article>
+        <article class="card-box min-w-0 p-5 sm:p-6">
+          <div class="mb-5"><h2 class="font-semibold">Versato e prelevato</h2><p class="mt-1 text-xs text-muted">Confronto mensile dei trasferimenti</p></div>
+          <div class="chart-wrap"><canvas id="savingsFlowChart" aria-label="Grafico a barre di versamenti e prelievi"></canvas><div id="savingsFlowEmpty" class="absolute inset-0 hidden grid place-content-center text-center"><span class="text-sm text-muted">Nessun trasferimento registrato</span></div></div>
+        </article>
+        <article class="card-box min-w-0 p-5 sm:p-6 lg:col-span-2">
+          <div id="projectionHeader" class="mb-5 flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0"><h2 class="font-semibold">Proiezione verso l’obiettivo</h2><p id="projectionDetail" class="mt-1 text-xs text-muted">Al ritmo attuale</p></div>
+            <select id="projectionGoal" class="field w-auto py-2 text-xs" aria-label="Obiettivo da proiettare"></select>
+          </div>
+          <div class="chart-wrap"><canvas id="projectionChart" aria-label="Grafico della proiezione verso l’obiettivo"></canvas><div id="projectionEmpty" class="absolute inset-0 hidden grid place-content-center text-center"><span class="text-sm text-muted">Nessun obiettivo da proiettare</span><span class="mt-1 text-xs text-muted">Crea un obiettivo e versa almeno una volta</span></div></div>
+        </article>
+      </section>
+    </div>
     <footer class="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-      <span>I tuoi dati restano salvati in questo browser.</span>
+      <span>I tuoi dati sono salvati nel tuo account e sincronizzati su ogni dispositivo in cui accedi.</span>
       <div id="footerActions" class="flex flex-wrap items-center gap-3">
         <button id="exportData" type="button" class="transition hover:text-white">Esporta dati</button>
         <button id="importData" type="button" class="transition hover:text-white">Importa dati</button>
@@ -817,13 +1149,22 @@
     <form id="movementForm" class="p-6 sm:p-7">
       <p id="quickAddNotice" class="hidden mb-5 px-3 py-2 text-sm" role="status">✨ Dati pre-compilati automaticamente — Controlla e premi Salva</p>
       <div class="mb-6 flex items-start justify-between"><div><h2 id="movementDialogTitle" class="text-lg font-semibold">Aggiungi movimento</h2><p class="mt-1 text-sm text-muted">Registra una spesa o un nuovo introito.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m18 6-12 12M6 6l12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-      <div class="mb-5 grid grid-cols-2 gap-3">
-        <button type="button" class="toggle-option rounded-xl border border-line py-3 text-sm font-medium text-muted" data-type="expense" aria-pressed="true">Spesa (-)</button>
-        <button type="button" class="toggle-option rounded-xl border border-line py-3 text-sm font-medium text-muted" data-type="income" aria-pressed="false">Introito (+)</button>
+      <div class="mb-5 grid grid-cols-3 gap-2">
+        <button type="button" class="toggle-option rounded-xl border border-line px-1 py-3 text-sm font-medium text-muted" data-type="expense" aria-pressed="true">Spesa (-)</button>
+        <button type="button" class="toggle-option rounded-xl border border-line px-1 py-3 text-sm font-medium text-muted" data-type="income" aria-pressed="false">Introito (+)</button>
+        <button type="button" class="toggle-option rounded-xl border border-line px-1 py-3 text-sm font-medium text-muted" data-type="transfer" aria-pressed="false">Risparmio (→)</button>
       </div>
       <input id="movementType" type="hidden" value="expense">
+      <input id="transferDirection" type="hidden" value="deposit">
       <div class="space-y-4">
-        <label class="block text-sm text-muted">Categoria<select id="categoryInput" class="field mt-2" required></select></label>
+        <div id="transferFields" class="hidden space-y-4">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" class="direction-option rounded-xl border border-line px-2 py-3 text-sm font-medium text-muted" data-direction="deposit" aria-pressed="true">Versa<span class="mt-0.5 block text-[10px] font-normal opacity-80">Disponibile → Risparmi</span></button>
+            <button type="button" class="direction-option rounded-xl border border-line px-2 py-3 text-sm font-medium text-muted" data-direction="withdrawal" aria-pressed="false">Preleva<span class="mt-0.5 block text-[10px] font-normal opacity-80">Risparmi → Disponibile</span></button>
+          </div>
+          <label class="block text-sm text-muted">Obiettivo (facoltativo)<select id="transferGoal" class="field mt-2"></select></label>
+        </div>
+        <label id="categoryField" class="block text-sm text-muted">Categoria<select id="categoryInput" class="field mt-2" required></select></label>
         <input id="customCategoryInput" type="text" class="field mt-2 hidden" placeholder="Specifica qui..." maxlength="30" aria-label="Specifica la categoria">
         <label class="block text-sm text-muted">Descrizione<input id="descriptionInput" class="field mt-2" type="text" maxlength="100" placeholder="es. Spesa settimanale" required></label>
         <div id="paymentFields" class="space-y-4">
@@ -841,8 +1182,24 @@
           <label class="block text-sm text-muted">Importo (€)<input id="amountInput" class="field tabular mt-2" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
           <label class="block text-sm text-muted">Data<input id="dateInput" class="field mt-2" type="date" required></label>
         </div>
+        <div id="setAsideFields" class="hidden space-y-3 rounded-xl border border-line p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-medium">Metti da parte</span>
+            <label id="setAsideAutoField" class="flex items-center gap-2 text-xs text-muted" title="Se attiva, questa quota viene proposta a ogni nuovo introito"><input id="setAsideAuto" type="checkbox" class="h-4 w-4"><span>Automatico</span></label>
+          </div>
+          <div class="flex gap-2">
+            <input id="setAsideInput" class="field tabular" type="number" min="0" step="0.01" placeholder="0" aria-label="Quanto mettere da parte">
+            <div class="card-box flex shrink-0 rounded-xl p-1" role="group" aria-label="Unità">
+              <button type="button" class="mode-option aside-mode rounded-lg px-3 py-1.5 text-xs text-muted" data-mode="amount" aria-pressed="false">€</button>
+              <button type="button" class="mode-option aside-mode rounded-lg px-3 py-1.5 text-xs text-muted" data-mode="percent" aria-pressed="true">%</button>
+            </div>
+          </div>
+          <label class="block text-xs text-muted">Assegna a un obiettivo<select id="setAsideGoal" class="field mt-1.5"></select></label>
+          <p id="setAsidePreview" class="text-xs text-muted"></p>
+          <p id="setAsideAutoHint" class="text-[11px] text-muted">Con “Automatico” attivo, quota, unità e obiettivo vengono ricordati e proposti già compilati a ogni nuovo introito.</p>
+        </div>
       </div>
-      <div class="mt-7 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm transition hover:text-white">Annulla</button><button id="movementSubmit" type="submit" class="rounded-xl bg-positive px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-[#FFB52E]">Salva movimento</button></div>
+      <div class="mt-7 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm transition hover:text-white">Annulla</button><button id="movementSubmit" type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva movimento</button></div>
     </form>
   </dialog>
 
@@ -850,9 +1207,71 @@
     <form id="balanceForm" class="p-6 sm:p-7">
       <div class="mb-5 flex items-start justify-between"><div><h2 id="balanceDialogTitle" class="text-lg font-semibold">Saldo a inizio mese</h2><p id="balanceDialogMonth" class="mt-1 text-sm text-muted"></p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
       <label class="block text-sm text-muted">Importo (€)<input id="openingInput" class="field tabular mt-2" type="number" step="0.01" required></label>
-      <div class="mt-6 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="rounded-xl bg-positive px-5 py-2.5 text-sm font-bold text-ink hover:bg-[#FFB52E]">Salva saldo</button></div>
+      <div class="mt-6 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva saldo</button></div>
     </form>
   </dialog>
+  <dialog id="goalDialog" class="modal-box card-box w-[min(100%-2rem,460px)] p-0 shadow-2xl">
+    <form id="goalForm" class="p-6 sm:p-7">
+      <div class="mb-5 flex items-start justify-between"><div><h2 id="goalDialogTitle" class="text-lg font-semibold">Nuovo obiettivo</h2><p class="mt-1 text-sm text-muted">Un salvadanaio con una cifra da raggiungere.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div class="space-y-4">
+        <label class="block text-sm text-muted">Nome<input id="goalName" class="field mt-2" type="text" maxlength="40" placeholder="es. Vacanza, Auto, Fondo emergenza" required></label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-sm text-muted">Cifra da raggiungere (€)<input id="goalTarget" class="field tabular mt-2" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+          <label class="block text-sm text-muted">Scadenza (facoltativa)<input id="goalDeadline" class="field mt-2" type="date"></label>
+        </div>
+      </div>
+      <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <button id="goalDelete" type="button" class="hidden rounded-xl border border-line px-4 py-2.5 text-sm text-negative transition hover:bg-white/5">Elimina</button>
+        <button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button>
+        <button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva obiettivo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="upgradeDialog" class="modal-box card-box w-[min(100%-2rem,440px)] p-0 shadow-2xl">
+    <form id="upgradeForm" class="p-6 sm:p-7">
+      <div class="mb-5 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Crea il tuo account</h2><p class="mt-1 text-sm text-muted">I dati inseriti da ospite restano tutti e saranno disponibili su ogni dispositivo.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div class="space-y-4">
+        <label class="block text-sm text-muted">Email o username
+          <input id="upgradeIdentifier" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" class="field mt-2" placeholder="nome@email.it oppure mario" required>
+        </label>
+        <label class="block text-sm text-muted">Password
+          <input id="upgradePassword" type="password" autocomplete="new-password" class="field mt-2" placeholder="Almeno 6 caratteri" minlength="6" required>
+        </label>
+        <label class="block text-sm text-muted">Conferma password
+          <input id="upgradePasswordConfirm" type="password" autocomplete="new-password" class="field mt-2" placeholder="Ripeti la password" minlength="6" required>
+        </label>
+        <p id="upgradeMessage" class="min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
+      </div>
+      <div class="mt-4 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button id="upgradeSubmit" type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Crea account</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="addEmailDialog" class="modal-box card-box w-[min(100%-2rem,440px)] p-0 shadow-2xl">
+    <form id="addEmailForm" class="p-6 sm:p-7">
+      <div class="mb-5 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Aggiungi un’email</h2><p class="mt-1 text-sm text-muted">Ti servirà per recuperare la password.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div class="space-y-4">
+        <label class="block text-sm text-muted">Email
+          <input id="addEmailAddress" type="email" autocomplete="email" class="field mt-2" placeholder="nome@email.it" required>
+        </label>
+        <label class="block text-sm text-muted">Password attuale
+          <input id="addEmailPassword" type="password" autocomplete="current-password" class="field mt-2" placeholder="Per confermare che sei tu" required>
+        </label>
+        <p class="rounded-xl border border-line p-3 text-xs leading-relaxed text-muted">Ti mandiamo un link di conferma. Dopo averlo aperto, accederai con <strong class="text-white">questa email</strong> e la stessa password: lo username non funzionerà più. I tuoi dati restano tutti.</p>
+        <p id="addEmailMessage" class="min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
+      </div>
+      <div class="mt-4 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button id="addEmailSubmit" type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Invia conferma</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="savingsOpeningDialog" class="modal-box card-box w-[min(100%-2rem,420px)] p-0 shadow-2xl">
+    <form id="savingsOpeningForm" class="p-6 sm:p-7">
+      <div class="mb-5 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Risparmi già accumulati</h2><p class="mt-1 text-sm text-muted">Quanto avevi da parte prima di usare Bilancio.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <label class="block text-sm text-muted">Importo (€)<input id="savingsOpeningInput" class="field tabular mt-2" type="number" step="0.01" required></label>
+      <div class="mt-6 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva</button></div>
+    </form>
+  </dialog>
+
   <div id="toast" class="card-box pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-3 px-4 py-3 text-sm opacity-0 shadow-xl transition-all" role="status" aria-live="polite"></div>
 
   <script type="module">
@@ -863,6 +1282,12 @@
       GoogleAuthProvider,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      signInAnonymously,
+      linkWithCredential,
+      EmailAuthProvider,
+      sendPasswordResetEmail,
+      verifyBeforeUpdateEmail,
+      reauthenticateWithCredential,
       signOut,
       onAuthStateChanged
     } from 'https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js';
@@ -923,6 +1348,7 @@
         try {
           firebaseApp = initializeApp(firebaseConfig);
           auth = getAuth(firebaseApp);
+          auth.languageCode = 'it';
           db = getFirestore(firebaseApp);
           googleProvider = new GoogleAuthProvider();
         } catch (error) {
@@ -950,7 +1376,9 @@
           { category: 'Svago & Hobby', keywords: ['bar', 'caffe', 'caffè', 'ristorante', 'pizzeria', 'pub', 'birreria', 'mcdonald', 'burger king', 'kfc', 'poke', 'sushi', 'deliveroo', 'glovo', 'just eat', 'cinema', 'teatro', 'bowling', 'discoteca', 'spotify', 'netflix', 'amazon prime', 'disney', 'playstation', 'steam', 'calcetto', 'palestra', 'halloween', 'aperitivo', 'cena'] },
           { category: 'Vestiario', keywords: ['zara', 'h&m', 'pull&bear', 'bershka', 'stradivarius', 'uniqlo', 'zalando', 'vinted', 'nike', 'adidas', 'decathlon', 'calzedonia', 'intimissimi', 'ovs', 'abbigliamento', 'scarpe', 'maglioni', 'vestiti'] },
           { category: 'Viaggi', keywords: ['hotel', 'booking', 'airbnb', 'hostel', 'ostello', 'b&b', 'albergo', 'viaggio', 'vacanza', 'museo', 'torino', 'roma', 'milano', 'napoli'] },
-          { category: 'Altro / Imprevisti', keywords: ['farmacia', 'medico', 'dentista', 'ortopantomografia', 'visita', 'ospedale', 'analisi', 'università', 'universita', 'tasse', 'bolletta', 'luce', 'gas', 'internet', 'iliad', 'tim', 'vodafone', 'wind', 'amazon', 'tabacchi', 'poste'] }
+          { category: 'Sanità', keywords: ['farmacia', 'medico', 'dentista', 'ortopantomografia', 'visita', 'ospedale', 'analisi'] },
+          { category: 'Università & Studio', keywords: ['università', 'universita', 'tasse', 'libri', 'fotocopie'] },
+          { category: 'Bollette & Utenze', keywords: ['bolletta', 'luce', 'gas', 'internet', 'iliad', 'tim', 'vodafone', 'wind'] }
         ],
         income: [
           { category: 'Stipendio / Lavoretti', keywords: ['stipendio', 'lavoro', 'paga', 'fattura', 'compenso', 'lezione', 'ripetizioni'] },
@@ -993,9 +1421,35 @@
           ['altro', 'Altro']
         ])
       };
-      const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+      const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
+      // Formato euro con il punto delle migliaia sempre presente (1.978,88 €).
+      // Intl in italiano omette il separatore sotto i 10.000, quindi lo si costruisce a mano.
+      const money = {
+        format(value) {
+          const number = Number(value);
+          if (!Number.isFinite(number)) return '—';
+          const rounded = Math.round(Math.abs(number) * 100) / 100;
+          const [integerPart, decimalPart] = rounded.toFixed(2).split('.');
+          const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          const sign = number < 0 && rounded !== 0 ? '-' : '';
+          return `${sign}${grouped},${decimalPart} €`;
+        }
+      };
       const signedMoney = value => value > 0 ? `+${money.format(value)}` : value < 0 ? `-${money.format(Math.abs(value))}` : money.format(0);
       const signedPercent = value => value > 0 ? `+${value.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : value < 0 ? `-${Math.abs(value).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%` : '0,0%';
+      // Sotto questa base (o oltre questa variazione) la percentuale non è significativa:
+      // si mostra solo la variazione in euro.
+      const MIN_PERCENT_BASE = 100;
+      const MAX_PERCENT_SHOWN = 200;
+      function percentIsMeaningful(delta, base) {
+        if (!Number.isFinite(base) || !Number.isFinite(delta)) return false;
+        const absBase = Math.abs(base);
+        if (absBase < MIN_PERCENT_BASE) return false;
+        return Math.abs(delta / absBase * 100) <= MAX_PERCENT_SHOWN;
+      }
+      const percentOf = (delta, base) => delta / Math.abs(base) * 100;
+      const percentSuffix = (delta, base) => percentIsMeaningful(delta, base) ? `<span>(${signedPercent(percentOf(delta, base))})</span>` : '';
+      const percentCell = (delta, base) => percentIsMeaningful(delta, base) ? signedPercent(percentOf(delta, base)) : '—';
       const monthKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
       const parseMonth = key => { const [year, month] = key.split('-').map(Number); return new Date(year, month - 1, 1); };
       const dateKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -1013,8 +1467,14 @@
       let selectedMonth = monthKey(now);
       let periodMode = 'month';
       let savingsView = 'monthly';
+      let currentPage = 'available';
+      let editingGoalId = null;
+      let projectionGoalId = '';
       let categoryChart;
       let savingsChart;
+      let savingsTotalChart;
+      let savingsFlowChart;
+      let projectionChart;
       let toastTimer;
       let editingMovementId = null;
       let categoryTouched = false;
@@ -1023,13 +1483,49 @@
       let authLoadSequence = 0;
       let saveQueue = Promise.resolve();
 
-      function makeEmptyState() { return { version: 3, openingBalances: {}, movements: [] }; }
+      function defaultSettings() {
+        return {
+          savingsOpening: 0,
+          autoSave: { enabled: false, mode: 'percent', value: 10, goalId: '' }
+        };
+      }
+
+      function makeEmptyState() {
+        return { version: 4, openingBalances: {}, movements: [], goals: [], settings: defaultSettings() };
+      }
 
       function normalizeState(value) {
         if (!value || !Array.isArray(value.movements) || !value.openingBalances || typeof value.openingBalances !== 'object' || Array.isArray(value.openingBalances)) {
           throw new Error('I dati dell’account non hanno un formato valido.');
         }
-        return { version: 3, openingBalances: value.openingBalances, movements: value.movements };
+        const isPlainObject = item => Boolean(item) && typeof item === 'object' && !Array.isArray(item);
+        const rawSettings = isPlainObject(value.settings) ? value.settings : {};
+        const rawAutoSave = isPlainObject(rawSettings.autoSave) ? rawSettings.autoSave : {};
+        const autoSaveValue = Number(rawAutoSave.value);
+        const openingValue = Number(rawSettings.savingsOpening);
+        const goals = Array.isArray(value.goals)
+          ? value.goals.filter(isPlainObject).map(goal => ({
+              id: typeof goal.id === 'string' && goal.id.trim() ? goal.id : newId(),
+              name: String(goal.name || 'Obiettivo').slice(0, 40),
+              target: Number.isFinite(Number(goal.target)) && Number(goal.target) > 0 ? Number(goal.target) : 0,
+              deadline: typeof goal.deadline === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(goal.deadline) ? goal.deadline : ''
+            }))
+          : [];
+        return {
+          version: 4,
+          openingBalances: value.openingBalances,
+          movements: value.movements,
+          goals,
+          settings: {
+            savingsOpening: Number.isFinite(openingValue) ? openingValue : 0,
+            autoSave: {
+              enabled: Boolean(rawAutoSave.enabled),
+              mode: rawAutoSave.mode === 'amount' ? 'amount' : 'percent',
+              value: Number.isFinite(autoSaveValue) && autoSaveValue > 0 ? autoSaveValue : 10,
+              goalId: typeof rawAutoSave.goalId === 'string' ? rawAutoSave.goalId : ''
+            }
+          }
+        };
       }
 
       function normalizeBackupState(value) {
@@ -1037,8 +1533,10 @@
         const validMovement = movement => {
           if (!movement || typeof movement !== 'object' || Array.isArray(movement)) return false;
           if (typeof movement.id !== 'string' || !movement.id.trim()) return false;
-          if (!['expense', 'income'].includes(movement.type)) return false;
-          if (typeof movement.category !== 'string' || !movement.category.trim()) return false;
+          if (!['expense', 'income', 'transfer'].includes(movement.type)) return false;
+          if (movement.type === 'transfer') {
+            if (!['deposit', 'withdrawal'].includes(movement.direction)) return false;
+          } else if (typeof movement.category !== 'string' || !movement.category.trim()) return false;
           if (typeof movement.description !== 'string' || !movement.description.trim()) return false;
           if (typeof movement.amount !== 'number' || !Number.isFinite(movement.amount) || movement.amount <= 0) return false;
           if (typeof movement.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(movement.date)) return false;
@@ -1063,7 +1561,8 @@
 
         let legacyState = null;
         let legacyKey = null;
-        for (const key of LEGACY_STORAGE_KEYS) {
+        // I vecchi dati locali non vengono spostati in un account ospite: potrebbe andare perso.
+        for (const key of user.isAnonymous ? [] : LEGACY_STORAGE_KEYS) {
           const raw = localStorage.getItem(key);
           if (!raw) continue;
           try {
@@ -1091,14 +1590,60 @@
       }
 
       function setAuthBusy(isBusy) {
-        ['signInButton', 'registerButton', 'googleLoginButton', 'googleRegisterButton'].forEach(id => {
+        ['signInButton', 'registerButton', 'googleLoginButton', 'googleRegisterButton', 'guestLoginButton'].forEach(id => {
           document.getElementById(id).disabled = isBusy || !firebaseReady;
         });
       }
 
+      // Firebase accetta solo email: uno username diventa un indirizzo interno al progetto,
+      // mai mostrato e a cui non viene inviato nulla.
+      const USERNAME_DOMAIN = `users.${firebaseConfig.authDomain}`;
+      const USERNAME_PATTERN = /^[a-z0-9._-]{3,30}$/;
+      function resolveLoginIdentifier(rawValue) {
+        const value = String(rawValue || '').trim();
+        if (value.includes('@')) {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new Error('Controlla l’indirizzo email.');
+          return value;
+        }
+        const username = value.toLocaleLowerCase('it-IT');
+        if (!USERNAME_PATTERN.test(username)) {
+          throw new Error('Lo username deve avere 3–30 caratteri tra lettere, numeri, punto, trattino e trattino basso.');
+        }
+        return `${username}@${USERNAME_DOMAIN}`;
+      }
+      function accountLabel(user) {
+        if (!user) return '';
+        if (user.isAnonymous) return 'Ospite';
+        const email = user.email || '';
+        const suffix = `@${USERNAME_DOMAIN}`;
+        return email.endsWith(suffix) ? email.slice(0, -suffix.length) : (email || 'Account');
+      }
+
+      const FIREBASE_ERROR_MESSAGES = {
+        'auth/invalid-credential': 'Email/username o password non corretti.',
+        'auth/invalid-login-credentials': 'Email/username o password non corretti.',
+        'auth/wrong-password': 'Email/username o password non corretti.',
+        'auth/user-not-found': 'Email/username o password non corretti.',
+        'auth/invalid-email': 'Controlla l’email o lo username.',
+        'auth/email-already-in-use': 'Questa email o questo username è già registrato.',
+        'auth/credential-already-in-use': 'Questa email o questo username è già registrato.',
+        'auth/weak-password': 'La password deve avere almeno 6 caratteri.',
+        'auth/too-many-requests': 'Troppi tentativi. Riprova tra qualche minuto.',
+        'auth/network-request-failed': 'Connessione assente. Controlla la rete e riprova.',
+        'auth/popup-closed-by-user': 'Accesso con Google annullato.',
+        'auth/operation-not-allowed': 'Questo metodo di accesso non è abilitato nel progetto Firebase.',
+        'auth/admin-restricted-operation': 'L’accesso come ospite non è abilitato nel progetto Firebase.',
+        'auth/missing-email': 'Scrivi l’indirizzo email.',
+        'auth/requires-recent-login': 'Per sicurezza esci e rientra, poi riprova.',
+        'auth/user-token-expired': 'La sessione è scaduta: accedi di nuovo.',
+        'auth/user-mismatch': 'La password non corrisponde a questo account.'
+      };
+      function isUsernameAccount(user) {
+        return Boolean(user?.email && user.email.endsWith(`@${USERNAME_DOMAIN}`));
+      }
       function firebaseErrorMessage(error) {
         console.error('Operazione Firebase non riuscita:', error);
-        return error?.message || 'Si è verificato un errore durante la connessione a Firebase.';
+        return FIREBASE_ERROR_MESSAGES[error?.code] || error?.message || 'Si è verificato un errore durante la connessione a Firebase.';
       }
 
       function loadAuthenticatedState(user) {
@@ -1111,6 +1656,7 @@
           if (currentSequence !== authLoadSequence || auth.currentUser?.uid !== user.uid) return;
           activeUser = user;
           state = loadedState;
+          updateAccountMenu(user);
           document.getElementById('authScreen').classList.add('hidden');
           document.getElementById('dashboard').classList.remove('hidden');
           render();
@@ -1160,7 +1706,7 @@
       }
       function guessCategory(title, type) {
         const normalizedTitle = normalizeSearchText(title);
-        if (!normalizedTitle) return type === 'expense' ? 'Altro / Imprevisti' : 'Altre entrate';
+        if (!normalizedTitle) return null;
 
         const matchingMovements = state.movements
           .filter(movement => movement?.type === type && typeof movement.description === 'string' && typeof movement.category === 'string')
@@ -1179,7 +1725,7 @@
           const normalizedKeyword = normalizeSearchText(keyword);
           return ` ${normalizedTitle} `.includes(` ${normalizedKeyword} `);
         }));
-        return keywordMatch?.category || (type === 'expense' ? 'Altro / Imprevisti' : 'Altre entrate');
+        return keywordMatch?.category || null;
       }
       function showToast(message) {
         const toast = document.getElementById('toast');
@@ -1193,20 +1739,23 @@
       function periodMovements() {
         return periodMode === 'year' ? movementsForYear(parseMonth(selectedMonth).getFullYear()) : movementsForMonth(selectedMonth);
       }
-      function monthTotals(key) {
-        const list = movementsForMonth(key);
-        return {
-          income: list.filter(item => item.type === 'income').reduce((sum, item) => sum + item.amount, 0),
-          expense: list.filter(item => item.type === 'expense').reduce((sum, item) => sum + item.amount, 0)
-        };
+      function flowsOf(list) {
+        const totals = { income: 0, expense: 0, deposit: 0, withdrawal: 0 };
+        list.forEach(item => {
+          const amount = Number(item.amount) || 0;
+          if (item.type === 'income') totals.income += amount;
+          else if (item.type === 'expense') totals.expense += amount;
+          else if (item.type === 'transfer') {
+            if (item.direction === 'withdrawal') totals.withdrawal += amount;
+            else totals.deposit += amount;
+          }
+        });
+        totals.savingsNet = totals.deposit - totals.withdrawal;
+        totals.availableNet = totals.income - totals.expense - totals.savingsNet;
+        return totals;
       }
-      function totalsForYear(year) {
-        const list = movementsForYear(year);
-        return {
-          income: list.filter(item => item.type === 'income').reduce((sum, item) => sum + item.amount, 0),
-          expense: list.filter(item => item.type === 'expense').reduce((sum, item) => sum + item.amount, 0)
-        };
-      }
+      function monthTotals(key) { return flowsOf(movementsForMonth(key)); }
+      function totalsForYear(year) { return flowsOf(movementsForYear(year)); }
       function openingFor(key) {
         if (Object.hasOwn(state.openingBalances, key)) return Number(state.openingBalances[key]);
         const anchor = [
@@ -1218,18 +1767,68 @@
         let opening = Number(state.openingBalances[anchor] || 0);
         while (monthKey(cursor) < key) {
           const totals = monthTotals(monthKey(cursor));
-          opening += totals.income - totals.expense;
+          opening += totals.availableNet;
           cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
           const cursorKey = monthKey(cursor);
           if (cursorKey < key && Object.hasOwn(state.openingBalances, cursorKey)) opening = Number(state.openingBalances[cursorKey]);
         }
         return opening;
       }
-      function monthBalance(key) { const totals = monthTotals(key); return openingFor(key) + totals.income - totals.expense; }
+      function monthBalance(key) { return openingFor(key) + monthTotals(key).availableNet; }
       function yearOpening(year) { return openingFor(`${year}-01`); }
-      function yearBalance(year) {
-        const totals = totalsForYear(year);
-        return yearOpening(year) + totals.income - totals.expense;
+      function yearBalance(year) { return yearOpening(year) + totalsForYear(year).availableNet; }
+
+      function savingsOpeningAmount() { return Number(state.settings?.savingsOpening) || 0; }
+      function savingsTotalThrough(monthLimit) {
+        return state.movements.reduce((sum, item) => {
+          if (item.type !== 'transfer') return sum;
+          if (monthLimit && item.date.slice(0, 7) > monthLimit) return sum;
+          return sum + (item.direction === 'withdrawal' ? -(Number(item.amount) || 0) : (Number(item.amount) || 0));
+        }, savingsOpeningAmount());
+      }
+      function periodEndMonth() {
+        return periodMode === 'year' ? `${parseMonth(selectedMonth).getFullYear()}-12` : selectedMonth;
+      }
+      function periodStartMonth() {
+        return periodMode === 'year' ? `${parseMonth(selectedMonth).getFullYear()}-01` : selectedMonth;
+      }
+      function savingsAtPeriodEnd() { return savingsTotalThrough(periodEndMonth()); }
+      function savingsAtPeriodStart() {
+        const start = periodStartMonth();
+        const [year, month] = start.split('-').map(Number);
+        return savingsTotalThrough(monthKey(new Date(year, month - 2, 1)));
+      }
+      function goalProgress(goalId) {
+        return state.movements.reduce((sum, item) => {
+          if (item.type !== 'transfer' || item.goalId !== goalId) return sum;
+          return sum + (item.direction === 'withdrawal' ? -(Number(item.amount) || 0) : (Number(item.amount) || 0));
+        }, 0);
+      }
+      function assignedSavingsTotal() {
+        return state.goals.reduce((sum, goal) => sum + goalProgress(goal.id), 0);
+      }
+      function firstActivityMonth() {
+        const months = [
+          ...Object.keys(state.openingBalances || {}),
+          ...state.movements.map(item => String(item.date || '').slice(0, 7))
+        ].filter(Boolean).sort();
+        return months[0] || monthKey(now);
+      }
+      function firstSavingsMonth() {
+        const transferMonths = state.movements.filter(item => item.type === 'transfer').map(item => item.date.slice(0, 7)).sort();
+        if (savingsOpeningAmount() !== 0) return firstActivityMonth();
+        return transferMonths[0] || firstActivityMonth();
+      }
+      function monthsRange(limit = 12, first = firstActivityMonth()) {
+        const end = periodEndMonth();
+        const endDate = parseMonth(end);
+        const keys = [];
+        for (let offset = limit - 1; offset >= 0; offset--) {
+          const key = monthKey(new Date(endDate.getFullYear(), endDate.getMonth() - offset, 1));
+          if (key >= first && key <= end) keys.push(key);
+        }
+        if (!keys.length) keys.push(end);
+        return keys;
       }
       function periodTotals() {
         return periodMode === 'year' ? totalsForYear(parseMonth(selectedMonth).getFullYear()) : monthTotals(selectedMonth);
@@ -1256,16 +1855,7 @@
           const end = dateKey(endDate);
           const items = monthMovements.filter(item => item.date >= start && item.date <= end);
           if (items.length) {
-            weeks.push({
-              key: start,
-              number: weekNumber,
-              start,
-              end,
-              income: items.filter(item => item.type === 'income').reduce((sum, item) => sum + item.amount, 0),
-              expense: items.filter(item => item.type === 'expense').reduce((sum, item) => sum + item.amount, 0),
-              incomes: items.filter(item => item.type === 'income'),
-              expenses: items.filter(item => item.type === 'expense')
-            });
+            weeks.push({ key: start, number: weekNumber, start, end, ...flowsOf(items) });
           }
           startDate = new Date(endDate);
           startDate.setDate(startDate.getDate() + 1);
@@ -1274,26 +1864,36 @@
       }
       function weeklySnapshot(week, index, weeks) {
         const previous = index > 0 ? weeklySnapshot(weeks[index - 1], index - 1, weeks) : openingFor(selectedMonth);
-        return previous + week.income - week.expense;
+        return previous + week.availableNet;
       }
+      const LIST_TARGETS = { expense: 'expenseList', income: 'incomeList', transfer: 'transferList' };
+      const EMPTY_LABELS = { expense: 'movimento in uscita', income: 'introito', transfer: 'trasferimento' };
       function renderList(type, list) {
-        const target = document.getElementById(type === 'expense' ? 'expenseList' : 'incomeList');
+        const target = document.getElementById(LIST_TARGETS[type]);
         if (!list.length) {
-          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div><span class="text-sm text-muted">Nessun ${type === 'expense' ? 'movimento in uscita' : 'introito'} in questo ${periodMode === 'year' ? 'anno' : 'mese'}</span><p class="mt-1 text-xs text-muted">Aggiungi un movimento per visualizzarlo qui.</p></div></div>`;
+          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div><span class="text-sm text-muted">Nessun ${EMPTY_LABELS[type]} in questo ${periodMode === 'year' ? 'anno' : 'mese'}</span><p class="mt-1 text-xs text-muted">Aggiungi un movimento per visualizzarlo qui.</p></div></div>`;
           return;
         }
         const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
         target.innerHTML = sorted.map(item => {
-          const positive = type === 'income';
-          const paymentBadge = type === 'expense'
-            ? `<span class="movement-badge max-w-36 truncate rounded-md px-2 py-0.5 text-[10px]">${item.paymentMethod === 'card' ? `Carta: ${escapeHtml(item.cardName || '')}` : 'Contanti'}</span>`
-            : '';
+          const isTransfer = type === 'transfer';
+          const isDeposit = isTransfer && item.direction !== 'withdrawal';
+          const positive = type === 'income' || (isTransfer && !isDeposit);
+          const amountClass = isTransfer ? 'text-savings' : positive ? 'text-positive' : 'text-negative';
+          const iconClass = isTransfer ? 'savings-surface text-savings' : positive ? 'bg-positive/10 text-positive' : 'expense-surface text-negative';
+          const iconPath = isTransfer
+            ? (isDeposit ? 'M5 12h11m0 0-4-4m4 4-4 4M19 5v14' : 'M19 12H8m0 0 4-4m-4 4 4 4M5 5v14')
+            : (positive ? 'M12 19V5m-6 6 6-6 6 6' : 'M12 5v14m6-6-6 6-6-6');
+          const goal = isTransfer ? state.goals.find(entry => entry.id === item.goalId) : null;
+          const badges = isTransfer
+            ? `<span class="movement-badge max-w-32 truncate rounded-md px-2 py-0.5 text-[10px]">${isDeposit ? 'Versamento' : 'Prelievo'}</span>${goal ? `<span class="movement-badge max-w-36 truncate rounded-md px-2 py-0.5 text-[10px]">${escapeHtml(goal.name)}</span>` : ''}`
+            : `<span class="movement-badge max-w-32 truncate rounded-md px-2 py-0.5 text-[10px]">${escapeHtml(item.category)}</span>${type === 'expense' ? `<span class="movement-badge max-w-36 truncate rounded-md px-2 py-0.5 text-[10px]">${item.paymentMethod === 'card' ? `Carta: ${escapeHtml(item.cardName || '')}` : 'Contanti'}</span>` : ''}`;
           return `<div class="group flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-white/[.025]">
-            <span class="movement-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl ${positive ? 'bg-positive/10 text-positive' : 'expense-surface text-negative'}">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="${positive ? 'M12 19V5m-6 6 6-6 6 6' : 'M12 5v14m6-6-6 6-6-6'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="movement-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl ${iconClass}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="${iconPath}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <div class="movement-info min-w-0 flex-1"><div class="movement-heading flex flex-wrap items-center gap-2"><p class="movement-title truncate text-sm font-medium">${escapeHtml(item.description)}</p><div class="movement-badges contents flex flex-wrap items-center gap-2"><span class="movement-badge max-w-32 truncate rounded-md px-2 py-0.5 text-[10px]">${escapeHtml(item.category)}</span>${paymentBadge}</div></div><div class="movement-meta mt-1 flex items-center gap-2"><p class="movement-date text-xs text-muted">${formatDate(item.date)}</p></div></div>
-            <span class="movement-amount tabular whitespace-nowrap text-sm font-medium ${positive ? 'text-positive' : 'text-negative'}">${signedMoney(positive ? item.amount : -item.amount)}</span>
+            <div class="movement-info min-w-0 flex-1"><div class="movement-heading flex flex-wrap items-center gap-2"><p class="movement-title truncate text-sm font-medium">${escapeHtml(item.description)}</p><div class="movement-badges contents flex flex-wrap items-center gap-2">${badges}</div></div><div class="movement-meta mt-1 flex items-center gap-2"><p class="movement-date text-xs text-muted">${formatDate(item.date)}</p></div></div>
+            <span class="movement-amount tabular whitespace-nowrap text-sm font-medium ${amountClass}">${isTransfer ? `${isDeposit ? '→' : '←'} ${money.format(item.amount)}` : signedMoney(positive ? item.amount : -item.amount)}</span>
             <button class="edit-movement ml-1 rounded-lg p-2 text-muted opacity-70 transition hover:bg-white/5 hover:text-white focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100" data-id="${escapeHtml(item.id)}" aria-label="Modifica ${escapeHtml(item.description)}" title="Modifica movimento">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m14 5 5 5M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -1308,15 +1908,17 @@
         return {
           expense: styles.getPropertyValue('--color-expense').trim(),
           income: styles.getPropertyValue('--color-income').trim(),
+          savings: styles.getPropertyValue('--color-savings').trim(),
           textMain: styles.getPropertyValue('--text-main').trim(),
           textMuted: styles.getPropertyValue('--text-muted').trim(),
           background: styles.getPropertyValue('--bg-card').trim(),
           border: styles.getPropertyValue('--border-color').trim()
         };
       }
-      function getCategoryColors(count) {
+      function getCategoryColors(count, hasOther = false) {
         const theme = getThemeColors();
         return Array.from({ length: count }, (_, index) => {
+          if (hasOther && index === count - 1) return OTHER_CATEGORIES_COLOR;
           const color = COLORS[index % COLORS.length];
           if (color === '#D97706') return theme.income;
           if (color === '#2E90FA') return theme.expense;
@@ -1335,7 +1937,7 @@
       function updateChartsForTheme() {
         const theme = getThemeColors();
         if (categoryChart) {
-          const colors = getCategoryColors(categoryChart.data.datasets[0].data.length);
+          const colors = getCategoryColors(categoryChart.data.datasets[0].data.length, Boolean(categoryChart.$hasOther));
           categoryChart.data.datasets[0].backgroundColor = colors;
           categoryChart.data.datasets[0].borderColor = theme.background;
           document.querySelectorAll('.category-legend-dot').forEach((dot, index) => {
@@ -1349,10 +1951,10 @@
         }
         if (savingsChart) {
           const dataset = savingsChart.data.datasets[0];
-          dataset.borderColor = theme.income;
-          dataset.pointBackgroundColor = theme.income;
+          dataset.borderColor = theme.savings;
+          dataset.pointBackgroundColor = theme.savings;
           dataset.pointBorderColor = theme.background;
-          dataset.backgroundColor = savingsGradient(savingsChart.ctx, theme.income);
+          dataset.backgroundColor = savingsGradient(savingsChart.ctx, theme.savings);
           savingsChart.options.scales.x.ticks.color = theme.textMuted;
           savingsChart.options.scales.y.ticks.color = theme.textMuted;
           savingsChart.options.scales.y.grid.color = theme.border;
@@ -1363,30 +1965,82 @@
           savingsChart.update();
         }
       }
+      const MAX_CATEGORY_SLICES = 6;
+      const OTHER_CATEGORIES_LABEL = 'Altre';
+      const OTHER_CATEGORIES_COLOR = '#5B6170';
+      let otherCategoriesOpen = false;
+      const formatShare = (value, total) => `${(total ? value / total * 100 : 0).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`;
+      function legendRow(name, value, total, color, extraClass = '') {
+        return `<span class="category-legend-dot h-2.5 w-2.5 shrink-0 rounded-full" style="--legend-color:${color}"></span><span class="min-w-0 flex-1 truncate text-left text-xs text-muted ${extraClass}">${escapeHtml(name)}</span><span class="tabular text-right text-xs text-white">${money.format(value)}<span class="ml-1 text-muted">${formatShare(value, total)}</span></span>`;
+      }
+      function setOtherCategoriesOpen(open) {
+        otherCategoriesOpen = open;
+        const toggle = document.querySelector('#categoryLegend .legend-other-toggle');
+        const detail = document.getElementById('otherCategoriesDetail');
+        if (!toggle || !detail) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        detail.classList.toggle('hidden', !open);
+        toggle.querySelector('.legend-chevron').style.transform = open ? 'rotate(180deg)' : '';
+      }
       function renderCategoryChart(expenses) {
         const categories = new Map();
         expenses.forEach(item => categories.set(item.category, (categories.get(item.category) || 0) + item.amount));
         const entries = [...categories.entries()].sort((a, b) => b[1] - a[1]);
         const total = entries.reduce((sum, entry) => sum + entry[1], 0);
+        const hasOther = entries.length > MAX_CATEGORY_SLICES;
+        const shown = hasOther ? entries.slice(0, MAX_CATEGORY_SLICES - 1) : entries;
+        const others = hasOther ? entries.slice(MAX_CATEGORY_SLICES - 1) : [];
+        const othersTotal = others.reduce((sum, entry) => sum + entry[1], 0);
+        const slices = hasOther ? [...shown, [OTHER_CATEGORIES_LABEL, othersTotal]] : shown;
         document.getElementById('donutTotal').textContent = money.format(total);
         document.getElementById('categoryChart').classList.toggle('hidden', !entries.length);
         document.getElementById('donutCenter').classList.toggle('hidden', !entries.length);
         document.getElementById('categoryEmpty').classList.toggle('hidden', entries.length > 0);
-        const colors = getCategoryColors(entries.length);
-        document.getElementById('categoryLegend').innerHTML = entries.length ? entries.slice(0, 6).map(([name, value], index) => {
-          const percent = total ? value / total * 100 : 0;
-          return `<div class="flex items-center gap-2.5"><span class="category-legend-dot h-2.5 w-2.5 shrink-0 rounded-full" style="--legend-color:${colors[index]}"></span><span class="min-w-0 flex-1 truncate text-xs text-muted">${escapeHtml(name)}</span><span class="tabular text-right text-xs text-white">${money.format(value)}<span class="ml-1 text-muted">${percent.toLocaleString('it-IT', { maximumFractionDigits: 1 })}%</span></span></div>`;
-        }).join('') : '<p class="py-6 text-center text-xs text-muted">Nessuna spesa da mostrare</p>';
+        const colors = getCategoryColors(slices.length, hasOther);
+        const legend = document.getElementById('categoryLegend');
+        if (!entries.length) {
+          legend.innerHTML = '<p class="py-6 text-center text-xs text-muted">Nessuna spesa da mostrare</p>';
+        } else {
+          const rows = shown.map(([name, value], index) => `<div class="flex items-center gap-2.5">${legendRow(name, value, total, colors[index])}</div>`);
+          if (hasOther) {
+            rows.push(`<button type="button" class="legend-other-toggle -mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-lg px-1.5 py-1 transition hover:bg-white/5" aria-expanded="false" aria-controls="otherCategoriesDetail">${legendRow(`${OTHER_CATEGORIES_LABEL} (${others.length})`, othersTotal, total, colors[colors.length - 1], 'underline decoration-dotted underline-offset-2')}<svg class="legend-chevron shrink-0 text-muted transition-transform" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
+            rows.push(`<div id="otherCategoriesDetail" class="hidden space-y-2 border-l border-line pl-3.5">${others.map(([name, value]) => `<div class="flex items-center gap-2.5"><span class="min-w-0 flex-1 truncate text-xs text-muted">${escapeHtml(name)}</span><span class="tabular text-right text-xs text-white">${money.format(value)}<span class="ml-1 text-muted">${formatShare(value, total)}</span></span></div>`).join('')}</div>`);
+          }
+          legend.innerHTML = rows.join('');
+          setOtherCategoriesOpen(hasOther && otherCategoriesOpen);
+        }
         if (categoryChart) categoryChart.destroy();
         if (!entries.length) {
           categoryChart = undefined;
           return;
         }
+        const theme = getThemeColors();
         categoryChart = new Chart(document.getElementById('categoryChart'), {
           type: 'doughnut',
-          data: { labels: entries.map(entry => entry[0]), datasets: [{ data: entries.map(entry => entry[1]), backgroundColor: colors, borderColor: getThemeColors().background, borderWidth: 4, hoverOffset: 6 }] },
-          options: { responsive: true, maintainAspectRatio: false, cutout: '76%', plugins: { legend: { display: false }, tooltip: { backgroundColor: getThemeColors().background, borderColor: getThemeColors().border, titleColor: getThemeColors().textMuted, bodyColor: getThemeColors().textMain, borderWidth: 1, padding: 11, callbacks: { label: context => ` ${context.label}: ${money.format(context.raw)} (${total ? (context.raw / total * 100).toLocaleString('it-IT', { maximumFractionDigits: 1 }) : '0'}%)` } } } }
+          data: { labels: slices.map(entry => entry[0]), datasets: [{ data: slices.map(entry => entry[1]), backgroundColor: colors, borderColor: theme.background, borderWidth: 4, hoverOffset: 6 }] },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '76%',
+            onClick: (event, elements) => {
+              if (!hasOther || !elements.length) return;
+              if (elements[0].index === slices.length - 1) setOtherCategoriesOpen(!otherCategoriesOpen);
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: theme.background, borderColor: theme.border, titleColor: theme.textMuted, bodyColor: theme.textMain, borderWidth: 1, padding: 11,
+                callbacks: {
+                  label: context => ` ${context.label}: ${money.format(context.raw)} (${formatShare(context.raw, total)})`,
+                  afterLabel: context => hasOther && context.dataIndex === slices.length - 1
+                    ? others.map(([name, value]) => `   · ${name}: ${money.format(value)}`)
+                    : ''
+                }
+              }
+            }
+          }
         });
+        categoryChart.$hasOther = hasOther;
       }
       function renderSavingsChart() {
         const canvas = document.getElementById('savingsChart');
@@ -1402,26 +2056,34 @@
         const current = parseMonth(selectedMonth);
         let labels;
         let values;
+        // Il grafico parte dal primo mese con dati registrati (niente mesi vuoti a 0)
+        // e non va oltre il mese in corso.
+        const firstMonth = firstActivityMonth();
+        const lastMonth = monthKey(now);
+        const keepMonth = key => key >= firstMonth && key <= lastMonth;
         if (periodMode === 'year') {
           const year = current.getFullYear();
-          labels = Array.from({ length: 12 }, (_, index) => new Date(year, index, 1).toLocaleDateString('it-IT', { month: 'short' }));
-          values = Array.from({ length: 12 }, (_, index) => monthBalance(monthKey(new Date(year, index, 1))));
+          let monthKeys = Array.from({ length: 12 }, (_, index) => monthKey(new Date(year, index, 1))).filter(keepMonth);
+          if (!monthKeys.length) monthKeys = [`${year}-01`];
+          labels = monthKeys.map(key => parseMonth(key).toLocaleDateString('it-IT', { month: 'short' }));
+          values = monthKeys.map(key => monthBalance(key));
         } else if (savingsView === 'weekly') {
           const weeks = weeksFor(selectedMonth);
           labels = weeks.map(formatWeekLabel);
           values = weeks.map((week, index) => weeklySnapshot(week, index, weeks));
         } else {
-          const monthKeys = [];
+          let monthKeys = [];
           for (let offset = -5; offset <= 0; offset++) monthKeys.push(monthKey(new Date(current.getFullYear(), current.getMonth() + offset, 1)));
+          monthKeys = monthKeys.filter(key => key >= firstMonth || key === selectedMonth);
           labels = monthKeys.map(key => parseMonth(key).toLocaleDateString('it-IT', { month: 'short' }));
           values = monthKeys.map(key => monthBalance(key));
         }
         const context = document.getElementById('savingsChart').getContext('2d');
         const theme = getThemeColors();
-        const gradient = savingsGradient(context, theme.income);
+        const gradient = savingsGradient(context, theme.savings);
         savingsChart = new Chart(context, {
           type: 'line',
-          data: { labels, datasets: [{ data: values, borderColor: theme.income, backgroundColor: gradient, fill: true, tension: .38, borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: theme.income, pointBorderColor: theme.background, pointBorderWidth: 2 }] },
+          data: { labels, datasets: [{ data: values, borderColor: theme.savings, backgroundColor: gradient, fill: true, tension: .38, borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: theme.savings, pointBorderColor: theme.background, pointBorderWidth: 2 }] },
           options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' }, plugins: { legend: { display: false }, tooltip: { backgroundColor: theme.background, borderColor: theme.border, titleColor: theme.textMuted, bodyColor: theme.textMain, borderWidth: 1, padding: 11, callbacks: { label: context => ` ${money.format(context.raw)}` } } }, scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: theme.textMuted, maxRotation: 0 } }, y: { grid: { color: theme.border, borderDash: [3, 6] }, border: { display: false, dash: [3, 6] }, ticks: { color: theme.textMuted, maxTicksLimit: 5, callback: value => new Intl.NumberFormat('it-IT', { notation: 'compact', maximumFractionDigits: 1 }).format(value) } } } }
         });
       }
@@ -1433,9 +2095,9 @@
         const annualMovements = movementsForYear(year);
         const rows = document.getElementById('weeklyRows');
         const summary = document.getElementById('weeklySummary');
-        setTableHeaders(['Mese', 'Risparmio', 'Var Mensile', 'Var Percentuale', 'Spese', 'Introiti']);
+        setTableHeaders(['Mese', 'Saldo', 'Var Mensile', 'Var Percentuale', 'Spese', 'Introiti', 'Risparmi']);
         if (!annualMovements.length) {
-          rows.innerHTML = '<tr class="weekly-empty-row"><td class="table-cell py-10 text-center text-sm text-muted" colspan="6">Il riepilogo annuale apparirà qui dopo il primo movimento.</td></tr>';
+          rows.innerHTML = '<tr class="weekly-empty-row"><td class="table-cell py-10 text-center text-sm text-muted" colspan="7">Il riepilogo annuale apparirà qui dopo il primo movimento.</td></tr>';
           summary.innerHTML = '';
           return;
         }
@@ -1447,29 +2109,29 @@
           const previousKey = monthKey(new Date(year, index - 1, 1));
           const previous = monthBalance(previousKey);
           const delta = balance - previous;
-          const percent = previous === 0 ? 0 : delta / previous * 100;
           const totals = monthTotals(key);
           const deltaColor = delta > 0 ? 'text-positive' : delta < 0 ? 'text-negative' : 'text-white';
           return `<tr class="transition hover:bg-white/[.015]">
             <td class="table-cell whitespace-nowrap font-medium capitalize" data-label="Mese">${monthName}</td>
-            <td class="table-cell tabular text-right font-medium" data-label="Risparmio">${money.format(balance)}</td>
+            <td class="table-cell tabular text-right font-medium" data-label="Saldo">${money.format(balance)}</td>
             <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Mensile">${signedMoney(delta)}</td>
-            <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${signedPercent(percent)}</td>
+            <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${percentCell(delta, previous)}</td>
             <td class="table-cell tabular text-right ${totals.expense ? 'text-negative' : 'text-muted'}" data-label="Spese">${totals.expense ? `-${money.format(totals.expense)}` : money.format(0)}</td>
             <td class="table-cell tabular text-right ${totals.income ? 'text-positive' : 'text-muted'}" data-label="Introiti">${totals.income ? `+${money.format(totals.income)}` : money.format(0)}</td>
+            <td class="table-cell tabular text-right ${totals.savingsNet ? 'text-savings' : 'text-muted'}" data-label="Risparmi">${totals.savingsNet ? signedMoney(totals.savingsNet) : money.format(0)}</td>
           </tr>`;
         }).join('');
         const totals = totalsForYear(year);
         const balance = yearBalance(year);
         const previousBalance = yearBalance(year - 1);
         const delta = balance - previousBalance;
-        const percent = previousBalance === 0 ? 0 : delta / Math.abs(previousBalance) * 100;
         const deltaColor = delta > 0 ? 'text-positive' : delta < 0 ? 'text-negative' : 'text-white';
         summary.innerHTML = `<tr class="border-t border-line bg-[#050505] font-semibold">
-          <td class="table-cell" data-label="Mese">Riepilogo ${year}</td><td class="table-cell tabular text-right" data-label="Risparmio">${money.format(balance)}</td>
-          <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Mensile">${signedMoney(delta)}</td><td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${signedPercent(percent)}</td>
+          <td class="table-cell" data-label="Mese">Riepilogo ${year}</td><td class="table-cell tabular text-right" data-label="Saldo">${money.format(balance)}</td>
+          <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Mensile">${signedMoney(delta)}</td><td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${percentCell(delta, previousBalance)}</td>
           <td class="table-cell tabular text-right ${totals.expense ? 'text-negative' : 'text-muted'}" data-label="Spese">${totals.expense ? `-${money.format(totals.expense)}` : money.format(0)}</td>
           <td class="table-cell tabular text-right ${totals.income ? 'text-positive' : 'text-muted'}" data-label="Introiti">${totals.income ? `+${money.format(totals.income)}` : money.format(0)}</td>
+          <td class="table-cell tabular text-right ${totals.savingsNet ? 'text-savings' : 'text-muted'}" data-label="Risparmi">${totals.savingsNet ? signedMoney(totals.savingsNet) : money.format(0)}</td>
         </tr>`;
       }
       function renderWeeklyTable() {
@@ -1477,10 +2139,10 @@
           renderAnnualTable();
           return;
         }
-        setTableHeaders(['Settimana', 'Risparmio', 'Var Settimanale', 'Var Percentuale', 'Spese', 'Introiti']);
+        setTableHeaders(['Settimana', 'Saldo', 'Var Settimanale', 'Var Percentuale', 'Spese', 'Introiti', 'Risparmi']);
         const weeks = weeksFor(selectedMonth);
         if (!movementsForMonth(selectedMonth).length) {
-          document.getElementById('weeklyRows').innerHTML = '<tr class="weekly-empty-row"><td class="table-cell py-10 text-center text-sm text-muted" colspan="6">Il riepilogo settimanale apparirà qui dopo il primo movimento.</td></tr>';
+          document.getElementById('weeklyRows').innerHTML = '<tr class="weekly-empty-row"><td class="table-cell py-10 text-center text-sm text-muted" colspan="7">Il riepilogo settimanale apparirà qui dopo il primo movimento.</td></tr>';
           document.getElementById('weeklySummary').innerHTML = '';
           return;
         }
@@ -1488,34 +2150,35 @@
         document.getElementById('weeklyRows').innerHTML = weeks.map((week, index) => {
           const balance = weeklySnapshot(week, index, weeks);
           const delta = balance - previous;
-          const percent = previous === 0 ? 0 : delta / previous * 100;
           const savingsColor = delta > 0 ? 'text-positive' : delta < 0 ? 'text-negative' : 'text-white';
-          const percentColor = percent > 0 ? 'text-positive' : percent < 0 ? 'text-negative' : 'text-white';
+          const percentLabel = percentCell(delta, previous);
+          const percentColor = percentLabel === '—' ? 'text-muted' : delta > 0 ? 'text-positive' : delta < 0 ? 'text-negative' : 'text-white';
           previous = balance;
           return `<tr class="transition hover:bg-white/[.015]">
             <td class="table-cell whitespace-nowrap font-medium" data-label="Settimana">${formatWeekLabel(week)}</td>
-            <td class="table-cell tabular text-right font-medium" data-label="Risparmio">${money.format(balance)}</td>
+            <td class="table-cell tabular text-right font-medium" data-label="Saldo">${money.format(balance)}</td>
             <td class="table-cell tabular text-right ${savingsColor}" data-label="Var Settimanale">${signedMoney(delta)}</td>
-            <td class="table-cell tabular text-right ${percentColor}" data-label="Var Percentuale">${signedPercent(percent)}</td>
+            <td class="table-cell tabular text-right ${percentColor}" data-label="Var Percentuale">${percentLabel}</td>
             <td class="table-cell tabular text-right ${week.expense ? 'text-negative' : 'text-muted'}" data-label="Spese">${week.expense ? `-${money.format(week.expense)}` : money.format(0)}</td>
             <td class="table-cell tabular text-right ${week.income ? 'text-positive' : 'text-muted'}" data-label="Introiti">${week.income ? `+${money.format(week.income)}` : money.format(0)}</td>
+            <td class="table-cell tabular text-right ${week.savingsNet ? 'text-savings' : 'text-muted'}" data-label="Risparmi">${week.savingsNet ? signedMoney(week.savingsNet) : money.format(0)}</td>
           </tr>`;
         }).join('');
         const currentTotal = monthBalance(selectedMonth);
         const priorMonthKey = monthKey(new Date(parseMonth(selectedMonth).getFullYear(), parseMonth(selectedMonth).getMonth() - 1, 1));
         const priorTotal = monthBalance(priorMonthKey);
         const delta = currentTotal - priorTotal;
-        const percent = priorTotal === 0 ? 0 : delta / Math.abs(priorTotal) * 100;
         const deltaColor = delta > 0 ? 'text-positive' : delta < 0 ? 'text-negative' : 'text-white';
         const totals = monthTotals(selectedMonth);
         document.getElementById('weeklySummary').innerHTML = `<tr class="border-t border-line bg-[#050505] font-semibold">
-          <td class="table-cell" data-label="Settimana">Riepilogo mese</td><td class="table-cell tabular text-right" data-label="Risparmio">${money.format(currentTotal)}</td>
-          <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Settimanale">${signedMoney(delta)}</td><td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${signedPercent(percent)}</td>
+          <td class="table-cell" data-label="Settimana">Riepilogo mese</td><td class="table-cell tabular text-right" data-label="Saldo">${money.format(currentTotal)}</td>
+          <td class="table-cell tabular text-right ${deltaColor}" data-label="Var Settimanale">${signedMoney(delta)}</td><td class="table-cell tabular text-right ${deltaColor}" data-label="Var Percentuale">${percentCell(delta, priorTotal)}</td>
           <td class="table-cell tabular text-right ${totals.expense ? 'text-negative' : 'text-muted'}" data-label="Spese">${totals.expense ? `-${money.format(totals.expense)}` : money.format(0)}</td>
           <td class="table-cell tabular text-right ${totals.income ? 'text-positive' : 'text-muted'}" data-label="Introiti">${totals.income ? `+${money.format(totals.income)}` : money.format(0)}</td>
+          <td class="table-cell tabular text-right ${totals.savingsNet ? 'text-savings' : 'text-muted'}" data-label="Risparmi">${totals.savingsNet ? signedMoney(totals.savingsNet) : money.format(0)}</td>
         </tr>`;
       }
-      function render() {
+      function renderHeaderControls() {
         const date = parseMonth(selectedMonth);
         const year = date.getFullYear();
         const mobileMonth = window.matchMedia('(max-width: 768px)').matches;
@@ -1539,17 +2202,25 @@
           savingsView = 'monthly';
           document.querySelectorAll('.view-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === 'monthly')));
         }
+      }
+      function renderNetWorth() {
+        const available = periodBalance();
+        const savings = savingsAtPeriodEnd();
+        document.getElementById('netWorthValue').textContent = money.format(available + savings);
+        document.getElementById('netWorthAvailable').textContent = money.format(available);
+        document.getElementById('netWorthSavings').textContent = money.format(savings);
+      }
+      function renderAvailable() {
         const list = periodMovements();
         const totals = periodTotals();
         const start = periodOpening();
         const ending = periodBalance();
         const delta = ending - start;
-        const percent = start === 0 ? 0 : delta / Math.abs(start) * 100;
         document.getElementById('balanceValue').textContent = money.format(ending);
         document.getElementById('openingBalance').textContent = money.format(start);
         const change = document.getElementById('monthlyChange');
         change.className = `mt-4 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium tabular ${delta > 0 ? 'change-positive' : delta < 0 ? 'change-negative' : 'bg-white/[.04] text-muted'}`;
-        change.innerHTML = `<span aria-hidden="true">${delta > 0 ? '▲' : delta < 0 ? '▼' : '→'}</span><span>${signedMoney(delta)}</span><span>(${signedPercent(percent)})</span><span class="text-muted">${periodMode === 'year' ? 'quest’anno' : 'questo mese'}</span>`;
+        change.innerHTML = `<span aria-hidden="true">${delta > 0 ? '▲' : delta < 0 ? '▼' : '→'}</span><span>${signedMoney(delta)}</span>${percentSuffix(delta, start)}<span class="text-muted">${periodMode === 'year' ? 'quest’anno' : 'questo mese'}</span>`;
         document.getElementById('expenseValue').textContent = totals.expense ? `-${money.format(totals.expense)}` : money.format(0);
         document.getElementById('incomeValue').textContent = totals.income ? `+${money.format(totals.income)}` : money.format(0);
         const expenses = list.filter(item => item.type === 'expense');
@@ -1560,10 +2231,245 @@
         document.getElementById('incomeSubtitle').textContent = `${incomes.length} ${incomes.length === 1 ? 'movimento' : 'movimenti'} · ${money.format(totals.income)}`;
         renderList('expense', expenses);
         renderList('income', incomes);
+        const transfers = list.filter(item => item.type === 'transfer');
+        document.getElementById('transferSection').classList.toggle('hidden', !transfers.length);
+        if (transfers.length) {
+          renderList('transfer', transfers);
+          const net = totals.savingsNet;
+          document.getElementById('transferSubtitle').textContent = `${transfers.length} ${transfers.length === 1 ? 'trasferimento' : 'trasferimenti'} · versati ${money.format(totals.deposit)} · prelevati ${money.format(totals.withdrawal)} · netto ${signedMoney(net)}`;
+        }
         renderCategoryChart(expenses);
         renderSavingsChart();
         document.querySelector('#categoryCardLabel').textContent = periodMode === 'year' ? 'Quest’anno' : 'Questo mese';
         renderWeeklyTable();
+      }
+      function monthsUntil(dateString) {
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const days = (fromDateKey(dateString) - today) / 86400000;
+        return Math.max(1, Math.ceil(days / 30.44));
+      }
+      function monthlyTransferRate(goalId) {
+        const keys = monthsRange(6);
+        if (!keys.length) return 0;
+        const first = keys[0];
+        const last = keys[keys.length - 1];
+        let net = 0;
+        state.movements.forEach(item => {
+          if (item.type !== 'transfer') return;
+          if (goalId !== undefined && (item.goalId || '') !== goalId) return;
+          const key = item.date.slice(0, 7);
+          if (key < first || key > last) return;
+          net += item.direction === 'withdrawal' ? -(Number(item.amount) || 0) : (Number(item.amount) || 0);
+        });
+        return net / keys.length;
+      }
+      function addMonthsToToday(months) {
+        const target = new Date(now.getFullYear(), now.getMonth() + Math.ceil(months), 1);
+        return target.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+      }
+      function goalOptionsHtml(selected, placeholder = 'Nessun obiettivo (risparmio generale)') {
+        const options = [`<option value="">${placeholder}</option>`];
+        state.goals.forEach(goal => {
+          options.push(`<option value="${escapeHtml(goal.id)}"${goal.id === selected ? ' selected' : ''}>${escapeHtml(goal.name)}</option>`);
+        });
+        return options.join('');
+      }
+      function goalDonut(percent) {
+        const radius = 26;
+        const circumference = 2 * Math.PI * radius;
+        const filled = circumference * Math.min(1, Math.max(0, percent / 100));
+        return `<svg width="68" height="68" viewBox="0 0 68 68" class="shrink-0" aria-hidden="true">
+          <circle cx="34" cy="34" r="${radius}" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="8"/>
+          <circle cx="34" cy="34" r="${radius}" fill="none" stroke="var(--color-savings)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${filled.toFixed(2)} ${(circumference - filled).toFixed(2)}" transform="rotate(-90 34 34)"/>
+          <text x="34" y="38.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${Math.round(Math.min(999, percent))}%</text>
+        </svg>`;
+      }
+      function renderGoals() {
+        const container = document.getElementById('goalsList');
+        const totalSavings = savingsTotalThrough(periodEndMonth());
+        const unassigned = totalSavings - assignedSavingsTotal();
+        document.getElementById('goalsUnassigned').textContent = `Non assegnato: ${money.format(unassigned)}`;
+        if (!state.goals.length) {
+          container.innerHTML = '<p class="py-8 text-center text-sm text-muted md:col-span-2">Nessun obiettivo. Creane uno con “Nuovo obiettivo” per dividere i risparmi in salvadanai.</p>';
+          return;
+        }
+        container.innerHTML = state.goals.map(goal => {
+          const saved = goalProgress(goal.id);
+          const target = Number(goal.target) || 0;
+          const percent = target > 0 ? saved / target * 100 : 0;
+          const remaining = Math.max(0, target - saved);
+          const rate = monthlyTransferRate(goal.id);
+          let advice;
+          if (remaining <= 0) {
+            advice = '<span class="text-savings font-medium">Obiettivo raggiunto</span>';
+          } else if (goal.deadline) {
+            const months = monthsUntil(goal.deadline);
+            advice = `Ti servono <strong class="text-white">${money.format(remaining / months)}</strong> al mese per arrivarci entro il ${formatLongDate(goal.deadline)}`;
+          } else if (rate > 0) {
+            advice = `Al ritmo attuale (${money.format(rate)} al mese) arrivi entro <strong class="text-white">${addMonthsToToday(remaining / rate)}</strong>`;
+          } else {
+            advice = `Mancano <strong class="text-white">${money.format(remaining)}</strong>. Imposta una scadenza o inizia a versare per vedere una stima.`;
+          }
+          return `<article class="goal-card">
+            <div class="flex items-start gap-4">
+              ${goalDonut(percent)}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="truncate text-sm font-semibold">${escapeHtml(goal.name)}</h3>
+                  <button class="edit-goal secondary-control shrink-0 rounded-lg p-1.5 text-xs transition hover:bg-white/5 hover:text-white" data-goal="${escapeHtml(goal.id)}" aria-label="Modifica ${escapeHtml(goal.name)}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m14 5 5 5M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <p class="tabular mt-1 text-sm"><strong class="text-savings">${money.format(saved)}</strong> <span class="text-muted">di ${money.format(target)}</span></p>
+                <div class="progress-track mt-3"><div class="progress-fill" style="width:${Math.min(100, Math.max(0, percent)).toFixed(1)}%"></div></div>
+                <p class="mt-3 text-xs text-muted">${advice}</p>
+                ${goal.deadline ? `<p class="mt-1 text-xs text-muted">Scadenza: ${formatLongDate(goal.deadline)}</p>` : ''}
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+      }
+      function renderSavingsKpi() {
+        const endMonth = periodEndMonth();
+        const total = savingsTotalThrough(endMonth);
+        const start = savingsAtPeriodStart();
+        const delta = total - start;
+        document.getElementById('savingsTotalValue').textContent = money.format(total);
+        document.getElementById('savingsOpeningValue').textContent = money.format(start);
+        const change = document.getElementById('savingsChange');
+        change.className = `kpi-change mt-4 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium tabular ${delta > 0 ? 'change-positive' : delta < 0 ? 'change-negative' : 'bg-white/[.04] text-muted'}`;
+        change.innerHTML = `<span aria-hidden="true">${delta > 0 ? '▲' : delta < 0 ? '▼' : '→'}</span><span>${signedMoney(delta)}</span>${percentSuffix(delta, start)}<span class="text-muted">${periodMode === 'year' ? 'quest’anno' : 'questo mese'}</span>`;
+      }
+      function destroySavingsCharts() {
+        [savingsTotalChart, savingsFlowChart, projectionChart].forEach(chart => chart?.destroy());
+        savingsTotalChart = savingsFlowChart = projectionChart = undefined;
+      }
+      function baseChartOptions(theme, extra = {}) {
+        return {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { intersect: false, mode: 'index' },
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: theme.background, borderColor: theme.border, titleColor: theme.textMuted, bodyColor: theme.textMain, borderWidth: 1, padding: 11 }
+          },
+          scales: {
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: theme.textMuted, maxRotation: 0 } },
+            y: { grid: { color: theme.border }, border: { display: false }, ticks: { color: theme.textMuted, maxTicksLimit: 5 } }
+          },
+          ...extra
+        };
+      }
+      function renderSavingsCharts() {
+        destroySavingsCharts();
+        const theme = getThemeColors();
+        const keys = monthsRange(12, firstSavingsMonth());
+        const labels = keys.map(key => parseMonth(key).toLocaleDateString('it-IT', { month: 'short', year: '2-digit' }).replace('.', ''));
+        const hasTransfers = state.movements.some(item => item.type === 'transfer') || savingsOpeningAmount() !== 0;
+
+        document.getElementById('savingsTotalChart').classList.toggle('hidden', !hasTransfers);
+        document.getElementById('savingsTotalEmpty').classList.toggle('hidden', hasTransfers);
+        if (hasTransfers) {
+          const context = document.getElementById('savingsTotalChart').getContext('2d');
+          savingsTotalChart = new Chart(context, {
+            type: 'line',
+            data: { labels, datasets: [{ data: keys.map(key => savingsTotalThrough(key)), borderColor: theme.savings, backgroundColor: savingsGradient(context, theme.savings), fill: true, tension: .35, borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5, pointBackgroundColor: theme.savings, pointBorderColor: theme.background, pointBorderWidth: 2 }] },
+            options: baseChartOptions(theme)
+          });
+          savingsTotalChart.options.plugins.tooltip.callbacks = { label: item => ` ${money.format(item.raw)}` };
+          savingsTotalChart.options.scales.y.ticks.callback = value => new Intl.NumberFormat('it-IT', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+          savingsTotalChart.update();
+        }
+
+        const flows = keys.map(key => monthTotals(key));
+        const anyFlow = flows.some(item => item.deposit > 0 || item.withdrawal > 0);
+        document.getElementById('savingsFlowChart').classList.toggle('hidden', !anyFlow);
+        document.getElementById('savingsFlowEmpty').classList.toggle('hidden', anyFlow);
+        if (anyFlow) {
+          savingsFlowChart = new Chart(document.getElementById('savingsFlowChart'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                { label: 'Versato', data: flows.map(item => item.deposit), backgroundColor: theme.savings, borderRadius: 6, maxBarThickness: 26 },
+                { label: 'Prelevato', data: flows.map(item => item.withdrawal), backgroundColor: theme.textMuted, borderRadius: 6, maxBarThickness: 26 }
+              ]
+            },
+            options: baseChartOptions(theme, { plugins: { legend: { display: true, labels: { color: theme.textMuted, boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle' } }, tooltip: { backgroundColor: theme.background, borderColor: theme.border, titleColor: theme.textMuted, bodyColor: theme.textMain, borderWidth: 1, padding: 11, callbacks: { label: item => ` ${item.dataset.label}: ${money.format(item.raw)}` } } } })
+          });
+        }
+
+        renderProjectionChart(theme, keys, labels);
+      }
+      function renderProjectionChart(theme, keys, labels) {
+        const select = document.getElementById('projectionGoal');
+        if (!state.goals.some(goal => goal.id === projectionGoalId)) projectionGoalId = state.goals[0]?.id || '';
+        select.innerHTML = state.goals.map(goal => `<option value="${escapeHtml(goal.id)}"${goal.id === projectionGoalId ? ' selected' : ''}>${escapeHtml(goal.name)}</option>`).join('');
+        select.classList.toggle('hidden', !state.goals.length);
+        const goal = state.goals.find(entry => entry.id === projectionGoalId);
+        const rate = goal ? monthlyTransferRate(goal.id) : 0;
+        const saved = goal ? goalProgress(goal.id) : 0;
+        const remaining = goal ? Math.max(0, (Number(goal.target) || 0) - saved) : 0;
+        const canProject = Boolean(goal) && (remaining === 0 || rate > 0 || Boolean(goal.deadline));
+        document.getElementById('projectionChart').classList.toggle('hidden', !canProject);
+        document.getElementById('projectionEmpty').classList.toggle('hidden', canProject);
+        const detail = document.getElementById('projectionDetail');
+        if (!canProject) {
+          detail.textContent = goal ? 'Versa su questo obiettivo o imposta una scadenza per vedere la proiezione.' : 'Nessun obiettivo creato.';
+          return;
+        }
+        const monthlyRate = remaining > 0
+          ? (rate > 0 ? rate : remaining / monthsUntil(goal.deadline))
+          : 0;
+        const monthsNeeded = remaining > 0 ? Math.min(60, Math.ceil(remaining / monthlyRate)) : 0;
+        const history = keys.map(key => {
+          const value = state.movements.reduce((sum, item) => {
+            if (item.type !== 'transfer' || (item.goalId || '') !== goal.id) return sum;
+            if (item.date.slice(0, 7) > key) return sum;
+            return sum + (item.direction === 'withdrawal' ? -(Number(item.amount) || 0) : (Number(item.amount) || 0));
+          }, 0);
+          return value;
+        });
+        const endDate = parseMonth(keys[keys.length - 1]);
+        const futureLabels = Array.from({ length: monthsNeeded }, (_, index) => new Date(endDate.getFullYear(), endDate.getMonth() + index + 1, 1).toLocaleDateString('it-IT', { month: 'short', year: '2-digit' }).replace('.', ''));
+        const lastValue = history[history.length - 1] ?? 0;
+        const projection = [...history.map(() => null)];
+        projection[projection.length - 1] = lastValue;
+        for (let index = 1; index <= monthsNeeded; index++) projection.push(Math.min(Number(goal.target) || 0, lastValue + monthlyRate * index));
+        const target = Number(goal.target) || 0;
+        const allLabels = [...labels, ...futureLabels];
+        projectionChart = new Chart(document.getElementById('projectionChart'), {
+          type: 'line',
+          data: {
+            labels: allLabels,
+            datasets: [
+              { label: 'Risparmiato', data: [...history, ...futureLabels.map(() => null)], borderColor: theme.savings, backgroundColor: 'transparent', tension: .3, borderWidth: 2.5, pointRadius: 2.5, pointBackgroundColor: theme.savings },
+              { label: 'Proiezione', data: projection, borderColor: theme.savings, borderDash: [6, 5], backgroundColor: 'transparent', tension: .3, borderWidth: 2, pointRadius: 0 },
+              { label: 'Obiettivo', data: allLabels.map(() => target), borderColor: theme.textMuted, borderDash: [2, 4], backgroundColor: 'transparent', borderWidth: 1.5, pointRadius: 0 }
+            ]
+          },
+          options: baseChartOptions(theme, { plugins: { legend: { display: true, labels: { color: theme.textMuted, boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle' } }, tooltip: { backgroundColor: theme.background, borderColor: theme.border, titleColor: theme.textMuted, bodyColor: theme.textMain, borderWidth: 1, padding: 11, callbacks: { label: item => item.raw === null ? null : ` ${item.dataset.label}: ${money.format(item.raw)}` } } } })
+        });
+        projectionChart.options.scales.y.ticks.callback = value => new Intl.NumberFormat('it-IT', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
+        projectionChart.update();
+        detail.textContent = remaining === 0
+          ? 'Obiettivo già raggiunto.'
+          : `Al ritmo di ${money.format(monthlyRate)} al mese arrivi a ${money.format(target)} entro ${addMonthsToToday(remaining / monthlyRate)}.`;
+      }
+      function renderSavingsPage() {
+        renderSavingsKpi();
+        renderGoals();
+        renderSavingsCharts();
+      }
+      function render() {
+        renderHeaderControls();
+        renderNetWorth();
+        document.getElementById('pageAvailable').classList.toggle('hidden', currentPage !== 'available');
+        document.getElementById('pageSavings').classList.toggle('hidden', currentPage !== 'savings');
+        document.body.classList.toggle('page-savings', currentPage === 'savings');
+        document.querySelectorAll('#mainNav .nav-tab').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.page === currentPage)));
+        if (currentPage === 'savings') renderSavingsPage();
+        else renderAvailable();
       }
       function updateCategoryOptions() {
         const categoryInput = document.getElementById('categoryInput');
@@ -1581,13 +2487,47 @@
         customCategoryInput.required = isCustomCategory;
         if (!isCustomCategory) customCategoryInput.value = '';
       }
+      function currentSetAside() {
+        const type = document.getElementById('movementType').value;
+        if (type !== 'income') return 0;
+        const raw = Number(document.getElementById('setAsideInput').value);
+        if (!Number.isFinite(raw) || raw <= 0) return 0;
+        const mode = document.querySelector('.aside-mode[aria-pressed="true"]')?.dataset.mode || 'percent';
+        const amount = Number(document.getElementById('amountInput').value) || 0;
+        const value = mode === 'percent' ? amount * raw / 100 : raw;
+        return Math.max(0, Math.min(amount, Math.round(value * 100) / 100));
+      }
+      function updateSetAsidePreview() {
+        const amount = Number(document.getElementById('amountInput').value) || 0;
+        const aside = currentSetAside();
+        const preview = document.getElementById('setAsidePreview');
+        if (!aside) {
+          preview.textContent = 'Nessuna quota messa da parte: l’introito resta tutto nel disponibile.';
+          return;
+        }
+        preview.innerHTML = `Verranno trasferiti <strong class="text-savings">${money.format(aside)}</strong> nei risparmi; restano ${money.format(Math.max(0, amount - aside))} nel disponibile. È un trasferimento, non una spesa.`;
+      }
       function updatePaymentFields() {
-        const isExpense = document.getElementById('movementType').value === 'expense';
+        const type = document.getElementById('movementType').value;
+        const isExpense = type === 'expense';
+        const isIncome = type === 'income';
+        const isTransfer = type === 'transfer';
         const isCard = isExpense && document.getElementById('paymentMethod').value === 'card';
         document.getElementById('paymentFields').classList.toggle('hidden', !isExpense);
         document.getElementById('cardNameField').classList.toggle('hidden', !isCard);
         document.getElementById('cardNameInput').required = isCard;
-        updateCategoryOptions();
+        document.getElementById('transferFields').classList.toggle('hidden', !isTransfer);
+        document.getElementById('categoryField').classList.toggle('hidden', isTransfer);
+        document.getElementById('categoryInput').required = !isTransfer;
+        document.getElementById('setAsideFields').classList.toggle('hidden', !isIncome);
+        if (isTransfer) {
+          document.getElementById('customCategoryInput').classList.add('hidden');
+          document.getElementById('customCategoryInput').required = false;
+          document.getElementById('transferGoal').innerHTML = goalOptionsHtml(document.getElementById('transferGoal').value);
+        } else {
+          updateCategoryOptions();
+        }
+        if (isIncome) updateSetAsidePreview();
       }
       function setCategorySelection(category, type) {
         const categoryInput = document.getElementById('categoryInput');
@@ -1602,21 +2542,59 @@
         customCategoryInput.dispatchEvent(new Event('change', { bubbles: true }));
       }
       function applyGuessedCategory(title, type) {
-        setCategorySelection(guessCategory(title, type), type);
+        const guessed = guessCategory(title, type);
+        if (guessed) {
+          setCategorySelection(guessed, type);
+          return;
+        }
+        // Nessun suggerimento: si torna alla prima categoria della lista, mai ad "Altro"
+        // (altrimenti comparirebbe il campo libero senza che l'utente l'abbia scelto).
+        const categoryInput = document.getElementById('categoryInput');
+        if (categoryInput.value === 'Altro' && !document.getElementById('customCategoryInput').value.trim()) return;
+        setCategorySelection(CATEGORIES[type][0], type);
       }
-      function prepareNewMovement() {
+      const MOVEMENT_TITLES = { expense: 'Aggiungi spesa', income: 'Aggiungi introito', transfer: 'Sposta nei risparmi' };
+      function applyAutoSaveDefaults() {
+        const autoSave = state.settings.autoSave;
+        document.getElementById('setAsideAuto').checked = autoSave.enabled;
+        document.getElementById('setAsideAutoField').classList.remove('hidden');
+        document.getElementById('setAsideAutoHint').classList.remove('hidden');
+        document.querySelectorAll('.aside-mode').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === autoSave.mode)));
+        document.getElementById('setAsideInput').value = autoSave.enabled ? autoSave.value : '';
+        document.getElementById('setAsideGoal').innerHTML = goalOptionsHtml(autoSave.goalId);
+        updateSetAsidePreview();
+      }
+      function prepareNewMovement(type = 'expense', direction = 'deposit') {
         editingMovementId = null;
         categoryTouched = false;
         document.getElementById('movementForm').reset();
         document.getElementById('dateInput').value = todayKey;
-        document.getElementById('movementType').value = 'expense';
+        document.getElementById('movementType').value = type;
+        document.getElementById('transferDirection').value = direction;
         document.getElementById('paymentMethod').value = 'cash';
-        document.getElementById('movementDialogTitle').textContent = 'Aggiungi movimento';
+        document.getElementById('movementDialogTitle').textContent = MOVEMENT_TITLES[type];
         document.getElementById('movementSubmit').textContent = 'Salva movimento';
         document.getElementById('quickAddNotice').classList.add('hidden');
+        document.querySelectorAll('.direction-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.direction === direction)));
+        document.getElementById('transferGoal').innerHTML = goalOptionsHtml('');
+        applyAutoSaveDefaults();
         updatePaymentFields();
-        setCategorySelection('Spesa', 'expense');
-        document.querySelectorAll('.toggle-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.type === 'expense')));
+        if (type === 'transfer') {
+          document.getElementById('descriptionInput').value = direction === 'withdrawal' ? 'Prelievo dai risparmi' : 'Versamento nei risparmi';
+        } else {
+          setCategorySelection(type === 'expense' ? CATEGORIES.expense[0] : CATEGORIES.income[0], type);
+        }
+        document.querySelectorAll('.toggle-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.type === type)));
+      }
+      function closeAddMenu() {
+        const menu = document.getElementById('addMenu');
+        menu.classList.add('hidden');
+        document.getElementById('openAdd').setAttribute('aria-expanded', 'false');
+      }
+      function openMovementDialog(type = 'expense', direction = 'deposit') {
+        closeAddMenu();
+        prepareNewMovement(type, direction);
+        document.getElementById('movementDialog').showModal();
       }
       function checkUrlParamsForQuickAdd(quickAddData = pendingQuickAdd) {
         if (quickAddChecked || !quickAddData || !activeUser) return;
@@ -1644,7 +2622,7 @@
           ? rawDate
           : todayKey;
 
-        document.getElementById('openAdd').click();
+        openMovementDialog(type);
         document.getElementById('movementType').value = type;
         const descriptionInput = document.getElementById('descriptionInput');
         const amountInput = document.getElementById('amountInput');
@@ -1697,17 +2675,71 @@
         render();
       });
       document.getElementById('openAdd').addEventListener('click', () => {
-        prepareNewMovement();
-        document.getElementById('movementDialog').showModal();
+        const menu = document.getElementById('addMenu');
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', isOpen);
+        document.getElementById('openAdd').setAttribute('aria-expanded', String(!isOpen));
+        if (!isOpen) closeThemeMenu();
       });
+      document.querySelectorAll('#addMenu [data-add]').forEach(button => button.addEventListener('click', () => {
+        openMovementDialog(button.dataset.add);
+      }));
+      document.querySelectorAll('#mainNav .nav-tab').forEach(tab => tab.addEventListener('click', () => {
+        if (currentPage === tab.dataset.page) return;
+        currentPage = tab.dataset.page;
+        render();
+        const header = document.getElementById('dashboardHeader');
+        if (header.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      document.getElementById('savingsDeposit').addEventListener('click', () => openMovementDialog('transfer', 'deposit'));
+      document.getElementById('savingsWithdraw').addEventListener('click', () => openMovementDialog('transfer', 'withdrawal'));
       document.querySelectorAll('.toggle-option').forEach(button => button.addEventListener('click', () => {
-        document.getElementById('movementType').value = button.dataset.type;
+        const type = button.dataset.type;
+        document.getElementById('movementType').value = type;
         document.querySelectorAll('.toggle-option').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+        document.getElementById('movementDialogTitle').textContent = editingMovementId ? 'Modifica movimento' : MOVEMENT_TITLES[type];
         updatePaymentFields();
-        if (!categoryTouched && !editingMovementId) {
-          applyGuessedCategory(document.getElementById('descriptionInput').value, button.dataset.type);
+        if (type !== 'transfer' && !categoryTouched && !editingMovementId) {
+          applyGuessedCategory(document.getElementById('descriptionInput').value, type);
         }
       }));
+      document.querySelectorAll('.direction-option').forEach(button => button.addEventListener('click', () => {
+        document.getElementById('transferDirection').value = button.dataset.direction;
+        document.querySelectorAll('.direction-option').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+        const description = document.getElementById('descriptionInput');
+        if (!description.value || ['Versamento nei risparmi', 'Prelievo dai risparmi'].includes(description.value)) {
+          description.value = button.dataset.direction === 'withdrawal' ? 'Prelievo dai risparmi' : 'Versamento nei risparmi';
+        }
+      }));
+      document.querySelectorAll('.aside-mode').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('.aside-mode').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+        updateSetAsidePreview();
+      }));
+      document.getElementById('setAsideInput').addEventListener('input', updateSetAsidePreview);
+      document.getElementById('amountInput').addEventListener('input', () => {
+        if (document.getElementById('movementType').value === 'income') updateSetAsidePreview();
+      });
+      // L'impostazione "Automatico" viene salvata insieme al nuovo introito (vedi submit del modulo).
+      function saveAutoSaveFromForm() {
+        const autoSave = state.settings.autoSave;
+        const enabled = document.getElementById('setAsideAuto').checked;
+        if (!enabled) {
+          const changed = autoSave.enabled;
+          autoSave.enabled = false;
+          return changed ? 'off' : '';
+        }
+        const raw = Number(document.getElementById('setAsideInput').value);
+        if (!Number.isFinite(raw) || raw <= 0) {
+          const changed = autoSave.enabled;
+          autoSave.enabled = false;
+          return changed ? 'off' : '';
+        }
+        autoSave.enabled = true;
+        autoSave.value = raw;
+        autoSave.mode = document.querySelector('.aside-mode[aria-pressed="true"]')?.dataset.mode || 'percent';
+        autoSave.goalId = document.getElementById('setAsideGoal').value;
+        return 'on';
+      }
       document.getElementById('paymentMethod').addEventListener('change', updatePaymentFields);
       document.getElementById('descriptionInput').addEventListener('input', event => {
         if (categoryTouched || editingMovementId) return;
@@ -1716,58 +2748,97 @@
       document.getElementById('categoryInput').addEventListener('pointerdown', () => { categoryTouched = true; });
       document.getElementById('categoryInput').addEventListener('keydown', () => { categoryTouched = true; });
       document.getElementById('categoryInput').addEventListener('change', event => {
-        if (event.isTrusted) {
-          categoryTouched = true;
-          updateCustomCategoryField();
-        }
+        if (event.isTrusted) categoryTouched = true;
+        updateCustomCategoryField();
+      });
+      document.getElementById('categoryInput').addEventListener('input', updateCustomCategoryField);
+      document.getElementById('categoryLegend').addEventListener('click', event => {
+        if (event.target.closest('.legend-other-toggle')) setOtherCategoriesOpen(!otherCategoriesOpen);
       });
       document.querySelectorAll('.close-dialog').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+      function syncLinkedSetAside(incomeId, aside, goalId, date, incomeDescription) {
+        const index = state.movements.findIndex(item => item.type === 'transfer' && item.linkedIncomeId === incomeId);
+        if (aside <= 0) {
+          if (index !== -1) state.movements.splice(index, 1);
+          return;
+        }
+        const data = {
+          type: 'transfer',
+          direction: 'deposit',
+          description: `Da parte: ${incomeDescription}`.slice(0, 100),
+          amount: aside,
+          date,
+          goalId,
+          linkedIncomeId: incomeId
+        };
+        if (index === -1) state.movements.push({ id: newId(), ...data });
+        else state.movements[index] = { id: state.movements[index].id, ...data };
+      }
       document.getElementById('movementForm').addEventListener('submit', event => {
         event.preventDefault();
-        const selectedCategory = document.getElementById('categoryInput').value;
-        const customCategory = document.getElementById('customCategoryInput').value.trim().replace(/\s+/g, ' ');
-        const category = selectedCategory === 'Altro' ? customCategory : selectedCategory;
+        const type = document.getElementById('movementType').value;
         const description = document.getElementById('descriptionInput').value.trim();
         const amount = Number(document.getElementById('amountInput').value);
         const date = document.getElementById('dateInput').value;
-        const type = document.getElementById('movementType').value;
-        const paymentMethod = document.getElementById('paymentMethod').value;
-        const cardName = document.getElementById('cardNameInput').value.trim();
-        if (!CATEGORIES[type]?.includes(selectedCategory) || (selectedCategory === 'Altro' && !customCategory) || !description || !Number.isFinite(amount) || amount <= 0 || !date || (type === 'expense' && paymentMethod === 'card' && !cardName)) {
-          showToast('Controlla categoria, descrizione, data, importo e metodo di pagamento.');
+        if (!description || !Number.isFinite(amount) || amount <= 0 || !date) {
+          showToast('Controlla descrizione, importo e data.');
           return;
         }
-        const movementData = {
-          type,
-          category,
-          description,
-          amount,
-          date,
-          ...(type === 'expense' ? { paymentMethod, cardName: paymentMethod === 'card' ? cardName : '' } : {})
-        };
+        let movementData;
+        let aside = 0;
+        let asideGoal = '';
+        if (type === 'transfer') {
+          const direction = document.getElementById('transferDirection').value === 'withdrawal' ? 'withdrawal' : 'deposit';
+          movementData = { type, direction, description, amount, date, goalId: document.getElementById('transferGoal').value };
+        } else {
+          const selectedCategory = document.getElementById('categoryInput').value;
+          const customCategory = document.getElementById('customCategoryInput').value.trim().replace(/\s+/g, ' ');
+          const category = selectedCategory === 'Altro' ? customCategory : selectedCategory;
+          const paymentMethod = document.getElementById('paymentMethod').value;
+          const cardName = document.getElementById('cardNameInput').value.trim();
+          if (!CATEGORIES[type]?.includes(selectedCategory) || (selectedCategory === 'Altro' && !customCategory) || (type === 'expense' && paymentMethod === 'card' && !cardName)) {
+            showToast('Controlla categoria, descrizione, data, importo e metodo di pagamento.');
+            return;
+          }
+          movementData = {
+            type,
+            category,
+            description,
+            amount,
+            date,
+            ...(type === 'expense' ? { paymentMethod, cardName: paymentMethod === 'card' ? cardName : '' } : {})
+          };
+          if (type === 'income') {
+            aside = currentSetAside();
+            asideGoal = document.getElementById('setAsideGoal').value;
+          }
+        }
+        let movementId = editingMovementId;
         if (editingMovementId) {
           const movementIndex = state.movements.findIndex(item => item.id === editingMovementId);
           if (movementIndex === -1) {
             showToast('Il movimento da modificare non è stato trovato.');
             return;
           }
-          const updatedMovement = { ...state.movements[movementIndex], ...movementData };
-          if (type !== 'expense') {
-            delete updatedMovement.paymentMethod;
-            delete updatedMovement.cardName;
-          }
-          state.movements[movementIndex] = updatedMovement;
+          const previous = state.movements[movementIndex];
+          state.movements[movementIndex] = {
+            id: previous.id,
+            ...movementData,
+            ...(previous.linkedIncomeId ? { linkedIncomeId: previous.linkedIncomeId } : {})
+          };
         } else {
-          state.movements.push({
-            id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
-            ...movementData
-          });
+          movementId = newId();
+          state.movements.push({ id: movementId, ...movementData });
         }
+        if (type === 'income') syncLinkedSetAside(movementId, aside, asideGoal, date, description);
+        const autoSaveChange = type === 'income' && !editingMovementId ? saveAutoSaveFromForm() : '';
         persist();
         selectedMonth = date.slice(0, 7);
         document.getElementById('movementDialog').close();
         render();
-        showToast(editingMovementId ? 'Movimento aggiornato.' : 'Movimento aggiunto.');
+        const savedMessage = editingMovementId ? 'Movimento aggiornato.' : type === 'transfer' ? 'Trasferimento registrato.' : 'Movimento aggiunto.';
+        const autoSaveNote = autoSaveChange === 'on' ? ' Quota ricordata per i prossimi introiti.' : autoSaveChange === 'off' ? ' Risparmio automatico disattivato.' : '';
+        showToast((aside > 0 ? `${savedMessage} ${money.format(aside)} messi da parte.` : savedMessage) + autoSaveNote);
         editingMovementId = null;
       });
       document.addEventListener('click', event => {
@@ -1780,6 +2851,7 @@
             return;
           }
           editingMovementId = movement.id;
+          categoryTouched = true;
           document.getElementById('movementForm').reset();
           document.getElementById('movementType').value = movement.type;
           document.getElementById('descriptionInput').value = movement.description;
@@ -1790,17 +2862,31 @@
           document.getElementById('movementDialogTitle').textContent = 'Modifica movimento';
           document.getElementById('movementSubmit').textContent = 'Salva modifiche';
           document.getElementById('quickAddNotice').classList.add('hidden');
+          const direction = movement.direction === 'withdrawal' ? 'withdrawal' : 'deposit';
+          document.getElementById('transferDirection').value = direction;
+          document.querySelectorAll('.direction-option').forEach(option => option.setAttribute('aria-pressed', String(option.dataset.direction === direction)));
+          document.getElementById('transferGoal').innerHTML = goalOptionsHtml(movement.goalId || '');
+          const linked = state.movements.find(item => item.type === 'transfer' && item.linkedIncomeId === movement.id);
+          document.getElementById('setAsideAuto').checked = state.settings.autoSave.enabled;
+          document.getElementById('setAsideAutoField').classList.add('hidden');
+          document.getElementById('setAsideAutoHint').classList.add('hidden');
+          document.querySelectorAll('.aside-mode').forEach(option => option.setAttribute('aria-pressed', String(option.dataset.mode === 'amount')));
+          document.getElementById('setAsideInput').value = linked ? Number(linked.amount).toFixed(2) : '';
+          document.getElementById('setAsideGoal').innerHTML = goalOptionsHtml(linked?.goalId || '');
           updatePaymentFields();
-          const categoryInput = document.getElementById('categoryInput');
-          const categoryIsSelectable = CATEGORIES[movement.type].includes(movement.category);
-          categoryInput.value = categoryIsSelectable ? movement.category : 'Altro';
-          updateCustomCategoryField();
-          if (!categoryIsSelectable) document.getElementById('customCategoryInput').value = movement.category;
+          if (movement.type !== 'transfer') {
+            const categoryInput = document.getElementById('categoryInput');
+            const categoryIsSelectable = CATEGORIES[movement.type].includes(movement.category);
+            categoryInput.value = categoryIsSelectable ? movement.category : 'Altro';
+            updateCustomCategoryField();
+            if (!categoryIsSelectable) document.getElementById('customCategoryInput').value = movement.category;
+          }
           document.querySelectorAll('.toggle-option').forEach(option => option.setAttribute('aria-pressed', String(option.dataset.type === movement.type)));
           document.getElementById('movementDialog').showModal();
           return;
         }
-        state.movements = state.movements.filter(item => item.id !== button.dataset.id);
+        const removedId = button.dataset.id;
+        state.movements = state.movements.filter(item => item.id !== removedId && item.linkedIncomeId !== removedId);
         persist();
         render();
         showToast('Movimento eliminato.');
@@ -1829,6 +2915,76 @@
         document.querySelectorAll('.view-option').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
         renderSavingsChart();
       }));
+
+      function openGoalDialog(goal = null) {
+        editingGoalId = goal?.id || null;
+        document.getElementById('goalForm').reset();
+        document.getElementById('goalDialogTitle').textContent = goal ? 'Modifica obiettivo' : 'Nuovo obiettivo';
+        document.getElementById('goalName').value = goal?.name || '';
+        document.getElementById('goalTarget').value = goal ? Number(goal.target).toFixed(2) : '';
+        document.getElementById('goalDeadline').value = goal?.deadline || '';
+        document.getElementById('goalDelete').classList.toggle('hidden', !goal);
+        document.getElementById('goalDialog').showModal();
+      }
+      document.getElementById('addGoal').addEventListener('click', () => openGoalDialog());
+      document.getElementById('goalsList').addEventListener('click', event => {
+        const button = event.target.closest('.edit-goal');
+        if (!button) return;
+        const goal = state.goals.find(item => item.id === button.dataset.goal);
+        if (goal) openGoalDialog(goal);
+      });
+      document.getElementById('goalForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('goalName').value.trim().replace(/\s+/g, ' ');
+        const target = Number(document.getElementById('goalTarget').value);
+        const deadline = document.getElementById('goalDeadline').value;
+        if (!name || !Number.isFinite(target) || target <= 0) {
+          showToast('Inserisci un nome e una cifra da raggiungere.');
+          return;
+        }
+        if (editingGoalId) {
+          const goal = state.goals.find(item => item.id === editingGoalId);
+          if (!goal) { showToast('Obiettivo non trovato.'); return; }
+          Object.assign(goal, { name, target, deadline });
+        } else {
+          state.goals.push({ id: newId(), name, target, deadline });
+        }
+        persist();
+        document.getElementById('goalDialog').close();
+        editingGoalId = null;
+        render();
+        showToast('Obiettivo salvato.');
+      });
+      document.getElementById('goalDelete').addEventListener('click', () => {
+        if (!editingGoalId) return;
+        if (!confirm('Vuoi eliminare questo obiettivo? I versamenti restano nei risparmi, ma non saranno più assegnati.')) return;
+        state.goals = state.goals.filter(item => item.id !== editingGoalId);
+        state.movements.forEach(item => { if (item.goalId === editingGoalId) item.goalId = ''; });
+        if (state.settings.autoSave.goalId === editingGoalId) state.settings.autoSave.goalId = '';
+        persist();
+        document.getElementById('goalDialog').close();
+        editingGoalId = null;
+        render();
+        showToast('Obiettivo eliminato.');
+      });
+      document.getElementById('editSavingsOpening').addEventListener('click', () => {
+        document.getElementById('savingsOpeningInput').value = savingsOpeningAmount().toFixed(2);
+        document.getElementById('savingsOpeningDialog').showModal();
+      });
+      document.getElementById('savingsOpeningForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const value = Number(document.getElementById('savingsOpeningInput').value);
+        if (!Number.isFinite(value)) { showToast('Inserisci un importo valido.'); return; }
+        state.settings.savingsOpening = value;
+        persist();
+        document.getElementById('savingsOpeningDialog').close();
+        render();
+        showToast('Risparmi iniziali aggiornati.');
+      });
+      document.getElementById('projectionGoal').addEventListener('change', event => {
+        projectionGoalId = event.target.value;
+        renderSavingsCharts();
+      });
       document.getElementById('resetData').addEventListener('click', () => {
         if (!confirm('Vuoi eliminare tutti i movimenti e i saldi salvati?')) return;
         state = makeEmptyState();
@@ -1892,8 +3048,8 @@
         };
         reader.readAsText(file);
       });
-      const themeToggle = document.getElementById('themeToggle');
-      const themeMenuOptions = document.getElementById('themeMenuOptions');
+      const themeToggle = document.getElementById('appMenuToggle');
+      const themeMenuOptions = document.getElementById('appMenuOptions');
       function closeThemeMenu() {
         themeMenuOptions.classList.add('hidden');
         themeToggle.setAttribute('aria-expanded', 'false');
@@ -1902,6 +3058,7 @@
         const isExpanded = themeToggle.getAttribute('aria-expanded') === 'true';
         themeToggle.setAttribute('aria-expanded', String(!isExpanded));
         themeMenuOptions.classList.toggle('hidden', isExpanded);
+        if (!isExpanded) closeAddMenu();
       });
       document.querySelectorAll('[data-theme-option]').forEach(option => option.addEventListener('click', () => {
         const theme = ['main', 'classic', 'light'].includes(option.dataset.themeOption) ? option.dataset.themeOption : 'main';
@@ -1917,23 +3074,55 @@
           showToast('Impossibile salvare la preferenza del tema.');
         }
         updateChartsForTheme();
+        if (currentPage === 'savings') renderSavingsCharts();
         closeThemeMenu();
       }));
       document.addEventListener('click', event => {
-        if (!event.target.closest('#themeMenu')) closeThemeMenu();
+        if (!event.target.closest('#appMenu')) closeThemeMenu();
+        if (!event.target.closest('#addMenuWrap')) closeAddMenu();
       });
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') closeThemeMenu();
+        if (event.key === 'Escape') { closeThemeMenu(); closeAddMenu(); }
       });
-      document.getElementById('showRegisterView').addEventListener('click', () => {
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('registerView').classList.remove('hidden');
+      function showAuthView(name) {
+        ['loginView', 'registerView', 'resetView'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== name));
         setAuthMessage('');
+      }
+      document.getElementById('showRegisterView').addEventListener('click', () => showAuthView('registerView'));
+      document.getElementById('showLoginView').addEventListener('click', () => showAuthView('loginView'));
+      document.getElementById('backToLoginView').addEventListener('click', () => showAuthView('loginView'));
+      document.getElementById('showResetView').addEventListener('click', () => {
+        const typed = document.getElementById('loginEmail').value.trim();
+        showAuthView('resetView');
+        document.getElementById('resetEmail').value = typed.includes('@') ? typed : '';
+        document.getElementById('resetEmail').focus();
       });
-      document.getElementById('showLoginView').addEventListener('click', () => {
-        document.getElementById('registerView').classList.add('hidden');
-        document.getElementById('loginView').classList.remove('hidden');
-        setAuthMessage('');
+      document.getElementById('resetForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!auth) return;
+        const email = document.getElementById('resetEmail').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setAuthMessage('Scrivi un indirizzo email valido.', true);
+          return;
+        }
+        if (email.endsWith(`@${USERNAME_DOMAIN}`)) {
+          setAuthMessage('Questo indirizzo è interno all’app: gli account solo-username non possono recuperare la password.', true);
+          return;
+        }
+        const button = document.getElementById('resetButton');
+        button.disabled = true;
+        setAuthMessage('Invio in corso…');
+        // Messaggio uguale sia che l'email esista sia che no: non rivela chi è registrato.
+        const neutral = 'Se esiste un account con questa email, riceverai a breve un link per scegliere una nuova password. Controlla anche nella posta indesiderata.';
+        try {
+          await sendPasswordResetEmail(auth, email);
+          setAuthMessage(neutral);
+        } catch (error) {
+          if (error?.code === 'auth/user-not-found') setAuthMessage(neutral);
+          else setAuthMessage(firebaseErrorMessage(error), true);
+        } finally {
+          button.disabled = false;
+        }
       });
       document.querySelectorAll('[data-toggle-password]').forEach(button => button.addEventListener('click', () => {
         const passwordInput = document.getElementById(button.dataset.togglePassword);
@@ -1946,12 +3135,21 @@
       document.getElementById('loginForm').addEventListener('submit', async event => {
         event.preventDefault();
         if (!auth) return;
+        let email;
+        try {
+          email = resolveLoginIdentifier(document.getElementById('loginEmail').value);
+        } catch (error) {
+          setAuthMessage(error.message, true);
+          return;
+        }
         setAuthBusy(true);
         setAuthMessage('Accesso in corso…');
         try {
-          await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value);
+          await signInWithEmailAndPassword(auth, email, document.getElementById('loginPassword').value);
         } catch (error) {
-          setAuthMessage(firebaseErrorMessage(error), true);
+          const usedUsername = email.endsWith(`@${USERNAME_DOMAIN}`);
+          const wrongCredentials = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/user-not-found', 'auth/wrong-password'].includes(error?.code);
+          setAuthMessage(firebaseErrorMessage(error) + (usedUsername && wrongCredentials ? ' Se hai collegato un’email al tuo username, ora accedi con quella.' : ''), true);
         } finally {
           setAuthBusy(false);
         }
@@ -1965,14 +3163,126 @@
           setAuthMessage('Le password non coincidono', true);
           return;
         }
+        let email;
+        try {
+          email = resolveLoginIdentifier(document.getElementById('registerEmail').value);
+        } catch (error) {
+          setAuthMessage(error.message, true);
+          return;
+        }
         setAuthBusy(true);
         setAuthMessage('Registrazione in corso…');
         try {
-          await createUserWithEmailAndPassword(auth, document.getElementById('registerEmail').value.trim(), password);
+          await createUserWithEmailAndPassword(auth, email, password);
         } catch (error) {
           setAuthMessage(firebaseErrorMessage(error), true);
         } finally {
           setAuthBusy(false);
+        }
+      });
+      document.getElementById('guestLoginButton').addEventListener('click', async () => {
+        if (!auth) return;
+        setAuthBusy(true);
+        setAuthMessage('Accesso come ospite…');
+        try {
+          await signInAnonymously(auth);
+        } catch (error) {
+          setAuthMessage(firebaseErrorMessage(error), true);
+        } finally {
+          setAuthBusy(false);
+        }
+      });
+      function updateAccountMenu(user) {
+        const isGuest = Boolean(user?.isAnonymous);
+        document.getElementById('accountEmail').textContent = accountLabel(user);
+        document.getElementById('upgradeGuestButton').classList.toggle('hidden', !isGuest);
+        document.getElementById('addEmailButton').classList.toggle('hidden', !isUsernameAccount(user));
+      }
+      function setAddEmailMessage(message, isError = false) {
+        const element = document.getElementById('addEmailMessage');
+        element.textContent = message;
+        element.classList.toggle('text-negative', isError);
+        element.classList.toggle('text-muted', !isError);
+      }
+      document.getElementById('addEmailButton').addEventListener('click', () => {
+        closeThemeMenu();
+        document.getElementById('addEmailForm').reset();
+        setAddEmailMessage('');
+        document.getElementById('addEmailSubmit').disabled = false;
+        document.getElementById('addEmailDialog').showModal();
+      });
+      document.getElementById('addEmailForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const current = auth?.currentUser;
+        if (!isUsernameAccount(current)) {
+          document.getElementById('addEmailDialog').close();
+          return;
+        }
+        const newEmail = document.getElementById('addEmailAddress').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail) || newEmail.endsWith(`@${USERNAME_DOMAIN}`)) {
+          setAddEmailMessage('Scrivi un indirizzo email valido.', true);
+          return;
+        }
+        const submit = document.getElementById('addEmailSubmit');
+        submit.disabled = true;
+        setAddEmailMessage('Invio della conferma…');
+        try {
+          // Firebase chiede un accesso recente prima di cambiare l'email: si riconferma la password.
+          await reauthenticateWithCredential(current, EmailAuthProvider.credential(current.email, document.getElementById('addEmailPassword').value));
+          await verifyBeforeUpdateEmail(current, newEmail);
+          setAddEmailMessage(`Fatto: apri il link che abbiamo mandato a ${newEmail} (controlla anche la posta indesiderata). Da quel momento accedi con questa email e la tua solita password.`);
+          document.getElementById('addEmailPassword').value = '';
+        } catch (error) {
+          const wrongPassword = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password'].includes(error?.code);
+          setAddEmailMessage(wrongPassword ? 'Password non corretta.' : firebaseErrorMessage(error), true);
+          submit.disabled = false;
+        }
+      });
+      function setUpgradeMessage(message, isError = false) {
+        const element = document.getElementById('upgradeMessage');
+        element.textContent = message;
+        element.classList.toggle('text-negative', isError);
+        element.classList.toggle('text-muted', !isError);
+      }
+      document.getElementById('upgradeGuestButton').addEventListener('click', () => {
+        closeThemeMenu();
+        document.getElementById('upgradeForm').reset();
+        setUpgradeMessage('');
+        document.getElementById('upgradeDialog').showModal();
+      });
+      document.getElementById('upgradeForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const current = auth?.currentUser;
+        if (!current?.isAnonymous) {
+          document.getElementById('upgradeDialog').close();
+          return;
+        }
+        const password = document.getElementById('upgradePassword').value;
+        if (password !== document.getElementById('upgradePasswordConfirm').value) {
+          setUpgradeMessage('Le password non coincidono', true);
+          return;
+        }
+        let email;
+        try {
+          email = resolveLoginIdentifier(document.getElementById('upgradeIdentifier').value);
+        } catch (error) {
+          setUpgradeMessage(error.message, true);
+          return;
+        }
+        const submit = document.getElementById('upgradeSubmit');
+        submit.disabled = true;
+        setUpgradeMessage('Creazione dell’account…');
+        try {
+          // Collega le credenziali all'utente ospite: stesso identificativo, quindi stessi dati.
+          const result = await linkWithCredential(current, EmailAuthProvider.credential(email, password));
+          activeUser = result.user;
+          updateAccountMenu(result.user);
+          document.getElementById('upgradeDialog').close();
+          showToast('Account creato: i tuoi dati sono salvati.');
+        } catch (error) {
+          setUpgradeMessage(firebaseErrorMessage(error), true);
+        } finally {
+          submit.disabled = false;
         }
       });
       document.querySelectorAll('.google-sign-in').forEach(button => button.addEventListener('click', async () => {
@@ -1989,6 +3299,7 @@
       }));
       document.getElementById('logoutButton').addEventListener('click', async () => {
         if (!auth) return;
+        if (auth.currentUser?.isAnonymous && !confirm('Sei entrato come ospite: se esci non potrai più ritrovare questi dati. Per conservarli usa prima "Crea un account e salva i dati". Vuoi uscire comunque?')) return;
         try {
           await signOut(auth);
         } catch (error) {
@@ -2015,7 +3326,7 @@
           document.getElementById('dashboard').classList.add('hidden');
           document.getElementById('authScreen').classList.remove('hidden');
           document.getElementById('retryLoadButton').classList.add('hidden');
-          setAuthMessage('Accedi o registrati per continuare.');
+          setAuthMessage('');
         }, error => {
           setAuthMessage(firebaseErrorMessage(error), true);
         });
