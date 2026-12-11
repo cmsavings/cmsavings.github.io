@@ -5,6 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Bilancio</title>
+  <meta name="description" content="Spese, entrate e risparmi">
+  <link rel="icon" href="icone/favicon-freccia.ico?v=4" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="icone/favicon-freccia.svg?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="icone/favicon-freccia-16.png?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="icone/favicon-freccia-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="48x48" href="icone/favicon-freccia-48.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="icone/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Bilancio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bilancio">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://cmsavings.github.io/">
+  <meta property="og:title" content="Bilancio">
+  <meta property="og:description" content="Spese, entrate e risparmi">
+  <meta property="og:image" content="https://cmsavings.github.io/icone/anteprima-link.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bilancio: spese, entrate e risparmi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bilancio">
+  <meta name="twitter:description" content="Spese, entrate e risparmi">
+  <meta name="twitter:image" content="https://cmsavings.github.io/icone/anteprima-link.png">
+  <link rel="preload" as="image" href="icone/gattino-caricamento.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +56,7 @@
       }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -224,6 +250,42 @@
     .icon-silver {
       color: var(--silver-color) !important;
     }
+    #categoryRows .field { padding: 0.6rem 0.7rem !important; min-height: 42px; }
+    #toast { width: max-content; max-width: min(92vw, 520px); text-align: center; }
+    #movementFilters .filter-search { padding-left: 2.6rem !important; }
+    #movementFilters .filter-select { padding: 0.6rem 0.75rem !important; font-size: 0.875rem; min-width: 0; text-overflow: ellipsis; }
+    #movementFilters.filters-active { border-color: color-mix(in srgb, var(--color-primary) 55%, var(--border-color)) !important; }
+    .list-more {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      color: var(--color-primary-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 160ms ease;
+    }
+    .list-more:hover { background: var(--color-primary-soft); }
+    .budget-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text-muted) 18%, transparent);
+    }
+    .budget-fill { height: 100%; border-radius: inherit; background: var(--color-primary); }
+    .budget-fill.is-near { background: var(--color-accent); }
+    .budget-fill.is-over { background: var(--color-expense); }
+    .recurring-badge {
+      background-color: var(--color-primary-soft) !important;
+      border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent) !important;
+      color: var(--color-primary-text) !important;
+    }
+    .category-row-delete:hover { color: var(--color-expense) !important; }
     .change-positive {
       background-color: var(--color-income-soft) !important;
       color: var(--color-income) !important;
@@ -370,14 +432,14 @@
       color: var(--color-on-primary);
       font-weight: 600;
     }
-    #appMenuOptions, #addMenu {
+    #appMenuOptions, #addMenu, #manageMenuOptions {
       z-index: 60;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 0.9rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-    #appMenuOptions button, #addMenu button {
+    #appMenuOptions button, #addMenu button, #manageMenuOptions button {
       color: var(--text-main);
       width: 100%;
       text-align: left;
@@ -385,13 +447,16 @@
       padding: 0.6rem 0.75rem;
       font-size: 0.875rem;
     }
-    #appMenuOptions button:hover, #addMenu button:hover {
+    #appMenuOptions button:hover, #addMenu button:hover, #manageMenuOptions button:hover {
       background: color-mix(in srgb, var(--text-muted) 14%, transparent);
     }
     #appMenuOptions button[aria-checked="true"] {
       background: var(--color-primary-soft);
       box-shadow: inset 3px 0 0 var(--color-primary-text);
     }
+    #manageMenuOptions .menu-item-title { display: block; font-weight: 500; }
+    @media (min-width: 769px) and (max-width: 1023px) { #dashboardHeader { flex-wrap: wrap; row-gap: 0.75rem; } #headerPeriodControls { margin-left: auto; } }
+    @media (min-width: 769px) and (max-width: 1023px) { #manageToggle .manage-label { display: none; } #manageToggle { padding-left: 0; padding-right: 0; width: 2.75rem; justify-content: center; } }
     #appMenuOptions .menu-section-label {
       padding: 0.5rem 0.75rem 0.25rem;
       font-size: 0.7rem;
@@ -466,6 +531,8 @@
       }
       #addMenuWrap { display: contents; }
       #appMenu > button { width: 46px; height: 46px; }
+      #manageToggle { height: 46px; }
+      #manageMenuOptions { left: auto; right: 0; }
       #periodMode {
         width: 100%;
         max-width: none;
@@ -639,8 +706,8 @@
       #transferList > .group {
         position: relative;
         display: grid !important;
-        grid-template-areas: "title title edit delete" "badges date amount amount";
-        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        grid-template-areas: "title title amount amount" "date badges edit delete";
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
         align-items: center;
         column-gap: 0.5rem;
         row-gap: 0.35rem;
@@ -670,9 +737,10 @@
         grid-area: title;
         min-width: 0;
         width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
       }
       #expenseList .movement-meta,
       #incomeList .movement-meta,
@@ -688,10 +756,10 @@
         display: flex;
         grid-area: badges;
         min-width: 0;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         align-items: center;
         gap: 0.35rem;
-        overflow: hidden;
+        overflow: visible;
       }
       #expenseList .movement-date,
       #incomeList .movement-date,
@@ -703,16 +771,17 @@
       #incomeList .movement-badge,
       #transferList .movement-badge {
         min-width: 0;
+        max-width: 100% !important;
         flex: 0 1 auto;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
       }
       #expenseList .movement-amount,
       #incomeList .movement-amount,
       #transferList .movement-amount {
         grid-area: amount;
-        align-self: end;
+        align-self: start;
         justify-self: end;
         margin-left: auto;
         font-weight: 700;
@@ -730,10 +799,12 @@
         grid-area: delete;
         justify-self: end;
       }
+      #movementFilters .filter-search,
+      #movementFilters .filter-select { font-size: 16px; }
+      #movementFilters .filter-select { padding: 0.6rem 0.5rem !important; }
       .tracking-table-scroll {
         overflow-x: visible !important;
-      }
-      #weeklyTable {
+      }      #weeklyTable {
         display: block;
         width: 100% !important;
         min-width: 0 !important;
@@ -808,8 +879,96 @@
       #footerActions { gap: 10px; }
     }
   </style>
+  <style>
+    /* Schermata di caricamento: solo all'apertura, almeno ~1 s, mai oltre 2 s */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: #000000;
+      transition: opacity 220ms ease;
+    }
+    #splash.splash-hide { opacity: 0; pointer-events: none; }
+    #splash .splash-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.9rem, 2.8vmin, 1.5rem);
+      padding: 1.5rem;
+    }
+    #splash .splash-cat {
+      display: block;
+      width: clamp(190px, 52vmin, 300px);
+      height: auto;
+      animation: splash-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    #splash .splash-text {
+      margin: 0;
+      color: #FFFFFF;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: clamp(1.35rem, 4.6vmin, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      animation: splash-in 600ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    #splash .splash-bar {
+      width: clamp(150px, 32vmin, 220px);
+      height: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(92, 42, 157, 0.28);
+    }
+    #splash .splash-bar > span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: #5C2A9D;
+      transform-origin: left center;
+      animation: splash-load 1000ms ease-out both;
+    }
+    @keyframes splash-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes splash-load {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash, #splash .splash-cat, #splash .splash-text, #splash .splash-bar > span { animation: none; transition: none; }
+    }
+  </style>
 </head>
 <body class="app-bg min-h-screen antialiased">
+  <div id="splash" role="status" aria-label="Caricamento di Bilancio">
+    <div class="splash-inner">
+      <img class="splash-cat" src="icone/gattino-caricamento.png" width="560" height="560" alt="" fetchpriority="high" decoding="async">
+      <p class="splash-text">Il tuo bilancio.</p>
+      <div class="splash-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <script>
+    // Il sito chiama window.__splashReady() quando è pronto: la schermata resta almeno 1 s
+    // dall'apertura della pagina e sparisce comunque entro 2 s.
+    (function () {
+      var splash = document.getElementById('splash');
+      var hidden = false;
+      function hideSplash() {
+        if (hidden) return;
+        hidden = true;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { splash.remove(); return; }
+        splash.classList.add('splash-hide');
+        setTimeout(function () { splash.remove(); }, 240);
+      }
+      window.__splashReady = function () { setTimeout(hideSplash, Math.max(0, 1000 - performance.now())); };
+      // Tetto: la dissolvenza (240 ms) deve finire entro 2 s dall'apertura.
+      setTimeout(hideSplash, Math.max(0, 1760 - performance.now()));
+    })();
+  </script>
   <div id="authScreen" class="grid place-items-center px-4 py-4" aria-label="Accesso a Bilancio">
     <div class="auth-panel p-5 sm:p-7">
       <a href="#" class="auth-brand mb-5 flex items-center gap-3" aria-label="Bilancio">
@@ -917,6 +1076,17 @@
         </nav>
       </div>
       <div id="headerPeriodControls" class="flex min-w-0 flex-nowrap items-center gap-2">
+        <div id="manageMenuWrap" class="relative">
+          <button id="manageToggle" type="button" class="secondary-control flex h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm font-medium transition hover:bg-white/5 hover:text-white" aria-label="Gestione" aria-haspopup="menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span class="manage-label">Gestione</span>
+          </button>
+          <div id="manageMenuOptions" class="absolute left-0 mt-2 hidden w-64 p-1" role="menu" aria-label="Gestione">
+            <button id="openCategories" type="button" role="menuitem"><span class="menu-item-title">Categorie e budget</span><span class="mt-0.5 block text-xs text-muted">Rinomina, aggiungi, imposta i budget</span></button>
+            <button id="openRecurring" type="button" role="menuitem"><span class="menu-item-title">Movimenti ricorrenti</span><span class="mt-0.5 block text-xs text-muted">Spese e introiti che si ripetono</span></button>
+            <button id="openWalletOpening" type="button" role="menuitem"><span class="menu-item-title">Saldi iniziali</span><span class="mt-0.5 block text-xs text-muted">Contanti e ogni carta</span></button>
+          </div>
+        </div>
         <label class="sr-only" for="periodMode">Intervallo del bilancio</label>
         <select id="periodMode" class="field w-auto py-2.5 text-sm">
           <option value="month">Mese</option>
@@ -1032,14 +1202,51 @@
       </article>
     </section>
 
+    <section aria-label="Budget e carte" class="mb-6 grid gap-4 lg:grid-cols-2">
+      <article class="card-box min-w-0 p-5 sm:p-6">
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <div class="min-w-0"><h2 class="font-semibold">Budget e confronto</h2><p id="budgetSubtitle" class="mt-1 text-xs text-muted">Spese per categoria rispetto al mese precedente</p></div>
+          <button id="manageBudgets" type="button" class="secondary-control shrink-0 rounded-lg border border-line px-2.5 py-1.5 text-xs transition hover:bg-white/5 hover:text-white">Gestisci</button>
+        </div>
+        <div id="budgetList" class="space-y-3"></div>
+      </article>
+      <article class="card-box min-w-0 p-5 sm:p-6">
+        <div class="mb-4 flex items-start justify-between gap-3">
+          <div class="min-w-0"><h2 class="font-semibold">Carte e contanti</h2><p id="walletSubtitle" class="mt-1 text-xs text-muted">Saldo e movimenti per ogni metodo</p></div>
+          <button type="button" class="open-wallet-opening secondary-control shrink-0 rounded-lg border border-line px-2.5 py-1.5 text-xs transition hover:bg-white/5 hover:text-white">Saldi iniziali</button>
+        </div>
+        <div id="walletList" class="space-y-1"></div>
+      </article>
+    </section>
+
+    <section id="movementFilters" class="card-box mb-4 p-3 sm:p-4" aria-label="Cerca e filtra i movimenti">
+      <div class="grid gap-2 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))_auto]">
+        <label class="relative block">
+          <span class="sr-only">Cerca nei movimenti</span>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="filterSearch" type="search" class="field filter-search" placeholder="Cerca nei movimenti…" autocomplete="off">
+        </label>
+        <div class="grid grid-cols-2 gap-2 md:contents">
+          <select id="filterCategory" class="field filter-select order-1 md:order-none" aria-label="Filtra per categoria"></select>
+          <select id="filterMethod" class="field filter-select order-3 col-span-2 md:order-none md:col-span-1" aria-label="Filtra per metodo di pagamento"></select>
+          <select id="filterScope" class="field filter-select order-2 md:order-none" aria-label="Dove cercare">
+            <option value="period">Questo mese</option>
+            <option value="all">Tutti i mesi</option>
+          </select>
+        </div>
+        <button id="clearFilters" type="button" class="secondary-control hidden rounded-xl border border-line px-3 py-2.5 text-sm transition hover:bg-white/5 hover:text-white">Azzera</button>
+      </div>
+      <p id="filterSummary" class="mt-2 hidden px-1 text-xs text-muted" role="status" aria-live="polite"></p>
+    </section>
+
     <section aria-label="Movimenti del mese" class="mb-6 grid gap-4 lg:grid-cols-2">
       <article class="card-box min-w-0 p-5 sm:p-6">
         <div class="mb-4 flex items-center justify-between"><div><h2 class="font-semibold">Spese</h2><p id="expenseSubtitle" class="mt-1 text-xs text-muted"></p></div><span class="expense-tint rounded-full px-2.5 py-1 text-xs font-medium text-negative">Uscite</span></div>
-        <div id="expenseList" class="max-h-[390px] space-y-1 overflow-y-auto scrollbar-thin"></div>
+        <div id="expenseList" class="space-y-1"></div>
       </article>
       <article class="card-box min-w-0 p-5 sm:p-6">
         <div class="mb-4 flex items-center justify-between"><div><h2 class="font-semibold">Introiti</h2><p id="incomeSubtitle" class="mt-1 text-xs text-muted"></p></div><span class="rounded-full bg-positive/10 px-2.5 py-1 text-xs font-medium text-positive">Entrate</span></div>
-        <div id="incomeList" class="max-h-[390px] space-y-1 overflow-y-auto scrollbar-thin"></div>
+        <div id="incomeList" class="space-y-1"></div>
       </article>
     </section>
 
@@ -1049,7 +1256,7 @@
           <div><h2 class="font-semibold">Trasferimenti ai risparmi</h2><p id="transferSubtitle" class="mt-1 text-xs text-muted"></p></div>
           <span class="savings-surface rounded-full px-2.5 py-1 text-xs font-medium text-savings">Non sono spese né introiti</span>
         </div>
-        <div id="transferList" class="max-h-[320px] space-y-1 overflow-y-auto scrollbar-thin"></div>
+        <div id="transferList" class="space-y-1"></div>
       </article>
     </section>
 
@@ -1168,19 +1375,24 @@
         <input id="customCategoryInput" type="text" class="field mt-2 hidden" placeholder="Specifica qui..." maxlength="30" aria-label="Specifica la categoria">
         <label class="block text-sm text-muted">Descrizione<input id="descriptionInput" class="field mt-2" type="text" maxlength="100" placeholder="es. Spesa settimanale" required></label>
         <div id="paymentFields" class="space-y-4">
-          <label class="block text-sm text-muted">Metodo di pagamento
+          <label class="block text-sm text-muted"><span id="paymentMethodLabel">Metodo di pagamento</span>
             <select id="paymentMethod" class="field mt-2">
               <option value="cash">Contanti</option>
               <option value="card">Carta</option>
             </select>
           </label>
-          <label id="cardNameField" class="hidden text-sm text-muted">Quale carta hai usato?
-            <input id="cardNameInput" class="field mt-2" type="text" maxlength="50" placeholder="es. Intesa, Revolut, Amex">
+          <label id="cardNameField" class="hidden text-sm text-muted"><span id="cardNameLabel">Quale carta hai usato?</span>
+            <input id="cardNameInput" class="field mt-2" type="text" maxlength="50" placeholder="es. Intesa, Revolut, Amex" list="cardSuggestions" autocomplete="off">
           </label>
+          <datalist id="cardSuggestions"></datalist>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <label class="block text-sm text-muted">Importo (€)<input id="amountInput" class="field tabular mt-2" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
           <label class="block text-sm text-muted">Data<input id="dateInput" class="field mt-2" type="date" required></label>
+        </div>
+        <div id="recurringField" class="rounded-xl border border-line px-3.5 py-3">
+          <label class="flex items-center gap-2.5 text-sm"><input id="recurringInput" type="checkbox" class="h-4 w-4"><span class="font-medium">Ripeti ogni mese</span></label>
+          <p id="recurringHint" class="mt-1.5 text-xs text-muted">Verrà aggiunto da solo ogni mese, nello stesso giorno.</p>
         </div>
         <div id="setAsideFields" class="hidden space-y-3 rounded-xl border border-line p-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1269,6 +1481,48 @@
       <div class="mb-5 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Risparmi già accumulati</h2><p class="mt-1 text-sm text-muted">Quanto avevi da parte prima di usare Bilancio.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
       <label class="block text-sm text-muted">Importo (€)<input id="savingsOpeningInput" class="field tabular mt-2" type="number" step="0.01" required></label>
       <div class="mt-6 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="categoriesDialog" class="modal-box card-box w-[min(100%-2rem,520px)] p-0 shadow-2xl">
+    <form id="categoriesForm" class="p-5 sm:p-7">
+      <div class="mb-4 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Categorie e budget</h2><p class="mt-1 text-sm text-muted">Rinomina, aggiungi o elimina le categorie. Il budget è mensile.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div class="card-box mb-4 grid grid-cols-2 rounded-xl p-1" role="group" aria-label="Tipo di categorie">
+        <button type="button" class="mode-option category-tab rounded-lg px-3 py-2 text-sm text-muted" data-category-type="expense" aria-pressed="true">Spese</button>
+        <button type="button" class="mode-option category-tab rounded-lg px-3 py-2 text-sm text-muted" data-category-type="income" aria-pressed="false">Introiti</button>
+      </div>
+      <div id="categoryRowsHead" class="mb-2 grid gap-2 px-1 text-[11px] uppercase tracking-wider text-muted"></div>
+      <div id="categoryRows" class="space-y-2"></div>
+      <div class="mt-3 flex gap-2">
+        <input id="newCategoryName" class="field" type="text" maxlength="30" placeholder="Nuova categoria" aria-label="Nome della nuova categoria">
+        <button id="addCategoryButton" type="button" class="savings-action savings-action-secondary shrink-0">Aggiungi</button>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-muted">Rinominando una categoria si aggiornano anche i movimenti già salvati. Eliminandola, i movimenti già registrati la mantengono. “Altro” resta sempre disponibile per scrivere una categoria a mano.</p>
+      <p id="categoriesMessage" class="mt-2 text-sm text-negative empty:hidden" role="status" aria-live="polite"></p>
+      <div class="mt-5 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="recurringDialog" class="modal-box card-box w-[min(100%-2rem,480px)] p-0 shadow-2xl">
+    <div class="p-5 sm:p-7">
+      <div class="mb-4 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Movimenti ricorrenti</h2><p class="mt-1 text-sm text-muted">Vengono aggiunti da soli ogni mese, nel giorno indicato.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div id="recurringList" class="space-y-2"></div>
+      <p class="mt-4 text-xs leading-relaxed text-muted">Per crearne uno, spunta “Ripeti ogni mese” quando aggiungi una spesa o un introito. Interrompendolo, i movimenti già aggiunti restano.</p>
+      <div class="mt-5 flex justify-end"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Chiudi</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="walletOpeningDialog" class="modal-box card-box w-[min(100%-2rem,460px)] p-0 shadow-2xl">
+    <form id="walletOpeningForm" class="p-5 sm:p-7">
+      <div class="mb-4 flex items-start justify-between"><div><h2 class="text-lg font-semibold">Saldi iniziali</h2><p class="mt-1 text-sm text-muted">Quanto avevi su ogni carta e in contanti prima di usare Bilancio.</p></div><button type="button" class="close-dialog secondary-control rounded-lg p-2 hover:bg-white/5 hover:text-white" aria-label="Chiudi">✕</button></div>
+      <div id="walletOpeningRows" class="space-y-3"></div>
+      <div class="mt-4 flex gap-2">
+        <input id="newWalletName" class="field" type="text" maxlength="50" placeholder="Nuova carta o conto" aria-label="Nome della nuova carta">
+        <button id="addWalletButton" type="button" class="savings-action savings-action-secondary shrink-0">Aggiungi</button>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed text-muted">Il saldo di ogni carta è: saldo iniziale + entrate − uscite. Lascia vuoto se non vuoi indicarlo. I trasferimenti ai risparmi non sono assegnati a nessuna carta.</p>
+      <p id="walletOpeningMessage" class="mt-2 text-sm text-negative empty:hidden" role="status" aria-live="polite"></p>
+      <div class="mt-5 flex justify-end gap-3"><button type="button" class="close-dialog secondary-control rounded-xl border border-line px-4 py-2.5 text-sm hover:text-white">Annulla</button><button type="submit" class="btn-primary rounded-xl px-5 py-2.5 text-sm">Salva</button></div>
     </form>
   </dialog>
 
@@ -1366,12 +1620,12 @@
         option.setAttribute('aria-checked', String(option.dataset.themeOption === initialTheme));
       });
       const CATEGORIES = {
-        expense: ['Spesa', 'Pasti fuori', 'Affitto & Casa', 'Bollette & Utenze', 'Trasporti', 'Università & Studio', 'Sanità', 'Cura Personale', 'Vestiario', 'Svago & Hobby', 'Abbonamenti', 'Viaggi', 'Regali', 'Altro'],
+        expense: ['Alimentari', 'Pasti fuori', 'Affitto & Casa', 'Bollette & Utenze', 'Trasporti', 'Università & Studio', 'Sanità', 'Cura Personale', 'Vestiario', 'Svago & Hobby', 'Abbonamenti', 'Viaggi', 'Regali', 'Altro'],
         income: ['Famiglia', 'Stipendio / Lavoretti', 'Regali ricevuti', 'Rimborsi / Vendita usato', 'Altre entrate', 'Altro']
       };
       const CATEGORY_KEYWORDS = {
         expense: [
-          { category: 'Spesa', keywords: ['conad', 'coop', 'esselunga', 'carrefour', 'lidl', 'eurospin', 'md', 'pam', 'despar', 'supermercato', 'alimentari', 'ortofrutta', 'macelleria', 'panificio', 'forno', 'spesa'] },
+          { category: 'Alimentari', keywords: ['conad', 'coop', 'esselunga', 'carrefour', 'lidl', 'eurospin', 'md', 'pam', 'despar', 'supermercato', 'alimentari', 'ortofrutta', 'macelleria', 'panificio', 'forno', 'spesa'] },
           { category: 'Trasporti', keywords: ['trenitalia', 'italo', 'treno', 'treni', 'bus', 'metro', 'atm', 'atac', 'anm', 'eav', 'uber', 'taxi', 'benzina', 'diesel', 'eni', 'q8', 'ip', 'tamoil', 'autostrada', 'telepass', 'parcheggio', 'ryanair', 'easyjet', 'ita airways', 'volo', 'voli'] },
           { category: 'Svago & Hobby', keywords: ['bar', 'caffe', 'caffè', 'ristorante', 'pizzeria', 'pub', 'birreria', 'mcdonald', 'burger king', 'kfc', 'poke', 'sushi', 'deliveroo', 'glovo', 'just eat', 'cinema', 'teatro', 'bowling', 'discoteca', 'spotify', 'netflix', 'amazon prime', 'disney', 'playstation', 'steam', 'calcetto', 'palestra', 'halloween', 'aperitivo', 'cena'] },
           { category: 'Vestiario', keywords: ['zara', 'h&m', 'pull&bear', 'bershka', 'stradivarius', 'uniqlo', 'zalando', 'vinted', 'nike', 'adidas', 'decathlon', 'calzedonia', 'intimissimi', 'ovs', 'abbigliamento', 'scarpe', 'maglioni', 'vestiti'] },
@@ -1387,9 +1641,9 @@
       };
       const CATEGORY_ALIASES = {
         expense: new Map([
-          ['alimentari', 'Spesa'],
-          ['spesa alimentare', 'Spesa'],
-          ['supermercato', 'Spesa'],
+          ['spesa', 'Alimentari'],
+          ['spesa alimentare', 'Alimentari'],
+          ['supermercato', 'Alimentari'],
           ['ristorante', 'Pasti fuori'],
           ['ristoranti', 'Pasti fuori'],
           ['casa', 'Affitto & Casa'],
@@ -1486,7 +1740,51 @@
       function defaultSettings() {
         return {
           savingsOpening: 0,
-          autoSave: { enabled: false, mode: 'percent', value: 10, goalId: '' }
+          autoSave: { enabled: false, mode: 'percent', value: 10, goalId: '' },
+          categories: { expense: null, income: null },
+          budgets: {},
+          recurring: [],
+          walletOpening: {}
+        };
+      }
+      const CATEGORY_FREE = 'Altro';
+      const cleanCategoryName = value => String(value || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+      const sameText = (a, b) => String(a).toLocaleLowerCase('it-IT') === String(b).toLocaleLowerCase('it-IT');
+      // Elenco categorie dell'utente (o quello predefinito); "Altro" è sempre presente e sempre ultimo.
+      function getCategories(type, source = state) {
+        const custom = source?.settings?.categories?.[type];
+        const list = Array.isArray(custom) && custom.length ? custom : CATEGORIES[type];
+        return [...list.filter(name => name !== CATEGORY_FREE), CATEGORY_FREE];
+      }
+      function normalizeCategoryList(value) {
+        if (!Array.isArray(value)) return null;
+        const list = [];
+        value.forEach(item => {
+          const name = cleanCategoryName(item);
+          if (name && name !== CATEGORY_FREE && !list.some(existing => sameText(existing, name))) list.push(name);
+        });
+        return [...list, CATEGORY_FREE];
+      }
+      function normalizeRecurringRule(rule) {
+        if (!rule || typeof rule !== 'object' || Array.isArray(rule)) return null;
+        const amount = Number(rule.amount);
+        const day = Math.round(Number(rule.day));
+        if (!['expense', 'income'].includes(rule.type) || !Number.isFinite(amount) || amount <= 0) return null;
+        if (!Number.isFinite(day) || day < 1 || day > 31 || !/^\d{4}-\d{2}$/.test(String(rule.lastMonth || ''))) return null;
+        const description = String(rule.description || '').trim().slice(0, 100);
+        const category = cleanCategoryName(rule.category);
+        if (!description || !category) return null;
+        const paymentMethod = ['cash', 'card'].includes(rule.paymentMethod) ? rule.paymentMethod : (rule.type === 'expense' ? 'cash' : 'none');
+        return {
+          id: typeof rule.id === 'string' && rule.id.trim() ? rule.id : newId(),
+          type: rule.type,
+          category,
+          description,
+          amount,
+          paymentMethod,
+          cardName: paymentMethod === 'card' ? String(rule.cardName || '').trim().slice(0, 50) : '',
+          day,
+          lastMonth: rule.lastMonth
         };
       }
 
@@ -1523,7 +1821,18 @@
               mode: rawAutoSave.mode === 'amount' ? 'amount' : 'percent',
               value: Number.isFinite(autoSaveValue) && autoSaveValue > 0 ? autoSaveValue : 10,
               goalId: typeof rawAutoSave.goalId === 'string' ? rawAutoSave.goalId : ''
-            }
+            },
+            categories: {
+              expense: normalizeCategoryList(rawSettings.categories?.expense),
+              income: normalizeCategoryList(rawSettings.categories?.income)
+            },
+            budgets: Object.fromEntries(Object.entries(isPlainObject(rawSettings.budgets) ? rawSettings.budgets : {})
+              .map(([name, amount]) => [cleanCategoryName(name), Number(amount)])
+              .filter(([name, amount]) => name && Number.isFinite(amount) && amount > 0)),
+            recurring: (Array.isArray(rawSettings.recurring) ? rawSettings.recurring : []).map(normalizeRecurringRule).filter(Boolean),
+            walletOpening: Object.fromEntries(Object.entries(isPlainObject(rawSettings.walletOpening) ? rawSettings.walletOpening : {})
+              .filter(([key, entry]) => /^(cash|card:.+)$/.test(key) && isPlainObject(entry) && Number.isFinite(Number(entry.amount)))
+              .map(([key, entry]) => [key, { name: String(entry.name || '').slice(0, 50), amount: Number(entry.amount) }]))
           }
         };
       }
@@ -1646,6 +1955,15 @@
         return FIREBASE_ERROR_MESSAGES[error?.code] || error?.message || 'Si è verificato un errore durante la connessione a Firebase.';
       }
 
+      // Avvisa la schermata di caricamento che il sito è pronto (ha effetto solo all'apertura).
+      function notifySplashReady() {
+        if (typeof window.__splashReady === 'function') window.__splashReady();
+      }
+      // La barra del browser/telefono prende il colore di sfondo del tema scelto.
+      function syncThemeColor() {
+        const color = getComputedStyle(document.body).getPropertyValue('--bg-body').trim() || '#000000';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+      }
       function loadAuthenticatedState(user) {
         const currentSequence = ++authLoadSequence;
         document.getElementById('authScreen').classList.remove('hidden');
@@ -1656,10 +1974,14 @@
           if (currentSequence !== authLoadSequence || auth.currentUser?.uid !== user.uid) return;
           activeUser = user;
           state = loadedState;
+          const generated = generateRecurring();
+          if (generated) persist();
           updateAccountMenu(user);
           document.getElementById('authScreen').classList.add('hidden');
           document.getElementById('dashboard').classList.remove('hidden');
           render();
+          notifySplashReady();
+          if (generated) showToast(`${generated === 1 ? 'Aggiunto 1 movimento ricorrente' : `Aggiunti ${generated} movimenti ricorrenti`}.`, 4000);
           setTimeout(() => {
             if (currentSequence === authLoadSequence && auth.currentUser?.uid === user.uid) {
               checkUrlParamsForQuickAdd();
@@ -1670,6 +1992,7 @@
           activeUser = user;
           setAuthMessage(firebaseErrorMessage(error), true);
           document.getElementById('retryLoadButton').classList.remove('hidden');
+          notifySplashReady();
         });
       }
 
@@ -1694,9 +2017,9 @@
           if (!movement || typeof movement !== 'object' || !['expense', 'income'].includes(movement.type)) return;
           const type = movement.type;
           const category = String(movement.category || '').trim().replace(/\s+/g, ' ');
-          const categories = CATEGORIES[type];
+          const categories = getCategories(type, currentState);
           const existingCategory = categories.find(item => item.toLocaleLowerCase('it-IT') === category.toLocaleLowerCase('it-IT'));
-          const mappedCategory = existingCategory || CATEGORY_ALIASES[type].get(category.toLocaleLowerCase('it-IT')) || category || (type === 'expense' ? 'Altro / Imprevisti' : 'Altre entrate');
+          const mappedCategory = existingCategory || CATEGORY_ALIASES[type].get(category.toLocaleLowerCase('it-IT')) || category || (type === 'expense' ? CATEGORY_FREE : 'Altre entrate');
           if (movement.category !== mappedCategory) {
             movement.category = mappedCategory;
             changed = true;
@@ -1721,18 +2044,19 @@
         });
         if (historyMatch) return historyMatch.category;
 
-        const keywordMatch = CATEGORY_KEYWORDS[type].find(group => group.keywords.some(keyword => {
+        const available = getCategories(type);
+        const keywordMatch = CATEGORY_KEYWORDS[type].filter(group => available.includes(group.category)).find(group => group.keywords.some(keyword => {
           const normalizedKeyword = normalizeSearchText(keyword);
           return ` ${normalizedTitle} `.includes(` ${normalizedKeyword} `);
         }));
         return keywordMatch?.category || null;
       }
-      function showToast(message) {
+      function showToast(message, duration = 2600) {
         const toast = document.getElementById('toast');
         toast.textContent = message;
         toast.classList.remove('opacity-0', 'translate-y-3');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), 2600);
+        toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-3'), duration);
       }
       function movementsForMonth(key) { return state.movements.filter(item => item.date.slice(0, 7) === key); }
       function movementsForYear(year) { return state.movements.filter(item => item.date.slice(0, 4) === String(year)); }
@@ -1868,14 +2192,91 @@
       }
       const LIST_TARGETS = { expense: 'expenseList', income: 'incomeList', transfer: 'transferList' };
       const EMPTY_LABELS = { expense: 'movimento in uscita', income: 'introito', transfer: 'trasferimento' };
+      // Liste senza scroll interno: si vedono gli ultimi movimenti e "Mostra tutti" apre il resto.
+      const expandedLists = new Set();
+      const listLimit = () => window.matchMedia('(max-width: 768px)').matches ? 5 : 8;
+      const filters = { search: '', category: '', method: '', scope: 'period' };
+      const filtersActive = () => Boolean(filters.search.trim() || filters.category || filters.method || filters.scope === 'all');
+      // Chiave di raggruppamento di un metodo di pagamento: "cash", "none" o "card:<nome in minuscolo>".
+      function walletKey(item) {
+        if (item.paymentMethod === 'card') return `card:${String(item.cardName || '').trim().toLocaleLowerCase('it-IT') || '?'}`;
+        if (item.paymentMethod === 'cash') return 'cash';
+        return 'none';
+      }
+      function walletLabel(item) {
+        if (item.paymentMethod === 'card') return `Carta: ${String(item.cardName || '').trim() || 'senza nome'}`;
+        if (item.paymentMethod === 'cash') return 'Contanti';
+        return '';
+      }
+      function knownCards() {
+        const cards = new Map();
+        [...state.movements].sort((a, b) => b.date.localeCompare(a.date)).forEach(item => {
+          if (item.paymentMethod !== 'card') return;
+          const name = String(item.cardName || '').trim();
+          const key = name.toLocaleLowerCase('it-IT');
+          // A parità di carta vince il nome più recente, ma uno con maiuscole batte uno tutto minuscolo.
+          if (name && (!cards.has(key) || (cards.get(key) === key && name !== key))) cards.set(key, name);
+        });
+        Object.entries(state.settings.walletOpening).forEach(([walletId, entry]) => {
+          if (walletId.startsWith('card:') && entry.name && !cards.has(walletId.slice(5))) cards.set(walletId.slice(5), entry.name);
+        });
+        return cards;
+      }
+      function matchesFilters(item) {
+        if (filters.category) {
+          const [type, name] = filters.category.split('|');
+          if (item.type !== type || item.category !== name) return false;
+        }
+        if (filters.method && (item.type === 'transfer' || walletKey(item) !== filters.method)) return false;
+        const query = normalizeSearchText(filters.search);
+        if (query) {
+          const goal = item.type === 'transfer' ? state.goals.find(entry => entry.id === item.goalId)?.name : '';
+          const haystack = normalizeSearchText([item.description, item.category, item.cardName, goal, walletLabel(item), money.format(item.amount)].filter(Boolean).join(' '));
+          if (!query.split(' ').every(word => haystack.includes(word))) return false;
+        }
+        return true;
+      }
+      function listedMovements() {
+        const base = filters.scope === 'all' ? state.movements : periodMovements();
+        return filtersActive() ? base.filter(matchesFilters) : base;
+      }
+      function renderFilterOptions() {
+        const categorySelect = document.getElementById('filterCategory');
+        const used = { expense: new Set(), income: new Set() };
+        state.movements.forEach(item => { if (used[item.type] && item.category) used[item.type].add(item.category); });
+        const groups = ['expense', 'income'].map(type => {
+          const names = [...new Set([...getCategories(type).filter(name => name !== CATEGORY_FREE), ...used[type]])].sort((a, b) => a.localeCompare(b, 'it'));
+          const label = type === 'expense' ? 'Spese' : 'Introiti';
+          return `<optgroup label="${label}">${names.map(name => `<option value="${escapeHtml(`${type}|${name}`)}">${escapeHtml(name)}</option>`).join('')}</optgroup>`;
+        });
+        categorySelect.innerHTML = `<option value="">Categorie</option>${groups.join('')}`;
+        categorySelect.value = filters.category;
+        if (categorySelect.value !== filters.category) { filters.category = ''; categorySelect.value = ''; }
+        const methodSelect = document.getElementById('filterMethod');
+        const cards = [...knownCards().entries()].sort((a, b) => a[1].localeCompare(b[1], 'it'));
+        methodSelect.innerHTML = `<option value="">Metodo di pagamento</option><option value="cash">Contanti</option>${cards.map(([key, name]) => `<option value="card:${escapeHtml(key)}">Carta: ${escapeHtml(name)}</option>`).join('')}`;
+        methodSelect.value = filters.method;
+        if (methodSelect.value !== filters.method) { filters.method = ''; methodSelect.value = ''; }
+        document.querySelector('#filterScope option[value="period"]').textContent = periodMode === 'year' ? 'Quest’anno' : 'Questo mese';
+        document.getElementById('filterScope').value = filters.scope;
+        document.getElementById('cardSuggestions').innerHTML = cards.map(([, name]) => `<option value="${escapeHtml(name)}"></option>`).join('');
+      }
       function renderList(type, list) {
         const target = document.getElementById(LIST_TARGETS[type]);
         if (!list.length) {
-          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div><span class="text-sm text-muted">Nessun ${EMPTY_LABELS[type]} in questo ${periodMode === 'year' ? 'anno' : 'mese'}</span><p class="mt-1 text-xs text-muted">Aggiungi un movimento per visualizzarlo qui.</p></div></div>`;
+          const message = filtersActive()
+            ? '<span class="text-sm text-muted">Nessun risultato</span><p class="mt-1 text-xs text-muted">Prova a cambiare la ricerca o i filtri.</p>'
+            : `<span class="text-sm text-muted">Nessun ${EMPTY_LABELS[type]} in questo ${periodMode === 'year' ? 'anno' : 'mese'}</span><p class="mt-1 text-xs text-muted">Aggiungi un movimento per visualizzarlo qui.</p>`;
+          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div>${message}</div></div>`;
           return;
         }
         const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
-        target.innerHTML = sorted.map(item => {
+        const limit = listLimit();
+        const expanded = expandedLists.has(type);
+        const shown = expanded ? sorted : sorted.slice(0, limit);
+        const withYear = filters.scope === 'all' || periodMode === 'year';
+        const recurringIds = new Set(state.settings.recurring.map(rule => rule.id));
+        const rows = shown.map(item => {
           const isTransfer = type === 'transfer';
           const isDeposit = isTransfer && item.direction !== 'withdrawal';
           const positive = type === 'income' || (isTransfer && !isDeposit);
@@ -1885,14 +2286,17 @@
             ? (isDeposit ? 'M5 12h11m0 0-4-4m4 4-4 4M19 5v14' : 'M19 12H8m0 0 4-4m-4 4 4 4M5 5v14')
             : (positive ? 'M12 19V5m-6 6 6-6 6 6' : 'M12 5v14m6-6-6 6-6-6');
           const goal = isTransfer ? state.goals.find(entry => entry.id === item.goalId) : null;
+          const badge = (text, extra = '') => `<span class="movement-badge ${extra} max-w-40 truncate rounded-md px-2 py-0.5 text-[10px]">${text}</span>`;
+          const method = walletLabel(item);
           const badges = isTransfer
-            ? `<span class="movement-badge max-w-32 truncate rounded-md px-2 py-0.5 text-[10px]">${isDeposit ? 'Versamento' : 'Prelievo'}</span>${goal ? `<span class="movement-badge max-w-36 truncate rounded-md px-2 py-0.5 text-[10px]">${escapeHtml(goal.name)}</span>` : ''}`
-            : `<span class="movement-badge max-w-32 truncate rounded-md px-2 py-0.5 text-[10px]">${escapeHtml(item.category)}</span>${type === 'expense' ? `<span class="movement-badge max-w-36 truncate rounded-md px-2 py-0.5 text-[10px]">${item.paymentMethod === 'card' ? `Carta: ${escapeHtml(item.cardName || '')}` : 'Contanti'}</span>` : ''}`;
+            ? `${badge(isDeposit ? 'Versamento' : 'Prelievo')}${goal ? badge(escapeHtml(goal.name)) : ''}`
+            : `${badge(escapeHtml(item.category))}${method ? badge(escapeHtml(method)) : ''}${item.recurringId && recurringIds.has(item.recurringId) ? badge('↻ Ogni mese', 'recurring-badge') : ''}`;
+          const dateText = withYear ? fromDateKey(item.date).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: '2-digit' }).replace('.', '') : formatDate(item.date);
           return `<div class="group flex items-center gap-3 rounded-xl px-2 py-3 transition hover:bg-white/[.025]">
             <span class="movement-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl ${iconClass}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="${iconPath}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
-            <div class="movement-info min-w-0 flex-1"><div class="movement-heading flex flex-wrap items-center gap-2"><p class="movement-title truncate text-sm font-medium">${escapeHtml(item.description)}</p><div class="movement-badges contents flex flex-wrap items-center gap-2">${badges}</div></div><div class="movement-meta mt-1 flex items-center gap-2"><p class="movement-date text-xs text-muted">${formatDate(item.date)}</p></div></div>
+            <div class="movement-info min-w-0 flex-1"><div class="movement-heading flex flex-wrap items-center gap-2"><p class="movement-title truncate text-sm font-medium" title="${escapeHtml(item.description)}">${escapeHtml(item.description)}</p><div class="movement-badges contents flex flex-wrap items-center gap-2">${badges}</div></div><div class="movement-meta mt-1 flex items-center gap-2"><p class="movement-date text-xs text-muted">${dateText}</p></div></div>
             <span class="movement-amount tabular whitespace-nowrap text-sm font-medium ${amountClass}">${isTransfer ? `${isDeposit ? '→' : '←'} ${money.format(item.amount)}` : signedMoney(positive ? item.amount : -item.amount)}</span>
             <button class="edit-movement ml-1 rounded-lg p-2 text-muted opacity-70 transition hover:bg-white/5 hover:text-white focus:opacity-100 sm:opacity-0 sm:group-hover:opacity-100" data-id="${escapeHtml(item.id)}" aria-label="Modifica ${escapeHtml(item.description)}" title="Modifica movimento">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="m14 5 5 5M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1901,9 +2305,12 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 7h16m-10 4v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>`;
-        }).join('');
-      }
-      function getThemeColors() {
+        });
+        if (sorted.length > limit) {
+          rows.push(`<button type="button" class="list-more" data-list="${type}" aria-expanded="${expanded}">${expanded ? 'Mostra meno' : `Mostra tutti (${sorted.length})`}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="${expanded ? 'transform:rotate(180deg)' : ''}"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);
+        }
+        target.innerHTML = rows.join('');
+      }      function getThemeColors() {
         const styles = getComputedStyle(document.body);
         return {
           expense: styles.getPropertyValue('--color-expense').trim(),
@@ -2203,7 +2610,126 @@
           document.querySelectorAll('.view-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === 'monthly')));
         }
       }
-      function renderNetWorth() {
+      const monthName = key => parseMonth(key).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+      function previousMonthKey(key) {
+        const date = parseMonth(key);
+        return monthKey(new Date(date.getFullYear(), date.getMonth() - 1, 1));
+      }
+      function expensesByCategory(list) {
+        const totals = new Map();
+        list.forEach(item => {
+          if (item.type === 'expense') totals.set(item.category, (totals.get(item.category) || 0) + (Number(item.amount) || 0));
+        });
+        return totals;
+      }
+      function renderBudgets() {
+        const isYear = periodMode === 'year';
+        const year = parseMonth(selectedMonth).getFullYear();
+        const current = expensesByCategory(isYear ? movementsForYear(year) : movementsForMonth(selectedMonth));
+        const previousKey = previousMonthKey(selectedMonth);
+        const previous = expensesByCategory(isYear ? movementsForYear(year - 1) : movementsForMonth(previousKey));
+        const previousLabel = isYear ? String(year - 1) : parseMonth(previousKey).toLocaleDateString('it-IT', { month: 'long' });
+        const budgets = state.settings.budgets;
+        const multiplier = isYear ? 12 : 1;
+        const names = [...new Set([...current.keys(), ...previous.keys(), ...Object.keys(budgets)])]
+          .sort((a, b) => (current.get(b) || 0) - (current.get(a) || 0) || (previous.get(b) || 0) - (previous.get(a) || 0) || a.localeCompare(b, 'it'));
+        const target = document.getElementById('budgetList');
+        let overCount = 0;
+        if (!names.length) {
+          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div><span class="text-sm text-muted">Nessuna spesa in questo periodo né nel precedente</span><p class="mt-1 text-xs text-muted">Puoi impostare un budget mensile per categoria da “Gestisci”.</p></div></div>`;
+        } else {
+          const limit = listLimit();
+          const expanded = expandedLists.has('budget');
+          const rows = (expanded ? names : names.slice(0, limit)).map(name => {
+            const spent = current.get(name) || 0;
+            const before = previous.get(name) || 0;
+            const diff = spent - before;
+            let delta;
+            if (!before && !spent) delta = '<span>nessuna spesa</span>';
+            else if (!before) delta = `<span>prima volta rispetto a ${escapeHtml(previousLabel)}</span>`;
+            else if (Math.abs(diff) < 0.005) delta = `<span>uguale a ${escapeHtml(previousLabel)}</span>`;
+            else delta = `<span>${escapeHtml(previousLabel)}: ${money.format(before)}</span> <span class="${diff > 0 ? 'text-negative' : 'text-positive'} font-medium">${diff > 0 ? '▲' : '▼'} ${signedMoney(diff)}</span>`;
+            const budget = budgets[name] ? budgets[name] * multiplier : 0;
+            let budgetHtml = '';
+            if (budget) {
+              const ratio = spent / budget;
+              if (ratio > 1) overCount += 1;
+              const fillClass = ratio > 1 ? 'is-over' : ratio >= 0.8 ? 'is-near' : '';
+              const label = ratio > 1
+                ? `<span class="text-negative font-medium">Superato di ${money.format(spent - budget)}</span>`
+                : `<span>Restano ${money.format(budget - spent)}</span>`;
+              budgetHtml = `<div class="mt-2 flex items-center gap-2"><div class="budget-track flex-1" role="progressbar" aria-label="Budget ${escapeHtml(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(ratio * 100))}"><div class="budget-fill ${fillClass}" style="width:${Math.min(100, ratio * 100)}%"></div></div><span class="tabular shrink-0 text-[11px] text-muted">${money.format(spent)} / ${money.format(budget)}</span></div><p class="mt-1 text-[11px] text-muted">${label}</p>`;
+            }
+            return `<div><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 break-words text-sm font-medium">${escapeHtml(name)}</span><span class="tabular whitespace-nowrap text-sm font-semibold">${money.format(spent)}</span></div><p class="mt-0.5 flex flex-wrap gap-x-1.5 text-xs text-muted">${delta}</p>${budgetHtml}</div>`;
+          });
+          if (names.length > limit) {
+            rows.push(`<button type="button" class="list-more" data-list="budget" aria-expanded="${expanded}">${expanded ? 'Mostra meno' : `Mostra tutte (${names.length})`}</button>`);
+          }
+          target.innerHTML = rows.join('');
+        }
+        const periodText = isYear ? `Spese del ${year} rispetto al ${year - 1}` : `Spese di ${parseMonth(selectedMonth).toLocaleDateString('it-IT', { month: 'long' })} rispetto a ${previousLabel}`;
+        const overText = overCount ? ` · ${overCount} ${overCount === 1 ? 'budget superato' : 'budget superati'}` : '';
+        document.getElementById('budgetSubtitle').textContent = periodText + (isYear && Object.keys(budgets).length ? ' · budget × 12' : '') + overText;
+      }
+      // Dopo aver salvato una spesa: avviso se la sua categoria ha superato il budget del mese.
+      function budgetWarningFor(category, date) {
+        const budget = state.settings.budgets[category];
+        if (!budget) return '';
+        const spent = expensesByCategory(movementsForMonth(date.slice(0, 7))).get(category) || 0;
+        if (spent > budget) return `Attenzione: budget di ${category} superato (${money.format(spent)} su ${money.format(budget)}).`;
+        if (spent >= budget * 0.8) return `Budget di ${category} quasi esaurito: restano ${money.format(budget - spent)}.`;
+        return '';
+      }
+      function walletName(key) {
+        if (key === 'cash') return 'Contanti';
+        return `Carta ${knownCards().get(key.slice(5)) || state.settings.walletOpening[key]?.name || 'senza nome'}`;
+      }
+      // Saldo di ogni metodo a fine periodo: saldo iniziale + entrate − uscite fino a quel momento.
+      function renderWallets(list) {
+        const end = periodEndMonth();
+        const opening = state.settings.walletOpening;
+        const wallets = new Map();
+        const entry = key => {
+          if (!wallets.has(key)) wallets.set(key, { income: 0, expense: 0, balance: Number(opening[key]?.amount) || 0, hasOpening: Boolean(opening[key]), inPeriod: false });
+          return wallets.get(key);
+        };
+        Object.keys(opening).forEach(entry);
+        state.movements.forEach(item => {
+          if (item.type === 'transfer' || item.date.slice(0, 7) > end) return;
+          const key = walletKey(item);
+          if (key === 'none') return;
+          entry(key).balance += (item.type === 'income' ? 1 : -1) * (Number(item.amount) || 0);
+        });
+        let unspecified = 0;
+        list.forEach(item => {
+          if (item.type === 'transfer') return;
+          const key = walletKey(item);
+          if (key === 'none') { if (item.type === 'income') unspecified += Number(item.amount) || 0; return; }
+          const row = entry(key);
+          row[item.type] += Number(item.amount) || 0;
+          row.inPeriod = true;
+        });
+        const entries = [...wallets.entries()]
+          .filter(([, row]) => row.inPeriod || row.hasOpening || Math.abs(row.balance) >= 0.005)
+          .sort((a, b) => (b[1].income + b[1].expense) - (a[1].income + a[1].expense) || walletName(a[0]).localeCompare(walletName(b[0]), 'it'));
+        const target = document.getElementById('walletList');
+        document.getElementById('walletSubtitle').textContent = `Saldo a fine ${periodMode === 'year' ? 'anno' : 'mese'} e movimenti del periodo`;
+        if (!entries.length) {
+          target.innerHTML = `<div class="grid min-h-32 place-items-center text-center"><div><span class="text-sm text-muted">Nessuna spesa o introito in questo periodo</span><p class="mt-1 text-xs text-muted">Indica contanti o carta quando aggiungi un movimento, oppure imposta i saldi iniziali.</p></div></div>`;
+          return;
+        }
+        const rows = entries.map(([key, row]) => {
+          const parts = [];
+          if (row.income) parts.push(`entrate ${money.format(row.income)}`);
+          if (row.expense) parts.push(`uscite ${money.format(row.expense)}`);
+          if (!parts.length) parts.push('nessun movimento nel periodo');
+          if (row.hasOpening) parts.push(`iniziale ${money.format(opening[key].amount)}`);
+          return `<div class="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5"><div class="min-w-0"><p class="break-words text-sm font-medium">${escapeHtml(walletName(key))}</p><p class="mt-0.5 text-xs text-muted">${parts.join(' · ')}</p></div><div class="text-right"><span class="tabular block whitespace-nowrap text-sm font-semibold ${row.balance < 0 ? 'text-negative' : ''}">${money.format(row.balance)}</span><span class="block text-[10px] text-muted">${row.hasOpening ? 'saldo' : 'da movimenti'}</span></div></div>`;
+        });
+        if (!Object.keys(opening).length) rows.push('<p class="px-2 pt-1 text-[11px] text-muted">Senza saldo iniziale il totale conta solo i movimenti registrati: premi “Saldi iniziali” per indicare quanto avevi su ogni carta.</p>');
+        if (unspecified) rows.push(`<p class="px-2 pt-1 text-[11px] text-muted">Introiti senza metodo indicato: ${money.format(unspecified)} (non entrano nei saldi). Puoi aggiungerlo modificandoli.</p>`);
+        target.innerHTML = rows.join('');
+      }      function renderNetWorth() {
         const available = periodBalance();
         const savings = savingsAtPeriodEnd();
         document.getElementById('netWorthValue').textContent = money.format(available + savings);
@@ -2227,17 +2753,32 @@
         const incomes = list.filter(item => item.type === 'income');
         document.getElementById('expenseCount').textContent = `${expenses.length} ${expenses.length === 1 ? 'movimento' : 'movimenti'} registrati`;
         document.getElementById('incomeCount').textContent = `${incomes.length} ${incomes.length === 1 ? 'movimento' : 'movimenti'} registrati`;
-        document.getElementById('expenseSubtitle').textContent = `${expenses.length} ${expenses.length === 1 ? 'movimento' : 'movimenti'} · ${money.format(totals.expense)}`;
-        document.getElementById('incomeSubtitle').textContent = `${incomes.length} ${incomes.length === 1 ? 'movimento' : 'movimenti'} · ${money.format(totals.income)}`;
-        renderList('expense', expenses);
-        renderList('income', incomes);
-        const transfers = list.filter(item => item.type === 'transfer');
+        renderFilterOptions();
+        const active = filtersActive();
+        const listed = listedMovements();
+        const shownExpenses = listed.filter(item => item.type === 'expense');
+        const shownIncomes = listed.filter(item => item.type === 'income');
+        const shownTotals = flowsOf(listed);
+        const countLabel = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+        document.getElementById('expenseSubtitle').textContent = `${countLabel(shownExpenses.length, active ? 'risultato' : 'movimento', active ? 'risultati' : 'movimenti')} · ${money.format(shownTotals.expense)}`;
+        document.getElementById('incomeSubtitle').textContent = `${countLabel(shownIncomes.length, active ? 'risultato' : 'movimento', active ? 'risultati' : 'movimenti')} · ${money.format(shownTotals.income)}`;
+        renderList('expense', shownExpenses);
+        renderList('income', shownIncomes);
+        const transfers = listed.filter(item => item.type === 'transfer');
         document.getElementById('transferSection').classList.toggle('hidden', !transfers.length);
         if (transfers.length) {
           renderList('transfer', transfers);
-          const net = totals.savingsNet;
-          document.getElementById('transferSubtitle').textContent = `${transfers.length} ${transfers.length === 1 ? 'trasferimento' : 'trasferimenti'} · versati ${money.format(totals.deposit)} · prelevati ${money.format(totals.withdrawal)} · netto ${signedMoney(net)}`;
+          document.getElementById('transferSubtitle').textContent = `${countLabel(transfers.length, 'trasferimento', 'trasferimenti')} · versati ${money.format(shownTotals.deposit)} · prelevati ${money.format(shownTotals.withdrawal)} · netto ${signedMoney(shownTotals.savingsNet)}`;
         }
+        document.getElementById('movementFilters').classList.toggle('filters-active', active);
+        document.getElementById('clearFilters').classList.toggle('hidden', !active);
+        const summary = document.getElementById('filterSummary');
+        summary.classList.toggle('hidden', !active);
+        summary.textContent = active
+          ? `${countLabel(listed.length, 'movimento trovato', 'movimenti trovati')} ${filters.scope === 'all' ? 'in tutti i mesi' : periodMode === 'year' ? 'nell’anno' : 'nel mese'} · spese ${money.format(shownTotals.expense)} · introiti ${money.format(shownTotals.income)}`
+          : '';
+        renderBudgets();
+        renderWallets(list);
         renderCategoryChart(expenses);
         renderSavingsChart();
         document.querySelector('#categoryCardLabel').textContent = periodMode === 'year' ? 'Quest’anno' : 'Questo mese';
@@ -2473,7 +3014,7 @@
       }
       function updateCategoryOptions() {
         const categoryInput = document.getElementById('categoryInput');
-        const categories = CATEGORIES[document.getElementById('movementType').value];
+        const categories = getCategories(document.getElementById('movementType').value);
         const currentCategory = categoryInput.value;
         categoryInput.replaceChildren(...categories.map(category => new Option(category, category)));
         categoryInput.value = categories.includes(currentCategory) ? currentCategory : categories[0];
@@ -2507,15 +3048,29 @@
         }
         preview.innerHTML = `Verranno trasferiti <strong class="text-savings">${money.format(aside)}</strong> nei risparmi; restano ${money.format(Math.max(0, amount - aside))} nel disponibile. È un trasferimento, non una spesa.`;
       }
+      // Le spese sono in contanti o con carta; per gli introiti si può anche non indicarlo.
+      function setPaymentOptions(type) {
+        const select = document.getElementById('paymentMethod');
+        const current = select.value;
+        const options = type === 'income'
+          ? [['none', 'Non specificato'], ['cash', 'Contanti'], ['card', 'Carta / conto']]
+          : [['cash', 'Contanti'], ['card', 'Carta']];
+        select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+        select.value = options.some(([value]) => value === current) ? current : options[0][0];
+      }
       function updatePaymentFields() {
         const type = document.getElementById('movementType').value;
         const isExpense = type === 'expense';
         const isIncome = type === 'income';
         const isTransfer = type === 'transfer';
-        const isCard = isExpense && document.getElementById('paymentMethod').value === 'card';
-        document.getElementById('paymentFields').classList.toggle('hidden', !isExpense);
+        if (!isTransfer) setPaymentOptions(type);
+        const isCard = !isTransfer && document.getElementById('paymentMethod').value === 'card';
+        document.getElementById('paymentFields').classList.toggle('hidden', isTransfer);
+        document.getElementById('paymentMethodLabel').textContent = isIncome ? 'Dove lo ricevi?' : 'Metodo di pagamento';
+        document.getElementById('cardNameLabel').textContent = isIncome ? 'Su quale carta o conto?' : 'Quale carta hai usato?';
         document.getElementById('cardNameField').classList.toggle('hidden', !isCard);
         document.getElementById('cardNameInput').required = isCard;
+        document.getElementById('recurringField').classList.toggle('hidden', isTransfer);
         document.getElementById('transferFields').classList.toggle('hidden', !isTransfer);
         document.getElementById('categoryField').classList.toggle('hidden', isTransfer);
         document.getElementById('categoryInput').required = !isTransfer;
@@ -2532,7 +3087,7 @@
       function setCategorySelection(category, type) {
         const categoryInput = document.getElementById('categoryInput');
         const customCategoryInput = document.getElementById('customCategoryInput');
-        const isSelectable = CATEGORIES[type].includes(category);
+        const isSelectable = category !== CATEGORY_FREE && getCategories(type).includes(category);
         categoryInput.value = isSelectable ? category : 'Altro';
         updateCustomCategoryField();
         if (!isSelectable) customCategoryInput.value = category;
@@ -2551,7 +3106,7 @@
         // (altrimenti comparirebbe il campo libero senza che l'utente l'abbia scelto).
         const categoryInput = document.getElementById('categoryInput');
         if (categoryInput.value === 'Altro' && !document.getElementById('customCategoryInput').value.trim()) return;
-        setCategorySelection(CATEGORIES[type][0], type);
+        setCategorySelection(getCategories(type)[0], type);
       }
       const MOVEMENT_TITLES = { expense: 'Aggiungi spesa', income: 'Aggiungi introito', transfer: 'Sposta nei risparmi' };
       function applyAutoSaveDefaults() {
@@ -2571,7 +3126,9 @@
         document.getElementById('dateInput').value = todayKey;
         document.getElementById('movementType').value = type;
         document.getElementById('transferDirection').value = direction;
-        document.getElementById('paymentMethod').value = 'cash';
+        setPaymentOptions(type === 'income' ? 'income' : 'expense');
+        document.getElementById('paymentMethod').value = type === 'income' ? 'none' : 'cash';
+        document.getElementById('recurringInput').checked = false;
         document.getElementById('movementDialogTitle').textContent = MOVEMENT_TITLES[type];
         document.getElementById('movementSubmit').textContent = 'Salva movimento';
         document.getElementById('quickAddNotice').classList.add('hidden');
@@ -2582,7 +3139,7 @@
         if (type === 'transfer') {
           document.getElementById('descriptionInput').value = direction === 'withdrawal' ? 'Prelievo dai risparmi' : 'Versamento nei risparmi';
         } else {
-          setCategorySelection(type === 'expense' ? CATEGORIES.expense[0] : CATEGORIES.income[0], type);
+          setCategorySelection(getCategories(type)[0], type);
         }
         document.querySelectorAll('.toggle-option').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.type === type)));
       }
@@ -2630,7 +3187,7 @@
         descriptionInput.value = title;
         amountInput.value = amount === null ? '' : amount.toFixed(2);
         dateInput.value = parsedDate;
-        document.getElementById('paymentMethod').value = type === 'expense' && !['cash', 'contanti'].includes(paymentValue) ? 'card' : 'cash';
+        document.getElementById('paymentMethod').value = type === 'expense' ? (!['cash', 'contanti'].includes(paymentValue) ? 'card' : 'cash') : 'none';
         document.getElementById('cardNameInput').value = type === 'expense' && document.getElementById('paymentMethod').value === 'card'
           ? !rawPayment || paymentValue.includes('trade') || ['card', 'carta'].includes(paymentValue) ? 'Trade Republic' : rawPayment
           : '';
@@ -2679,7 +3236,7 @@
         const isOpen = !menu.classList.contains('hidden');
         menu.classList.toggle('hidden', isOpen);
         document.getElementById('openAdd').setAttribute('aria-expanded', String(!isOpen));
-        if (!isOpen) closeThemeMenu();
+        if (!isOpen) { closeThemeMenu(); closeManageMenu(); }
       });
       document.querySelectorAll('#addMenu [data-add]').forEach(button => button.addEventListener('click', () => {
         openMovementDialog(button.dataset.add);
@@ -2752,6 +3309,185 @@
         updateCustomCategoryField();
       });
       document.getElementById('categoryInput').addEventListener('input', updateCustomCategoryField);
+      // Ricerca e filtri dei movimenti
+      document.getElementById('filterSearch').addEventListener('input', event => { filters.search = event.target.value; render(); });
+      document.getElementById('filterCategory').addEventListener('change', event => { filters.category = event.target.value; render(); });
+      document.getElementById('filterMethod').addEventListener('change', event => { filters.method = event.target.value; render(); });
+      document.getElementById('filterScope').addEventListener('change', event => { filters.scope = event.target.value === 'all' ? 'all' : 'period'; render(); });
+      document.getElementById('clearFilters').addEventListener('click', () => {
+        Object.assign(filters, { search: '', category: '', method: '', scope: 'period' });
+        document.getElementById('filterSearch').value = '';
+        render();
+      });
+      document.addEventListener('click', event => {
+        const button = event.target.closest('.list-more');
+        if (!button) return;
+        const list = button.dataset.list;
+        if (expandedLists.has(list)) expandedLists.delete(list);
+        else expandedLists.add(list);
+        render();
+      });
+
+      // Categorie e budget
+      let categoryDraft = null;
+      let categoryDraftType = 'expense';
+      function renderCategoryRows() {
+        const isExpense = categoryDraftType === 'expense';
+        const columns = isExpense ? 'grid-cols-[minmax(0,1fr)_4.75rem_2rem] sm:grid-cols-[minmax(0,1fr)_7rem_2.5rem]' : 'grid-cols-[minmax(0,1fr)_2rem] sm:grid-cols-[minmax(0,1fr)_2.5rem]';
+        const head = document.getElementById('categoryRowsHead');
+        head.className = `mb-2 grid ${columns} gap-2 px-1 text-[11px] uppercase tracking-wider text-muted`;
+        head.innerHTML = isExpense ? '<span>Nome</span><span>Budget €</span><span></span>' : '<span>Nome</span><span></span>';
+        document.querySelectorAll('.category-tab').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.categoryType === categoryDraftType)));
+        const rows = categoryDraft[categoryDraftType].map((row, index) => `<div class="grid ${columns} items-center gap-2">
+            <input class="field category-row-name" data-index="${index}" type="text" maxlength="30" value="${escapeHtml(row.name)}" aria-label="Nome categoria">
+            ${isExpense ? `<input class="field tabular category-row-budget" data-index="${index}" type="number" min="0" step="1" inputmode="decimal" placeholder="—" value="${row.budget === '' ? '' : escapeHtml(row.budget)}" aria-label="Budget mensile di ${escapeHtml(row.name)}">` : ''}
+            <button type="button" class="category-row-delete secondary-control grid h-10 w-8 place-items-center sm:w-10 rounded-lg transition hover:bg-white/5" data-index="${index}" aria-label="Elimina ${escapeHtml(row.name)}" title="Elimina">✕</button>
+          </div>`);
+        rows.push(`<div class="grid ${columns} items-center gap-2"><p class="rounded-xl border border-dashed border-line px-4 py-2.5 text-sm text-muted">${CATEGORY_FREE} <span class="text-xs">· testo libero, sempre presente</span></p></div>`);
+        document.getElementById('categoryRows').innerHTML = rows.join('');
+      }
+      function openCategoriesDialog() {
+        closeAllMenus();
+        const rowsFor = type => getCategories(type).filter(name => name !== CATEGORY_FREE).map(name => ({ original: name, name, budget: type === 'expense' && state.settings.budgets[name] ? String(state.settings.budgets[name]) : '' }));
+        categoryDraft = { expense: rowsFor('expense'), income: rowsFor('income') };
+        categoryDraftType = 'expense';
+        document.getElementById('newCategoryName').value = '';
+        document.getElementById('categoriesMessage').textContent = '';
+        renderCategoryRows();
+        document.getElementById('categoriesDialog').showModal();
+      }
+      function addDraftCategory() {
+        const input = document.getElementById('newCategoryName');
+        const name = cleanCategoryName(input.value);
+        const message = document.getElementById('categoriesMessage');
+        if (!name) { message.textContent = 'Scrivi il nome della nuova categoria.'; return; }
+        if (sameText(name, CATEGORY_FREE) || categoryDraft[categoryDraftType].some(row => sameText(row.name, name))) {
+          message.textContent = `“${name}” esiste già.`;
+          return;
+        }
+        categoryDraft[categoryDraftType].push({ original: null, name, budget: '' });
+        input.value = '';
+        message.textContent = '';
+        renderCategoryRows();
+      }
+      document.getElementById('openCategories').addEventListener('click', openCategoriesDialog);
+      document.getElementById('manageBudgets').addEventListener('click', openCategoriesDialog);
+      document.querySelectorAll('.category-tab').forEach(tab => tab.addEventListener('click', () => {
+        categoryDraftType = tab.dataset.categoryType;
+        document.getElementById('categoriesMessage').textContent = '';
+        renderCategoryRows();
+      }));
+      document.getElementById('categoryRows').addEventListener('input', event => {
+        const index = Number(event.target.dataset.index);
+        const row = categoryDraft[categoryDraftType][index];
+        if (!row) return;
+        if (event.target.classList.contains('category-row-name')) row.name = event.target.value;
+        if (event.target.classList.contains('category-row-budget')) row.budget = event.target.value;
+      });
+      document.getElementById('categoryRows').addEventListener('click', event => {
+        const button = event.target.closest('.category-row-delete');
+        if (!button) return;
+        categoryDraft[categoryDraftType].splice(Number(button.dataset.index), 1);
+        renderCategoryRows();
+      });
+      document.getElementById('addCategoryButton').addEventListener('click', addDraftCategory);
+      document.getElementById('newCategoryName').addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); addDraftCategory(); }
+      });
+      document.getElementById('categoriesForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const message = document.getElementById('categoriesMessage');
+        for (const type of ['expense', 'income']) {
+          const seen = [];
+          for (const row of categoryDraft[type]) {
+            const name = cleanCategoryName(row.name);
+            const typeLabel = type === 'expense' ? 'spese' : 'introiti';
+            if (!name) { categoryDraftType = type; renderCategoryRows(); message.textContent = `C’è una categoria senza nome tra le ${typeLabel}.`; return; }
+            if (sameText(name, CATEGORY_FREE) || seen.some(existing => sameText(existing, name))) { categoryDraftType = type; renderCategoryRows(); message.textContent = `“${name}” compare due volte tra le ${typeLabel}.`; return; }
+            const budget = type === 'expense' && String(row.budget).trim() !== '' ? Number(row.budget) : 0;
+            if (!Number.isFinite(budget) || budget < 0) { categoryDraftType = type; renderCategoryRows(); message.textContent = `Controlla il budget di “${name}”.`; return; }
+            row.name = name;
+            seen.push(name);
+          }
+        }
+        const budgets = {};
+        ['expense', 'income'].forEach(type => {
+          const renames = new Map(categoryDraft[type].filter(row => row.original && row.original !== row.name).map(row => [row.original, row.name]));
+          if (renames.size) {
+            state.movements.forEach(item => { if (item.type === type && renames.has(item.category)) item.category = renames.get(item.category); });
+            state.settings.recurring.forEach(rule => { if (rule.type === type && renames.has(rule.category)) rule.category = renames.get(rule.category); });
+            if (filters.category) {
+              const [filterType, filterName] = filters.category.split('|');
+              if (filterType === type && renames.has(filterName)) filters.category = `${type}|${renames.get(filterName)}`;
+            }
+          }
+          state.settings.categories[type] = [...categoryDraft[type].map(row => row.name), CATEGORY_FREE];
+        });
+        categoryDraft.expense.forEach(row => {
+          const budget = String(row.budget).trim() === '' ? 0 : Number(row.budget);
+          if (budget > 0) budgets[row.name] = Math.round(budget * 100) / 100;
+        });
+        state.settings.budgets = budgets;
+        persist();
+        document.getElementById('categoriesDialog').close();
+        render();
+        showToast('Categorie e budget aggiornati.');
+      });
+      // Saldi iniziali di contanti e carte
+      let walletDraft = [];
+      function renderWalletOpeningRows() {
+        document.getElementById('walletOpeningRows').innerHTML = walletDraft.map((row, index) => `<label class="block text-sm text-muted">${escapeHtml(row.name)}
+            <input class="field tabular wallet-row-amount mt-1.5" data-index="${index}" type="number" step="0.01" inputmode="decimal" placeholder="Non indicato" value="${escapeHtml(row.value)}">
+          </label>`).join('');
+      }
+      function openWalletOpeningDialog() {
+        closeAllMenus();
+        const opening = state.settings.walletOpening;
+        const keys = new Set(['cash', ...[...knownCards().keys()].map(key => `card:${key}`), ...Object.keys(opening)]);
+        walletDraft = [...keys].map(key => ({ key, name: key === 'cash' ? 'Contanti' : knownCards().get(key.slice(5)) || opening[key]?.name || key.slice(5), value: opening[key] ? String(opening[key].amount) : '' }));
+        document.getElementById('newWalletName').value = '';
+        document.getElementById('walletOpeningMessage').textContent = '';
+        renderWalletOpeningRows();
+        document.getElementById('walletOpeningDialog').showModal();
+      }
+      function addDraftWallet() {
+        const input = document.getElementById('newWalletName');
+        const message = document.getElementById('walletOpeningMessage');
+        const name = input.value.trim().replace(/\s+/g, ' ').slice(0, 50);
+        if (!name) { message.textContent = 'Scrivi il nome della carta o del conto.'; return; }
+        const key = `card:${name.toLocaleLowerCase('it-IT')}`;
+        if (walletDraft.some(row => row.key === key) || sameText(name, 'contanti')) { message.textContent = `«${name}» è già nell’elenco.`; return; }
+        walletDraft.push({ key, name, value: '' });
+        input.value = '';
+        message.textContent = '';
+        renderWalletOpeningRows();
+        document.querySelector('#walletOpeningRows label:last-child input')?.focus();
+      }
+      document.getElementById('openWalletOpening').addEventListener('click', openWalletOpeningDialog);
+      document.querySelectorAll('.open-wallet-opening').forEach(button => button.addEventListener('click', openWalletOpeningDialog));
+      document.getElementById('walletOpeningRows').addEventListener('input', event => {
+        const row = walletDraft[Number(event.target.dataset.index)];
+        if (row) row.value = event.target.value;
+      });
+      document.getElementById('addWalletButton').addEventListener('click', addDraftWallet);
+      document.getElementById('newWalletName').addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); addDraftWallet(); }
+      });
+      document.getElementById('walletOpeningForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const next = {};
+        for (const row of walletDraft) {
+          if (String(row.value).trim() === '') continue;
+          const amount = Number(row.value);
+          if (!Number.isFinite(amount)) { document.getElementById('walletOpeningMessage').textContent = `Controlla il saldo di «${row.name}».`; return; }
+          next[row.key] = { name: row.name, amount: Math.round(amount * 100) / 100 };
+        }
+        state.settings.walletOpening = next;
+        persist();
+        document.getElementById('walletOpeningDialog').close();
+        render();
+        showToast('Saldi iniziali aggiornati.');
+      });
       document.getElementById('categoryLegend').addEventListener('click', event => {
         if (event.target.closest('.legend-other-toggle')) setOtherCategoriesOpen(!otherCategoriesOpen);
       });
@@ -2774,6 +3510,119 @@
         if (index === -1) state.movements.push({ id: newId(), ...data });
         else state.movements[index] = { id: state.movements[index].id, ...data };
       }
+      // Movimenti ricorrenti: una regola per movimento, con l'ultimo mese già aggiunto (lastMonth).
+      function updateRecurringFromMovement(movementId, wanted) {
+        const movement = state.movements.find(item => item.id === movementId);
+        if (!movement) return '';
+        const rules = state.settings.recurring;
+        const index = movement.recurringId ? rules.findIndex(rule => rule.id === movement.recurringId) : -1;
+        if (!wanted) {
+          if (index === -1) return '';
+          rules.splice(index, 1);
+          delete movement.recurringId;
+          return 'off';
+        }
+        const month = movement.date.slice(0, 7);
+        const template = {
+          type: movement.type,
+          category: movement.category,
+          description: movement.description,
+          amount: movement.amount,
+          paymentMethod: movement.paymentMethod || (movement.type === 'income' ? 'none' : 'cash'),
+          cardName: movement.cardName || '',
+          day: Number(movement.date.slice(8, 10))
+        };
+        if (index !== -1) {
+          rules[index] = { ...rules[index], ...template, lastMonth: rules[index].lastMonth > month ? rules[index].lastMonth : month };
+          return '';
+        }
+        const rule = { id: newId(), ...template, lastMonth: month };
+        rules.push(rule);
+        movement.recurringId = rule.id;
+        return 'on';
+      }
+      function autoSaveAmountFor(amount) {
+        const autoSave = state.settings.autoSave;
+        if (!autoSave.enabled) return 0;
+        const value = autoSave.mode === 'percent' ? amount * autoSave.value / 100 : autoSave.value;
+        return Math.max(0, Math.min(amount, Math.round(value * 100) / 100));
+      }
+      // Aggiunge i mesi mancanti fino a oggi (mai date future). Restituisce quanti movimenti ha creato.
+      function generateRecurring() {
+        let created = 0;
+        const currentMonth = monthKey(now);
+        state.settings.recurring.forEach(rule => {
+          let cursor = parseMonth(rule.lastMonth);
+          for (let guard = 0; guard < 36; guard++) {
+            cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+            const key = monthKey(cursor);
+            if (key > currentMonth) break;
+            const lastDay = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0).getDate();
+            const date = dateKey(new Date(cursor.getFullYear(), cursor.getMonth(), Math.min(rule.day, lastDay)));
+            if (date > todayKey) break;
+            const id = newId();
+            state.movements.push({
+              id,
+              type: rule.type,
+              category: rule.category,
+              description: rule.description,
+              amount: rule.amount,
+              date,
+              ...(['cash', 'card'].includes(rule.paymentMethod) ? { paymentMethod: rule.paymentMethod, cardName: rule.paymentMethod === 'card' ? rule.cardName : '' } : {}),
+              recurringId: rule.id
+            });
+            if (rule.type === 'income') {
+              const aside = autoSaveAmountFor(rule.amount);
+              if (aside > 0) syncLinkedSetAside(id, aside, state.settings.autoSave.goalId, date, rule.description);
+            }
+            rule.lastMonth = key;
+            created += 1;
+          }
+        });
+        return created;
+      }
+      function nextRecurringDate(rule) {
+        const cursor = parseMonth(rule.lastMonth);
+        const next = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+        const lastDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+        return dateKey(new Date(next.getFullYear(), next.getMonth(), Math.min(rule.day, lastDay)));
+      }
+      function renderRecurringList() {
+        const target = document.getElementById('recurringList');
+        const rules = [...state.settings.recurring].sort((a, b) => a.day - b.day);
+        if (!rules.length) {
+          target.innerHTML = '<p class="rounded-xl border border-line p-4 text-center text-sm text-muted">Nessun movimento ricorrente.</p>';
+          return;
+        }
+        target.innerHTML = rules.map(rule => {
+          const method = walletLabel(rule);
+          const details = [rule.type === 'expense' ? 'Spesa' : 'Introito', rule.category, method, `giorno ${rule.day}`].filter(Boolean).map(escapeHtml).join(' · ');
+          return `<div class="rounded-xl border border-line p-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0"><p class="break-words text-sm font-medium">${escapeHtml(rule.description)}</p><p class="mt-0.5 text-xs text-muted">${details}</p><p class="mt-0.5 text-xs text-muted">Prossimo: ${formatLongDate(nextRecurringDate(rule))}</p></div>
+              <span class="tabular whitespace-nowrap text-sm font-semibold ${rule.type === 'income' ? 'text-positive' : 'text-negative'}">${signedMoney(rule.type === 'income' ? rule.amount : -rule.amount)}</span>
+            </div>
+            <div class="mt-2.5 flex justify-end"><button type="button" class="stop-recurring secondary-control rounded-lg border border-line px-3 py-1.5 text-xs transition hover:bg-white/5 hover:text-white" data-rule="${escapeHtml(rule.id)}">Interrompi</button></div>
+          </div>`;
+        }).join('');
+      }
+      document.getElementById('openRecurring').addEventListener('click', () => {
+        closeAllMenus();
+        renderRecurringList();
+        document.getElementById('recurringDialog').showModal();
+      });
+      document.getElementById('recurringList').addEventListener('click', event => {
+        const button = event.target.closest('.stop-recurring');
+        if (!button) return;
+        const rule = state.settings.recurring.find(item => item.id === button.dataset.rule);
+        if (!rule || !confirm(`Interrompere “${rule.description}”? I movimenti già aggiunti restano.`)) return;
+        state.settings.recurring = state.settings.recurring.filter(item => item.id !== rule.id);
+        state.movements.forEach(item => { if (item.recurringId === rule.id) delete item.recurringId; });
+        persist();
+        renderRecurringList();
+        render();
+        showToast('Movimento ricorrente interrotto.');
+      });
       document.getElementById('movementForm').addEventListener('submit', event => {
         event.preventDefault();
         const type = document.getElementById('movementType').value;
@@ -2796,17 +3645,19 @@
           const category = selectedCategory === 'Altro' ? customCategory : selectedCategory;
           const paymentMethod = document.getElementById('paymentMethod').value;
           const cardName = document.getElementById('cardNameInput').value.trim();
-          if (!CATEGORIES[type]?.includes(selectedCategory) || (selectedCategory === 'Altro' && !customCategory) || (type === 'expense' && paymentMethod === 'card' && !cardName)) {
+          if (!getCategories(type).includes(selectedCategory) || (selectedCategory === CATEGORY_FREE && !customCategory) || (paymentMethod === 'card' && !cardName)) {
             showToast('Controlla categoria, descrizione, data, importo e metodo di pagamento.');
             return;
           }
+          // Stessa carta scritta in modo diverso (es. "revolut" e "Revolut"): si usa il nome già salvato.
+          const savedCardName = paymentMethod === 'card' ? (knownCards().get(cardName.toLocaleLowerCase('it-IT')) || cardName) : '';
           movementData = {
             type,
             category,
             description,
             amount,
             date,
-            ...(type === 'expense' ? { paymentMethod, cardName: paymentMethod === 'card' ? cardName : '' } : {})
+            ...(['cash', 'card'].includes(paymentMethod) ? { paymentMethod, cardName: savedCardName } : {})
           };
           if (type === 'income') {
             aside = currentSetAside();
@@ -2824,7 +3675,8 @@
           state.movements[movementIndex] = {
             id: previous.id,
             ...movementData,
-            ...(previous.linkedIncomeId ? { linkedIncomeId: previous.linkedIncomeId } : {})
+            ...(previous.linkedIncomeId ? { linkedIncomeId: previous.linkedIncomeId } : {}),
+            ...(previous.recurringId && type !== 'transfer' ? { recurringId: previous.recurringId } : {})
           };
         } else {
           movementId = newId();
@@ -2832,13 +3684,19 @@
         }
         if (type === 'income') syncLinkedSetAside(movementId, aside, asideGoal, date, description);
         const autoSaveChange = type === 'income' && !editingMovementId ? saveAutoSaveFromForm() : '';
+        const recurringChange = type === 'transfer' ? '' : updateRecurringFromMovement(movementId, document.getElementById('recurringInput').checked);
+        const generated = generateRecurring();
         persist();
         selectedMonth = date.slice(0, 7);
         document.getElementById('movementDialog').close();
         render();
         const savedMessage = editingMovementId ? 'Movimento aggiornato.' : type === 'transfer' ? 'Trasferimento registrato.' : 'Movimento aggiunto.';
         const autoSaveNote = autoSaveChange === 'on' ? ' Quota ricordata per i prossimi introiti.' : autoSaveChange === 'off' ? ' Risparmio automatico disattivato.' : '';
-        showToast((aside > 0 ? `${savedMessage} ${money.format(aside)} messi da parte.` : savedMessage) + autoSaveNote);
+        const recurringNote = recurringChange === 'on' ? ' Si ripeterà ogni mese.' : recurringChange === 'off' ? ' Non si ripeterà più.' : '';
+        const generatedNote = generated ? ` Aggiunti anche ${generated} ${generated === 1 ? 'mese arretrato' : 'mesi arretrati'}.` : '';
+        const budgetNote = type === 'expense' ? budgetWarningFor(movementData.category, date) : '';
+        const message = (aside > 0 ? `${savedMessage} ${money.format(aside)} messi da parte.` : savedMessage) + autoSaveNote + recurringNote + generatedNote;
+        showToast(budgetNote ? `${message} ${budgetNote}` : message, budgetNote ? 6000 : undefined);
         editingMovementId = null;
       });
       document.addEventListener('click', event => {
@@ -2857,8 +3715,10 @@
           document.getElementById('descriptionInput').value = movement.description;
           document.getElementById('amountInput').value = Number(movement.amount).toFixed(2);
           document.getElementById('dateInput').value = movement.date;
-          document.getElementById('paymentMethod').value = movement.paymentMethod || 'cash';
+          setPaymentOptions(movement.type === 'income' ? 'income' : 'expense');
+          document.getElementById('paymentMethod').value = movement.paymentMethod || (movement.type === 'income' ? 'none' : 'cash');
           document.getElementById('cardNameInput').value = movement.cardName || '';
+          document.getElementById('recurringInput').checked = Boolean(movement.recurringId && state.settings.recurring.some(rule => rule.id === movement.recurringId));
           document.getElementById('movementDialogTitle').textContent = 'Modifica movimento';
           document.getElementById('movementSubmit').textContent = 'Salva modifiche';
           document.getElementById('quickAddNotice').classList.add('hidden');
@@ -2876,7 +3736,7 @@
           updatePaymentFields();
           if (movement.type !== 'transfer') {
             const categoryInput = document.getElementById('categoryInput');
-            const categoryIsSelectable = CATEGORIES[movement.type].includes(movement.category);
+            const categoryIsSelectable = movement.category !== CATEGORY_FREE && getCategories(movement.type).includes(movement.category);
             categoryInput.value = categoryIsSelectable ? movement.category : 'Altro';
             updateCustomCategoryField();
             if (!categoryIsSelectable) document.getElementById('customCategoryInput').value = movement.category;
@@ -2986,7 +3846,7 @@
         renderSavingsCharts();
       });
       document.getElementById('resetData').addEventListener('click', () => {
-        if (!confirm('Vuoi eliminare tutti i movimenti e i saldi salvati?')) return;
+        if (!confirm('Vuoi eliminare tutti i movimenti, i saldi, gli obiettivi, i movimenti ricorrenti e le categorie personalizzate?')) return;
         state = makeEmptyState();
         persist();
         selectedMonth = monthKey(now);
@@ -3058,8 +3918,32 @@
         const isExpanded = themeToggle.getAttribute('aria-expanded') === 'true';
         themeToggle.setAttribute('aria-expanded', String(!isExpanded));
         themeMenuOptions.classList.toggle('hidden', isExpanded);
-        if (!isExpanded) closeAddMenu();
+        if (!isExpanded) { closeAddMenu(); closeManageMenu(); }
       });
+      // Menu Gestione: a sinistra del selettore mese/anno su computer, in alto a destra su smartphone.
+      const manageWrap = document.getElementById('manageMenuWrap');
+      const manageToggle = document.getElementById('manageToggle');
+      const manageOptions = document.getElementById('manageMenuOptions');
+      function closeManageMenu() {
+        manageOptions.classList.add('hidden');
+        manageToggle.setAttribute('aria-expanded', 'false');
+      }
+      function closeAllMenus() { closeThemeMenu(); closeAddMenu(); closeManageMenu(); }
+      manageToggle.addEventListener('click', () => {
+        const isExpanded = manageToggle.getAttribute('aria-expanded') === 'true';
+        manageToggle.setAttribute('aria-expanded', String(!isExpanded));
+        manageOptions.classList.toggle('hidden', isExpanded);
+        if (!isExpanded) { closeThemeMenu(); closeAddMenu(); }
+      });
+      const phoneLayout = window.matchMedia('(max-width: 768px)');
+      function placeManageMenu() {
+        const target = document.getElementById(phoneLayout.matches ? 'headerBrandControls' : 'headerPeriodControls');
+        if (manageWrap.parentElement === target) return;
+        if (phoneLayout.matches) target.appendChild(manageWrap);
+        else target.insertBefore(manageWrap, target.firstChild);
+      }
+      placeManageMenu();
+      phoneLayout.addEventListener('change', placeManageMenu);
       document.querySelectorAll('[data-theme-option]').forEach(option => option.addEventListener('click', () => {
         const theme = ['main', 'classic', 'light'].includes(option.dataset.themeOption) ? option.dataset.themeOption : 'main';
         document.body.classList.toggle('theme-classic', theme === 'classic');
@@ -3075,14 +3959,16 @@
         }
         updateChartsForTheme();
         if (currentPage === 'savings') renderSavingsCharts();
+        syncThemeColor();
         closeThemeMenu();
       }));
       document.addEventListener('click', event => {
         if (!event.target.closest('#appMenu')) closeThemeMenu();
         if (!event.target.closest('#addMenuWrap')) closeAddMenu();
+        if (!event.target.closest('#manageMenuWrap')) closeManageMenu();
       });
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') { closeThemeMenu(); closeAddMenu(); }
+        if (event.key === 'Escape') closeAllMenus();
       });
       function showAuthView(name) {
         ['loginView', 'registerView', 'resetView'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== name));
@@ -3310,10 +4196,12 @@
         if (auth?.currentUser) loadAuthenticatedState(auth.currentUser);
       });
 
+      syncThemeColor();
       document.getElementById('firebaseConfigNotice').classList.toggle('hidden', firebaseReady);
       setAuthBusy(!firebaseReady);
       if (!firebaseReady) {
         setAuthMessage(firebaseInitializationError ? firebaseErrorMessage(firebaseInitializationError) : 'Completa la configurazione Firebase per abilitare l’accesso.', Boolean(firebaseInitializationError));
+        notifySplashReady();
       } else {
         onAuthStateChanged(auth, user => {
           if (user) {
@@ -3327,8 +4215,10 @@
           document.getElementById('authScreen').classList.remove('hidden');
           document.getElementById('retryLoadButton').classList.add('hidden');
           setAuthMessage('');
+          notifySplashReady();
         }, error => {
           setAuthMessage(firebaseErrorMessage(error), true);
+          notifySplashReady();
         });
       }
     })();
